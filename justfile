@@ -34,7 +34,7 @@ install: check-py
 update:
 	poetry self update
 	poetry update
-	poetry run safety check
+	poetry run pip-audit
 
 # Lint and check the codebase for style.
 lint:

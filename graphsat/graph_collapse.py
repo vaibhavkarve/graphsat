@@ -5,12 +5,12 @@ import itertools as it
 from collections import defaultdict
 from typing import Any, Iterator, Literal, TypeAlias
 
+from normal_form import cnf
 from tabulate import tabulate
-from graphsat import translation
 
 import graphsat.mhgraph as mhg
 import graphsat.operations as op
-from normal_form import cnf, sat
+from graphsat import translation
 from graphsat.translation import cnfs_from_mhgraph
 
 TF_Graph: TypeAlias = Literal["TRUE_Graph", "FALSE_Graph"]
@@ -25,8 +25,11 @@ def is_complete_cnf_set(cnf_set: set[cnf.Cnf], graph: mhg.MHGraph) -> bool:
 
 def group_trivial_cnf(cnf_set: set[cnf.Cnf]) -> dict[TF_Graph, set[cnf.Cnf]]:
     """Put trivial Cnfs in a printable dict."""
-    return  {str_value : {cnf_key} for cnf_key, str_value in _TRUE_FALSE.items()
-             if cnf_key in cnf_set}
+    return {
+        str_value: {cnf_key}
+        for cnf_key, str_value in _TRUE_FALSE.items()
+        if cnf_key in cnf_set
+    }
 
 
 def group_set_cnf_by_mhgraph(cnf_set: set[cnf.Cnf]) -> dict[mhg.MHGraph, set[cnf.Cnf]]:
@@ -45,8 +48,9 @@ def group_set_cnf_by_mhgraph(cnf_set: set[cnf.Cnf]) -> dict[mhg.MHGraph, set[cnf
     return group
 
 
-def create_grouping(cnf_set: set[cnf.Cnf]) \
-        -> dict[mhg.MHGraph | TF_Graph, set[cnf.Cnf] | Literal["Complete"]]:
+def create_grouping(
+    cnf_set: set[cnf.Cnf],
+) -> dict[mhg.MHGraph | TF_Graph, set[cnf.Cnf] | Literal["Complete"]]:
     """Group Cnfs in the set according to their MHGraph supports.
 
     We return a dictionary of MHGraph -> set[Cnf] type.
@@ -62,18 +66,19 @@ def create_grouping(cnf_set: set[cnf.Cnf]) \
     group_nontrivial: dict[mhg.MHGraph, set[cnf.Cnf]]
     group_nontrivial = group_set_cnf_by_mhgraph(cnf_set - set(_TRUE_FALSE.keys()))
 
-    group_combined: dict[mhg.MHGraph | TF_Graph, set[cnf.Cnf] | Literal["Complete"]] = {}
+    group_combined: dict[
+        mhg.MHGraph | TF_Graph, set[cnf.Cnf] | Literal["Complete"]
+    ] = {}
     for key, value in group_nontrivial.items():
         if is_complete_cnf_set(value, key):
-            group_combined[key] = 'Complete'
+            group_combined[key] = "Complete"
         else:
             group_combined[key] = value
 
     # Mypy is not able to handle a dict type where both keys and
     # values are unions themselves.
-    group_combined |= group_trivial  # type: ignore[arg-type]
+    group_combined |= group_trivial  # ty: ignore[unsupported-operator]
     return group_combined
-
 
 
 def print_grouping_table(cnf_set: set[cnf.Cnf]) -> None:
@@ -83,12 +88,13 @@ def print_grouping_table(cnf_set: set[cnf.Cnf]) -> None:
 
     """
     group_combined: dict[Any, Any] = create_grouping(cnf_set)
-    print('\n', tabulate(group_combined,
-                         headers=list(group_combined.keys()),
-                         showindex=True))
+    print(
+        "\n",
+        tabulate(group_combined, headers=list(group_combined.keys()), showindex=True),
+    )
 
 
-if __name__ == '__main__':  # pragma: no cover
+if __name__ == "__main__":  # pragma: no cover
     g1: mhg.MHGraph = mhg.mhgraph([[2, 3, 4]])
     g2: mhg.MHGraph = mhg.mhgraph([[2, 3, 5]])
     g3: mhg.MHGraph = mhg.mhgraph([[2, 3, 4]])

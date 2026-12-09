@@ -11,30 +11,30 @@ from typing import Any, Iterator, Sequence, cast
 import more_itertools as mit
 from colorama import init
 from loguru import logger
+
+# Importing because single-dispatch does not do well with imported
+# types.
+from normal_form import cnf, prop, sat
 from tabulate import tabulate
 
 # Imports from local modules.
 import graphsat.graph_collapse as gcol
 import graphsat.mhgraph as mhg
 import graphsat.operations as op
-# Importing because single-dispatch does not do well with imported
-# types.
-from normal_form import cnf, sat, prop
 from graphsat import graph, translation
 from graphsat.mhgraph import HEdge, MHGraph, mhgraph
 
 
-
-def get_head_and_cnfs(list_hedges: tuple[mhg.HEdge, ...]) \
-        -> tuple[list[cnf.Cnf], Iterator[cnf.Cnf]]:
+def get_head_and_cnfs(
+    list_hedges: tuple[mhg.HEdge, ...],
+) -> tuple[list[cnf.Cnf], Iterator[cnf.Cnf]]:
     """Return first and all Cnfs supported on a list of HEdges."""
     cnfs: Iterator[cnf.Cnf]
     cnfs = translation.cnfs_from_mhgraph(mhg.mhgraph(list_hedges))
     return mit.spy(cnfs)
 
 
-def decompose_pair(hyp1_hyp2: tuple[list[mhg.HEdge], list[mhg.HEdge]]) \
-        -> bool:
+def decompose_pair(hyp1_hyp2: tuple[list[mhg.HEdge], list[mhg.HEdge]]) -> bool:
     """Return True iff either part is satisfiable."""
     return any(map(decompose, map(mhg.mhgraph, hyp1_hyp2)))
 
@@ -45,13 +45,13 @@ def satcheck_independent(sphr_hyp1: MHGraph, sphr_hyp2: MHGraph) -> bool:
     This is a heuristic check.  The entangled version is SAT if this
     function returns True.
     """
-    logger.trace(f'Start heuristic for {sphr_hyp1} ∨ {sphr_hyp2}')
+    logger.trace(f"Start heuristic for {sphr_hyp1} ∨ {sphr_hyp2}")
     return decompose(sphr_hyp1) or decompose(sphr_hyp2)
 
 
-def satcheck_entangled(cnfs_sphr: Iterator[cnf.Cnf],
-                       cnfs_hyp1: Iterator[cnf.Cnf],
-                       cnfs_hyp2: list[cnf.Cnf]) -> bool:
+def satcheck_entangled(
+    cnfs_sphr: Iterator[cnf.Cnf], cnfs_hyp1: Iterator[cnf.Cnf], cnfs_hyp2: list[cnf.Cnf]
+) -> bool:
     """Satcheck entangled decomposition terms.
 
     Return True iff ∀xₛ ∈ cnfs_sphr, ∀xₕ₁ ∈ cnfs_hyp1 and ∀xₕ₂ ∈
@@ -70,32 +70,34 @@ def satcheck_entangled(cnfs_sphr: Iterator[cnf.Cnf],
     return True
 
 
-def compute_all_two_partitions_of_link(mhg_: MHGraph, vertex: graph.Vertex,
-                                       guarantee_nonempty: bool = True) \
-        -> Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]]:
+def compute_all_two_partitions_of_link(
+    mhg_: MHGraph, vertex: graph.Vertex, guarantee_nonempty: bool = True
+) -> Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]]:
     """Compute the link and then all nonempty 2-paritions of the link."""
     link: tuple[mhg.HEdge, ...] = mhg.link(mhg_, vertex)
-    logger.trace(f'{link = }')
+    logger.trace(f"{link = }")
 
     # because link = [] iff mhg_ only has loops incident at vertex.
-    assert link, 'Link should be nonempty.'
+    assert link, "Link should be nonempty."
 
     if guarantee_nonempty:
         # because user is ecpected to simplify at all degree 1 vertices.`
-        assert len(link) > 1, ('Simplify graph using '
-                               ' `translation.simplify_at_leaves_and_loops` or'
-                               ' set the guarantee_nonempty flag to False.')
-
+        assert len(link) > 1, (
+            "Simplify graph using "
+            " `translation.simplify_at_leaves_and_loops` or"
+            " set the guarantee_nonempty flag to False."
+        )
 
     # All 2-partitions of the link. Guaranteed to be a nonempty iter if
     # guarantee_nonempty is set to True (default).
-    return cast(Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]],
-                mit.set_partitions(link, 2))
+    return cast(
+        Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]], mit.set_partitions(link, 2)
+    )
 
 
-def local_rewrite(mhg_: MHGraph,
-                  vertex: graph.Vertex = graph.vertex(1),
-                  print_full: bool = False) -> dict[Any, Any]:
+def local_rewrite(
+    mhg_: MHGraph, vertex: graph.Vertex = graph.vertex(1), print_full: bool = False
+) -> dict[Any, Any]:
     """Rewrite under the assumption that the graph is only partially known.
 
     This function will perform a local rewrite at vertex while only affecting
@@ -114,7 +116,7 @@ def local_rewrite(mhg_: MHGraph,
 
     sphr: set[mhg.HEdge] = set(mhg.sphr(mhg_, vertex))
     sphr = sphr | {extra_hedge}
-    logger.trace(f'            sphr = {sphr - {extra_hedge}}')
+    logger.trace(f"            sphr = {sphr - {extra_hedge}}")
     sphr_mhg_: mhg.MHGraph = mhg.mhgraph(sphr)
 
     two_partitions: Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]]
@@ -123,11 +125,11 @@ def local_rewrite(mhg_: MHGraph,
     rewritten_cnfs: set[cnf.Cnf] = set()
     for hyp1, hyp2 in two_partitions:
         hyp1_hyp2: set[cnf.Cnf] = op.graph_or(mhgraph(hyp1), mhgraph(hyp2))
-        sphr_hyp: set[cnf.Cnf] = op.graph_and(sphr_mhg_, hyp1_hyp2)
+        sphr_hyp: set[cnf.Cnf] = op.graph_and(sphr_mhg_, hyp1_hyp2)  # ty: ignore[invalid-argument-type, invalid-assignment]
 
         rewritten_cnfs |= sphr_hyp
 
-    #with mp.Pool() as pool:
+    # with mp.Pool() as pool:
     #    rewritten_cnfs = pool.map(csimp.reduce_cnf, rewritten_cnfs)
 
     grouping: dict[Any, Any] = gcol.create_grouping(set(rewritten_cnfs))
@@ -135,21 +137,21 @@ def local_rewrite(mhg_: MHGraph,
     if not print_full:
         grouping_new = defaultdict(list)
         for k, v in grouping.items():
-            if v == {'Complete'}:
-                grouping_new['Complete'].append(k)
+            if v == {"Complete"}:
+                grouping_new["Complete"].append(k)
             else:
-                grouping_new['Incomplete'].append(k)
+                grouping_new["Incomplete"].append(k)
         print(dict(grouping_new))
     else:
-        print('\n', tabulate(grouping,
-                             headers=list(grouping.keys()),
-                             showindex=True))
+        print("\n", tabulate(grouping, headers=list(grouping.keys()), showindex=True))
     return grouping
 
 
-def satcheck_partition(mhg_: mhg.MHGraph,
-                       sphr: Sequence[mhg.HEdge],
-                       hyp1_hyp2: tuple[list[HEdge], list[HEdge]]) -> bool:
+def satcheck_partition(
+    mhg_: mhg.MHGraph,
+    sphr: Sequence[mhg.HEdge],
+    hyp1_hyp2: tuple[list[HEdge], list[HEdge]],
+) -> bool:
     """Return true if the partition term is satisfiable."""
     hyp1: list[HEdge]
     hyp2: list[HEdge]
@@ -159,28 +161,30 @@ def satcheck_partition(mhg_: mhg.MHGraph,
     hyp2_oversaturated: bool = translation.is_oversaturated(mhg.mhgraph(hyp2))
 
     if hyp1_oversaturated and hyp2_oversaturated:
-        logger.trace(f'{hyp1 = } and {hyp2 = } are both over-saturated.')
+        logger.trace(f"{hyp1 = } and {hyp2 = } are both over-saturated.")
         return False
 
     sphr_union_hyp1: MHGraph = mhg.graph_union(sphr, tuple(hyp1))
     sphr_union_hyp2: MHGraph = mhg.graph_union(sphr, tuple(hyp2))
 
     if hyp1_oversaturated:
-        logger.trace(f'{hyp1 = } is over-saturated.')
+        logger.trace(f"{hyp1 = } is over-saturated.")
         if not decompose(sphr_union_hyp2):
             return False
         return True
 
     if hyp2_oversaturated:
-        logger.trace(f'{hyp2 = } is over-saturated.')
+        logger.trace(f"{hyp2 = } is over-saturated.")
         if not decompose(sphr_union_hyp1):
             return False
         return True
 
     # Perform heuristic check
     if satcheck_independent(sphr_union_hyp1, sphr_union_hyp2):
-        logger.trace(f'{sphr_union_hyp1} ∨ {sphr_union_hyp2} is SAT, '
-                     'determined by heuristic check.')
+        logger.trace(
+            f"{sphr_union_hyp1} ∨ {sphr_union_hyp2} is SAT, "
+            "determined by heuristic check."
+        )
         return True
 
     cnfs_hyp1: Iterator[cnf.Cnf] = translation.cnfs_from_mhgraph(mhg.mhgraph(hyp1))
@@ -188,26 +192,28 @@ def satcheck_partition(mhg_: mhg.MHGraph,
     cnfs_sphr: Iterator[cnf.Cnf] = translation.cnfs_from_mhgraph(mhg.mhgraph(sphr))
 
     if not satcheck_entangled(cnfs_sphr, cnfs_hyp1, list(cnfs_hyp2)):
-        logger.trace(f'{mhg_} is UNSAT, determined by reduce_entangled()')
-        print(f'{mhg_} is UNSAT, determined by reduce_entangled()')
+        logger.trace(f"{mhg_} is UNSAT, determined by reduce_entangled()")
+        print(f"{mhg_} is UNSAT, determined by reduce_entangled()")
         return False
     return True
 
 
-def decompose_at_vertex(mhg_: MHGraph, vertex: graph.Vertex,
-                        hyperbolic_only: bool = False) -> bool:
+def decompose_at_vertex(
+    mhg_: MHGraph, vertex: graph.Vertex, hyperbolic_only: bool = False
+) -> bool:
     """Decompose mhg at a specified vertex."""
     # sphr is empty iff every HEdge of mhg is incident on vertex.
     sphr: tuple[mhg.HEdge, ...] = mhg.sphr(mhg_, vertex)
-    logger.trace(f'       {sphr = }')
+    logger.trace(f"       {sphr = }")
 
     two_partitions: Iterator[tuple[list[HEdge], list[HEdge]]]
     two_partitions = compute_all_two_partitions_of_link(mhg_, vertex)
 
     if hyperbolic_only:
         # Filter out only maximally hyperbolic two_partitions.
-        two_partitions = filter(lambda parts: abs(len(parts[0])-len(parts[1])) <= 1,
-                                two_partitions)
+        two_partitions = filter(
+            lambda parts: abs(len(parts[0]) - len(parts[1])) <= 1, two_partitions
+        )
 
     if not sphr:
         # iff every HEdge of mhg is incident on vertex.
@@ -215,18 +221,19 @@ def decompose_at_vertex(mhg_: MHGraph, vertex: graph.Vertex,
         return all(decompose_pair(hyp1_hyp2) for hyp1_hyp2 in two_partitions)
 
     if translation.is_oversaturated(mhg.mhgraph(sphr)):
-        logger.trace(f'{sphr =} is over-saturated.')
+        logger.trace(f"{sphr =} is over-saturated.")
         return False
 
     # Conjunction over all partitions.  hyp1 and hyp2 guaranteed to be
     # nonempty.
-    status_partitions = map(lambda hyp1_hyp2: satcheck_partition(mhg_, sphr, hyp1_hyp2),
-                            two_partitions)
+    status_partitions = map(
+        lambda hyp1_hyp2: satcheck_partition(mhg_, sphr, hyp1_hyp2), two_partitions
+    )
     if not all(status_partitions):
         return False
 
-    logger.trace(f'{mhg_} is SAT')
-    print(f'{mhg_} is SAT')
+    logger.trace(f"{mhg_} is SAT")
+    print(f"{mhg_} is SAT")
     return True
 
 
@@ -241,22 +248,26 @@ def decompose(mhg_: MHGraph, hyperbolic_only: bool = False) -> bool:
     if isinstance(mhg_simp, bool):
         # mhg either a) has two or more loops at a vertex, or b) is
         # isomorphic to a single-loop graph or c) has only leaf edges.
-        logger.trace(f'{mhg_} is {"SAT" if mhg_simp else "UNSAT"},'
-                     ' determined by simplifying at leaves and loops.')
+        logger.trace(
+            f"{mhg_} is {'SAT' if mhg_simp else 'UNSAT'},"
+            " determined by simplifying at leaves and loops."
+        )
         return mhg_simp
 
     mhg_ = mhg_simp
     # mhg_ now has no loops.
-    assert all(len(hedge) > 1 for hedge in mhg_.keys()), \
-        'simplify_at_leaves_and_loops() failed to simplify all loops.'
+    assert all(len(hedge) > 1 for hedge in mhg_.keys()), (
+        "simplify_at_leaves_and_loops() failed to simplify all loops."
+    )
     # mhg_ now has no leaves.
-    assert all(mhg.degree(v, mhg_) > 1 for v in mhg.vertices(mhg_)), \
-        'simplify_at_leaves_and_liips() failed to simplify all leaves.'
+    assert all(mhg.degree(v, mhg_) > 1 for v in mhg.vertices(mhg_)), (
+        "simplify_at_leaves_and_liips() failed to simplify all leaves."
+    )
 
     vert: graph.Vertex = mhg.pick_max_degree_vertex(mhg_)
-    logger.trace('')
-    logger.trace(f'                {mhg_ = }')
-    logger.trace(f'                {vert = }')
+    logger.trace("")
+    logger.trace(f"                {mhg_ = }")
+    logger.trace(f"                {vert = }")
 
     return decompose_at_vertex(mhg_, vert, hyperbolic_only=hyperbolic_only)
 
@@ -269,12 +280,13 @@ def square(a: int, b: int, c: int, d: int, x: int) -> mhg.MHGraph:  # pylint: di
 if __name__ == "__main__":  # pragma: no cover
     import sys
     from time import time
+
     logger.remove()
     logger.add(sys.stdout, level=0)
     init()  # for initializing terminal coloring
     time0 = time()
     # (124 ∧ 134 ∧ 135 ∧ 152)
-    G = mhg.mhgraph([[1,2,4], [1,3,4], [1,3,5], [1,2,5]])
+    G = mhg.mhgraph([[1, 2, 4], [1, 3, 4], [1, 3, 5], [1, 2, 5]])
     lrw = local_rewrite(G, graph.vertex(1), False)
     print()
     print(tabulate(lrw))

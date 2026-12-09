@@ -29,3 +29,5 @@ local_rewriting.tex
 .coverage*
 .coveragerc
 TAGS
+.venv/
+.coverage

@@ -6,16 +6,28 @@ brute-force isomorphism search algorithm for MHGraphs.
 """
 
 import itertools as it
-from typing import (AbstractSet, Callable, Dict, Iterable, Iterator, KeysView,
-                    Mapping, NamedTuple, NewType, Optional, Tuple, TypeVar,
-                    Union, cast)
+from typing import (
+    AbstractSet,
+    Callable,
+    Dict,
+    Iterable,
+    Iterator,
+    KeysView,
+    Mapping,
+    NamedTuple,
+    NewType,
+    Optional,
+    Tuple,
+    TypeVar,
+    Union,
+    cast,
+)
 
 import more_itertools as mit
 from loguru import logger
 
 from graphsat.graph import Vertex
-from graphsat.mhgraph import (HGraph, MHGraph, hgraph_from_mhgraph, mhgraph,
-                              vertices)
+from graphsat.mhgraph import HGraph, MHGraph, hgraph_from_mhgraph, mhgraph, vertices
 
 # Types
 # =====
@@ -27,15 +39,15 @@ Translation = Dict[Vertex, Vertex]
 #: HGraph  (called ``hgraph1``), a `codomain` HGraph (called ``hgraph2``), and a
 #: Translation dictionary (called ``translation``) between the Vertices of the two
 #: HGraphs.
-VertexMap = NamedTuple('VertexMap',
-                       [('hgraph1', HGraph),
-                        ('hgraph2', HGraph),
-                        ('translation', Translation)])
+VertexMap = NamedTuple(
+    "VertexMap",
+    [("hgraph1", HGraph), ("hgraph2", HGraph), ("translation", Translation)],
+)
 
-InjectiveVertexMap = NewType('InjectiveVertexMap', VertexMap)
+InjectiveVertexMap = NewType("InjectiveVertexMap", VertexMap)
 InjectiveVertexMap.__doc__ = """`InjectiveVertexMap` is a subtype of `VertexMap`."""
 
-Morphism = NewType('Morphism', InjectiveVertexMap)
+Morphism = NewType("Morphism", InjectiveVertexMap)
 Morphism.__doc__ = """`Morphism` is a subtype of `InjectiveVertexMap`."""
 
 
@@ -43,9 +55,11 @@ Morphism.__doc__ = """`Morphism` is a subtype of `InjectiveVertexMap`."""
 # =====================
 
 
-def vertexmap(translation: Mapping[Vertex, Vertex],
-              hgraph1: HGraph,
-              hgraph2: Optional[HGraph] = None) -> Optional[VertexMap]:
+def vertexmap(
+    translation: Mapping[Vertex, Vertex],
+    hgraph1: HGraph,
+    hgraph2: Optional[HGraph] = None,
+) -> Optional[VertexMap]:
     """Check if a Translation is a VertexMap from one HGraph to another.
 
     A Translation is a `VertexMap` if its keys are **all** the Vertices of the domain
@@ -125,11 +139,12 @@ def graph_image(ivmap: InjectiveVertexMap, mhg: MHGraph) -> MHGraph:
        ``mhg`` intact.
 
     """
-    #assert set(ivmap.translation.keys()) <= vertices(mhg), \
+    # assert set(ivmap.translation.keys()) <= vertices(mhg), \
     #    f'InjectiveVertexMap keys should be vertices of {mhg = }'
     mapped_mhgraph: list[list[Vertex]]
-    mapped_mhgraph = [[ivmap.translation[vertex] for vertex in hedge]
-                      for hedge in mhg.elements()]
+    mapped_mhgraph = [
+        [ivmap.translation[vertex] for vertex in hedge] for hedge in mhg.elements()
+    ]
     return mhgraph(mapped_mhgraph)
 
 
@@ -167,9 +182,9 @@ def morphism(ivmap: InjectiveVertexMap) -> Optional[Morphism]:
 # ===========================
 
 
-def generate_vertexmaps(hgraph1: HGraph,
-                        hgraph2: Optional[HGraph] = None,
-                        injective: bool = True) -> Iterator[Union[VertexMap, InjectiveVertexMap]]:
+def generate_vertexmaps(
+    hgraph1: HGraph, hgraph2: Optional[HGraph] = None, injective: bool = True
+) -> Iterator[Union[VertexMap, InjectiveVertexMap]]:
     """Generate all the (Injective)VertexMaps from domain HGraph to codomain HGraph.
 
     Args:
@@ -210,7 +225,7 @@ def generate_vertexmaps(hgraph1: HGraph,
     mappings1 = it.product(domain, codomain)
 
     mappings2: Iterator[Iterator[Tuple[Vertex, Vertex]]]
-    mappings2 = (zip(*pair) for pair in mappings1)
+    mappings2 = (zip(*pair, strict=False) for pair in mappings1)
 
     translations: Iterator[Translation]
     translations = map(dict, mappings2)
@@ -222,9 +237,12 @@ def generate_vertexmaps(hgraph1: HGraph,
         vertexmaps: Iterator[VertexMap]
         vertexmaps_none: Iterator[None]
         # Ignore mypy error because it does not understand how more-itertools.
-        vertexmaps_none, vertexmaps = mit.partition(  # type: ignore[assignment]
-            lambda vm: vm is not None, vertexmaps_optional)
-        assert not list(vertexmaps_none), 'All generated vertexmaps should have been non-None.'
+        vertexmaps_none, vertexmaps = mit.partition(  # ty: ignore[invalid-assignment]
+            lambda vm: vm is not None, vertexmaps_optional
+        )
+        assert not list(vertexmaps_none), (
+            "All generated vertexmaps should have been non-None."
+        )
         return vertexmaps
 
     vertexmaps = vertexmaps_should_be_non_none()
@@ -238,11 +256,14 @@ def generate_vertexmaps(hgraph1: HGraph,
         inj_vertexmaps: Iterator[InjectiveVertexMap]
         inj_vertexmaps_none: Iterator[None]
         # Ignore mypy error because it does not understand how more-itertools.
-        inj_vertexmaps_none, inj_vertexmaps = mit.partition(  # type: ignore[assignment]
-            lambda vm: vm is not None, inj_vertexmaps_optional)
-        assert not list(inj_vertexmaps_none), \
-            'All generated inj-vertexmaps should have been non-None.'
+        inj_vertexmaps_none, inj_vertexmaps = mit.partition(  # ty: ignore[invalid-assignment]
+            lambda vm: vm is not None, inj_vertexmaps_optional
+        )
+        assert not list(inj_vertexmaps_none), (
+            "All generated inj-vertexmaps should have been non-None."
+        )
         return inj_vertexmaps
+
     return inj_vertexmaps_should_be_non_none()
 
 
@@ -265,8 +286,9 @@ def is_immediate_subgraph(mhg1: MHGraph, mhg2: MHGraph) -> bool:
     return all(hedge in mhg2 and mult <= mhg2[hedge] for hedge, mult in mhg1.items())
 
 
-def subgraph_search(mhg1: MHGraph, mhg2: MHGraph, return_all: bool) \
-        -> Tuple[bool, None | Morphism | Iterator[Morphism]]:
+def subgraph_search(
+    mhg1: MHGraph, mhg2: MHGraph, return_all: bool
+) -> Tuple[bool, None | Morphism | Iterator[Morphism]]:
     """Brute-force subgraph search algorithm extended to MHGraphs.
 
     ``mhg1`` is a `subgraph` of ``mhg2`` if there is a Morphism with domain HGraph
@@ -301,26 +323,30 @@ def subgraph_search(mhg1: MHGraph, mhg2: MHGraph, return_all: bool) \
 
     """
     heuristics: dict[str, Callable[[MHGraph], int]]
-    heuristics = {'# vertices': lambda mhg: len(vertices(mhg)),
-                  '# edges-no-mul': lambda mhg: len([h for h in mhg.keys() if len(h) == 2]),
-                  '# hedges-no-mul': lambda mhg: len([h for h in mhg.keys() if len(h) == 3]),
-                  '# edges': lambda mhg: len([h for h in mhg if len(h) == 2]),
-                  '# hedges': lambda mhg: len([h for h in mhg if len(h) == 3])}
+    heuristics = {
+        "# vertices": lambda mhg: len(vertices(mhg)),
+        "# edges-no-mul": lambda mhg: len([h for h in mhg.keys() if len(h) == 2]),
+        "# hedges-no-mul": lambda mhg: len([h for h in mhg.keys() if len(h) == 3]),
+        "# edges": lambda mhg: len([h for h in mhg if len(h) == 2]),
+        "# hedges": lambda mhg: len([h for h in mhg if len(h) == 3]),
+    }
     if not all(value(mhg1) <= value(mhg2) for value in heuristics.values()):
         # Failed heuristic checks. Not a subgraph.
         return False, None
 
     hg1: HGraph = hgraph_from_mhgraph(mhg1)
     hg2: HGraph = hgraph_from_mhgraph(mhg2)
-    injective_vertexmaps = cast(Iterator[InjectiveVertexMap],
-                                generate_vertexmaps(hg1, hg2, injective=True))
+    injective_vertexmaps = cast(
+        Iterator[InjectiveVertexMap], generate_vertexmaps(hg1, hg2, injective=True)
+    )
 
     morphisms: Iterator[Morphism]
     morphisms = filter(None, map(morphism, injective_vertexmaps))
 
     subgraph_morphs: Iterator[Morphism]
-    subgraph_morphs = filter(lambda m: is_immediate_subgraph(graph_image(m, mhg1),
-                                                             mhg2), morphisms)
+    subgraph_morphs = filter(
+        lambda m: is_immediate_subgraph(graph_image(m, mhg1), mhg2), morphisms
+    )
 
     first_morph: list[Morphism]
     first_morph, subgraph_morphs = mit.spy(subgraph_morphs)
@@ -333,8 +359,9 @@ def subgraph_search(mhg1: MHGraph, mhg2: MHGraph, return_all: bool) \
     return True, mit.one(first_morph)
 
 
-def isomorphism_search(mhg1: MHGraph, mhg2: MHGraph, return_all: bool = False) \
-        -> Tuple[bool, Union[None, Morphism, Iterator[Morphism]]]:
+def isomorphism_search(
+    mhg1: MHGraph, mhg2: MHGraph, return_all: bool = False
+) -> Tuple[bool, Union[None, Morphism, Iterator[Morphism]]]:
     """Brute-force isomorphism-search algorithm extended to MHGraphs.
 
     Use :obj:`subgraph_search()` twice to check if ``mhg1`` is isomorphic to
@@ -360,11 +387,12 @@ def isomorphism_search(mhg1: MHGraph, mhg2: MHGraph, return_all: bool = False) \
     return subgraph_search(mhg1, mhg2, return_all=return_all)
 
 
-Elem = TypeVar('Elem')
+Elem = TypeVar("Elem")
 
 
-def unique_upto_equiv(iterable: Iterable[Elem], equiv: Callable[[Elem, Elem], bool]) \
-        -> Iterator[Elem]:
+def unique_upto_equiv(
+    iterable: Iterable[Elem], equiv: Callable[[Elem, Elem], bool]
+) -> Iterator[Elem]:
     """Remove elements of iterable that are equivalent to previous elements.
 
     Args:
@@ -400,19 +428,28 @@ def unique_upto_equiv(iterable: Iterable[Elem], equiv: Callable[[Elem, Elem], bo
 
 def unique_upto_isom(mhgraph_iterable: Iterable[MHGraph]) -> Iterator[MHGraph]:
     """Remove isomorphic duplicates of MHGraphs from the iterable."""
+
     def is_isomorphic(mhg1: MHGraph, mhg2: MHGraph) -> bool:
         return isomorphism_search(mhg1, mhg2, return_all=False)[0]
+
     return unique_upto_equiv(mhgraph_iterable, is_isomorphic)
 
 
-if __name__ == '__main__':  # pragma: no cover
-    logger.info('We can perform an isomophism search as follows:')
-    logger.info('>>> isomorphism_search(mhgraph([[1, 2, 3], [1, 2]]), '
-                'mhgraph([[3, 2, 4], [2, 4]]))')
-    logger.info(isomorphism_search(mhgraph([[1, 2, 3], [1, 2]]),
-                                   mhgraph([[3, 2, 4], [2, 4]])))
-    logger.info('>>> isomorphism_search(mhgraph([[1, 2, 3], [1, 2]]), '
-                'mhgraph([[3, 2, 4], [2, 4]]),return_all=True)')
-    logger.info(isomorphism_search(mhgraph([[1, 2, 3], [1, 2]]),
-                                   mhgraph([[3, 2, 4], [2, 4]]),
-                                   return_all=True))
+if __name__ == "__main__":  # pragma: no cover
+    logger.info("We can perform an isomophism search as follows:")
+    logger.info(
+        ">>> isomorphism_search(mhgraph([[1, 2, 3], [1, 2]]), "
+        "mhgraph([[3, 2, 4], [2, 4]]))"
+    )
+    logger.info(
+        isomorphism_search(mhgraph([[1, 2, 3], [1, 2]]), mhgraph([[3, 2, 4], [2, 4]]))
+    )
+    logger.info(
+        ">>> isomorphism_search(mhgraph([[1, 2, 3], [1, 2]]), "
+        "mhgraph([[3, 2, 4], [2, 4]]),return_all=True)"
+    )
+    logger.info(
+        isomorphism_search(
+            mhgraph([[1, 2, 3], [1, 2]]), mhgraph([[3, 2, 4], [2, 4]]), return_all=True
+        )
+    )

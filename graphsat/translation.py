@@ -18,16 +18,48 @@ MHGraph sat-solvers:
     3. mhgraph_minisat_satcheck: slowest.
 
 """
-import math
+
+import functools as ft
 import itertools as it
+import math
 from typing import Iterator, cast
+
 import more_itertools as mit
 from loguru import logger
-from normal_form.sat import cnf_bruteforce_satcheck, cnf_minisat_satcheck, cnf_pysat_satcheck
-from graphsat import graph, morphism as morph
-from graphsat.mhgraph import HEdge, MHGraph, degree, graph_union, link, mhgraph, pick_min_degree_vertex, sphr, vertices
-from normal_form.cnf import FALSE_CNF, TRUE_CNF, Bool, Lit, absolute_value, lit, neg, Clause, clause, Cnf, cnf, tauto_reduce
+from normal_form.cnf import (
+    FALSE_CNF,
+    TRUE_CNF,
+    Bool,
+    Clause,
+    Cnf,
+    Lit,
+    absolute_value,
+    clause,
+    cnf,
+    lit,
+    neg,
+    tauto_reduce,
+)
+from normal_form.sat import (
+    cnf_bruteforce_satcheck,
+    cnf_minisat_satcheck,
+    cnf_pysat_satcheck,
+)
 from tqdm import tqdm
+
+from graphsat import graph
+from graphsat import morphism as morph
+from graphsat.mhgraph import (
+    HEdge,
+    MHGraph,
+    degree,
+    graph_union,
+    link,
+    mhgraph,
+    pick_min_degree_vertex,
+    sphr,
+    vertices,
+)
 
 # Functions for generating Cnfs from MHGraphs
 # ===========================================
@@ -95,8 +127,9 @@ def cnfs_from_hedge(hedge: HEdge, multiplicity: int) -> Iterator[Cnf]:
     return map(cnf, clause_tuples)
 
 
-def cnfs_from_mhgraph(mhgraph_instance: MHGraph,
-                      randomize: bool = True) -> Iterator[Cnf]:
+def cnfs_from_mhgraph(
+    mhgraph_instance: MHGraph, randomize: bool = True
+) -> Iterator[Cnf]:
     r"""Return all Cnfs supported on a MHGraph.
 
     Args:
@@ -134,8 +167,7 @@ def number_of_cnfs(mhgraph_instance: MHGraph) -> int:
 
     Returns `0` in case of over-saturated graphs.
     """
-    return math.prod(math.comb(2**len(h), m)
-                     for h, m in mhgraph_instance.items())
+    return math.prod(math.comb(2 ** len(h), m) for h, m in mhgraph_instance.items())
 
 
 # Function for generating MHGraphs from Cnfs
@@ -163,13 +195,16 @@ def mhgraph_from_cnf(cnf_instance: Cnf) -> MHGraph:
     reduced_cnf: Cnf = tauto_reduce(cnf_instance)
 
     if reduced_cnf in {TRUE_CNF, FALSE_CNF}:
-        raise ValueError('Cnf reduced to trivial True/False & has no supporting MHGraph.')
+        raise ValueError(
+            "Cnf reduced to trivial True/False & has no supporting MHGraph."
+        )
 
     # Iterator[frozenset[Lit]] <: Iterator[Collection[int]]
     cnf_with_abs_variables: list[frozenset[int | Bool]]
     cnf_with_abs_variables = [
         frozenset({absolute_value(literal).value for literal in clause_instance})
-        for clause_instance in reduced_cnf]  # pylint: disable=not-an-iterable
+        for clause_instance in reduced_cnf
+    ]  # pylint: disable=not-an-iterable
     for fset in cnf_with_abs_variables:
         assert all(isinstance(value, int) for value in fset)
 
@@ -182,7 +217,7 @@ def mhgraph_from_cnf(cnf_instance: Cnf) -> MHGraph:
 
 def is_oversaturated(mhg: MHGraph) -> bool:
     """Return True if any edge of mhg of size n has multiplicity more than 2^n."""
-    return any(mult > 2**len(hedge) for hedge, mult in mhg.items())
+    return any(mult > 2 ** len(hedge) for hedge, mult in mhg.items())
 
 
 def simplify_at_leaves(mhg: MHGraph) -> bool | MHGraph:
@@ -223,10 +258,10 @@ def supports_single_loop(mhg: MHGraph) -> bool | graph.Vertex:
     """
     loops: list[graph.Vertex]
     loops = [vertex for vertex in vertices(mhg) if frozenset([vertex]) in mhg]
-    logger.trace(f'{loops = }')
+    logger.trace(f"{loops = }")
     return loops[0] if loops else False
 
-import functools as ft
+
 @ft.cache
 def simplify_at_loops(mhg: MHGraph) -> bool | MHGraph:
     """If the graph contains a self loop, then project away from vertex.
@@ -234,16 +269,16 @@ def simplify_at_loops(mhg: MHGraph) -> bool | MHGraph:
     This results in a graph that is equisatisfiable to the first.
     """
     if has_double_loop(mhg):
-        logger.trace(f'{mhg} simplified to False because of double loop.')
+        logger.trace(f"{mhg} simplified to False because of double loop.")
         return False
 
     vertex = supports_single_loop(mhg)
     if not vertex:
-        logger.trace(f'{mhg} has no loops')
+        logger.trace(f"{mhg} has no loops")
         return mhg
 
     vertex = cast(graph.Vertex, vertex)
-    logger.trace(f'{vertex = }')
+    logger.trace(f"{vertex = }")
 
     sphr_: tuple[HEdge, ...] = sphr(mhg, vertex)
 
@@ -254,12 +289,13 @@ def simplify_at_loops(mhg: MHGraph) -> bool | MHGraph:
         # already ruled out double loops (or higher), we can be sure that mhg has
         # only one loop.
         assert len(list(mhg.elements())) == 1
-        logger.trace(f'{mhg} simplified to True')
+        logger.trace(f"{mhg} simplified to True")
         return True
 
     sphr_link: MHGraph = graph_union(sphr_, link_)
-    logger.info(f'{mhg} simplified to {sphr_link}')
+    logger.info(f"{mhg} simplified to {sphr_link}")
     return sphr_link
+
 
 @logger.catch
 def simplify_at_leaves_and_loops(mhg: MHGraph) -> bool | MHGraph:
@@ -269,7 +305,7 @@ def simplify_at_leaves_and_loops(mhg: MHGraph) -> bool | MHGraph:
 
     """
     mhg_simp: bool | MHGraph
-    match (mhg_simp := simplify_at_leaves(mhg)):
+    match mhg_simp := simplify_at_leaves(mhg):
         case bool():
             # Reached bool. No further simplification possible.
             return mhg_simp
@@ -278,7 +314,7 @@ def simplify_at_leaves_and_loops(mhg: MHGraph) -> bool | MHGraph:
             return simplify_at_leaves_and_loops(mhg_simp)
         case MHGraph():
             # Leaf simplification done. Try loop simplification.
-            match (mhg_simp := simplify_at_loops(mhg)):
+            match mhg_simp := simplify_at_loops(mhg):
                 case bool():
                     # Reached bool. No further simplification possible.
                     return mhg_simp
@@ -288,14 +324,16 @@ def simplify_at_leaves_and_loops(mhg: MHGraph) -> bool | MHGraph:
                 case MHGraph():
                     # Fixed point reached.
                     return mhg_simp
-    assert False, "unreachable"
+    raise AssertionError("unreachable")
+
 
 # Functions for Checking Satisfiability of MHGraphs
 # =================================================
 
 
-def mhgraph_bruteforce_satcheck(mhgraph_instance: MHGraph,
-                                randomize: bool = True) -> bool:
+def mhgraph_bruteforce_satcheck(
+    mhgraph_instance: MHGraph, randomize: bool = True
+) -> bool:
     """Use brute-force to check satisfiability of a MHGraph.
 
     .. note::
@@ -313,8 +351,12 @@ def mhgraph_bruteforce_satcheck(mhgraph_instance: MHGraph,
 
     """
     if number_of_cnfs(mhgraph_instance):
-        return all(map(cnf_bruteforce_satcheck,
-                       cnfs_from_mhgraph(mhgraph_instance, randomize=randomize)))
+        return all(
+            map(
+                cnf_bruteforce_satcheck,
+                cnfs_from_mhgraph(mhgraph_instance, randomize=randomize),
+            )
+        )
     return False
 
 
@@ -334,10 +376,12 @@ def mhgraph_pysat_satcheck(mhgraph_instance: MHGraph, randomize: bool = True) ->
          and this function immediately returns False.
     """
     number: int = number_of_cnfs(mhgraph_instance)
-    progress_bar = tqdm(cnfs_from_mhgraph(mhgraph_instance, randomize=randomize),
-                        desc='pysat()',
-                        total=number,
-                        leave=False)
+    progress_bar = tqdm(
+        cnfs_from_mhgraph(mhgraph_instance, randomize=randomize),
+        desc="pysat()",
+        total=number,
+        leave=False,
+    )
     return all(cnf_pysat_satcheck(cnf) for cnf in progress_bar) if number else False
 
 
@@ -356,13 +400,18 @@ def mhgraph_minisat_satcheck(mhgraph_instance: MHGraph) -> bool:
     return False
 
 
-if __name__ == '__main__':  # pragma: no cover
-    logger.info('mhgraph_pysat_satcheck() finds all Cnfs supported on a MHGraph\n'
-                + ' '*61 + 'and then sat-checks them using the pysat satchecker.')
-    logger.info('>>> mhgraph_pysat_satcheck()(mhgraph([[1, 2], [2, 3]]))')
+if __name__ == "__main__":  # pragma: no cover
+    logger.info(
+        "mhgraph_pysat_satcheck() finds all Cnfs supported on a MHGraph\n"
+        + " " * 61
+        + "and then sat-checks them using the pysat satchecker."
+    )
+    logger.info(">>> mhgraph_pysat_satcheck()(mhgraph([[1, 2], [2, 3]]))")
     logger.success(mhgraph_pysat_satcheck(mhgraph([[1, 2], [2, 3]])))
-    logger.info('True output indicates that this MHGraph only supports satisfiable Cnfs.')
-    logger.info('\n')
-    logger.info('Given a Cnf we can also ask for its supporting MHGraph.')
-    logger.info('>>> mhgraph_from_cnf(cnf([[1, -2], [2, 3, 4], [1, 2]]))')
+    logger.info(
+        "True output indicates that this MHGraph only supports satisfiable Cnfs."
+    )
+    logger.info("\n")
+    logger.info("Given a Cnf we can also ask for its supporting MHGraph.")
+    logger.info(">>> mhgraph_from_cnf(cnf([[1, -2], [2, 3, 4], [1, 2]]))")
     logger.success(mhgraph_from_cnf(cnf([[1, -2], [2, 3, 4], [1, 2]])))

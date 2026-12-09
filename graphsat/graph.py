@@ -17,6 +17,7 @@ with the following properties:
    - Edges do not have a directionality.
    - Edges do not have a multiplicity.
 """
+
 # Imports from standard library.
 from typing import Collection, FrozenSet, NewType, Set
 
@@ -32,19 +33,20 @@ class Graph(Set[Collection[int]]):  # pylint: disable=too-few-public-methods
 
     def __repr__(self) -> str:
         """Print the Graph in a compact way."""
-        def edge_string(edge_instance: Collection[int]) -> str:
-            return '(' + ','.join(map(str, sorted(edge_instance))) + ')'
 
-        return ','.join(sorted(sorted(map(edge_string, self)), key=len))
+        def edge_string(edge_instance: Collection[int]) -> str:
+            return "(" + ",".join(map(str, sorted(edge_instance))) + ")"
+
+        return ",".join(sorted(sorted(map(edge_string, self)), key=len))
 
 
 # Classes and Types
 # =================
 
-Vertex = NewType('Vertex', int)
+Vertex = NewType("Vertex", int)
 Vertex.__doc__ = """`Vertex` is a subtype of `int`."""
 
-Edge = NewType('Edge', FrozenSet[Vertex])
+Edge = NewType("Edge", FrozenSet[Vertex])
 Edge.__doc__ = """`Edge` is a subtype of `FrozenSet[Vertex]`."""
 
 
@@ -69,7 +71,7 @@ def vertex(positive_int: int) -> Vertex:
 
     """
     if positive_int <= 0:
-        raise ValueError('Vertices should be positive integers.')
+        raise ValueError("Vertices should be positive integers.")
     return Vertex(positive_int)
 
 
@@ -93,10 +95,11 @@ def edge(vertex_collection: Collection[int]) -> Edge:
 
     """
     if not vertex_collection:
-        raise ValueError(f'Encountered empty input {vertex_collection}')
+        raise ValueError(f"Encountered empty input {vertex_collection}")
     if len(vertex_collection) > 2:
-        raise ValueError(f'Encountered a hyperedge in {vertex_collection}. '
-                         'Use MHGraphs instead.')
+        raise ValueError(
+            f"Encountered a hyperedge in {vertex_collection}. Use MHGraphs instead."
+        )
     return Edge(frozenset(map(vertex, vertex_collection)))
 
 
@@ -120,7 +123,7 @@ def graph(edge_collection: Collection[Collection[int]]) -> Graph:
 
     """
     if not edge_collection:
-        raise ValueError(f'Encountered empty input {list(edge_collection)}')
+        raise ValueError(f"Encountered empty input {list(edge_collection)}")
 
     edges: set[Edge] = set(map(edge, edge_collection))
     return Graph(edges)
@@ -140,15 +143,15 @@ def vertices(graph_instance: Graph) -> FrozenSet[Vertex]:
        A frozenset of all Vertices that any Edge of ``graph_instance`` is incident on.
 
     """
-    return frozenset.union(*graph_instance)
+    return frozenset.union(*graph_instance)  # ty: ignore[invalid-argument-type, invalid-explicit-return]
 
 
-if __name__ == '__main__':  # pragma: no cover
-    logger.info('Simple graphs can be constructed using the graph() function.')
-    logger.info('This function gets rid of duplicate edges.')
-    logger.info('>>> graph([[1, 2], [1, 2], [2, 3], [3, 1], [3, 2]])')
+if __name__ == "__main__":  # pragma: no cover
+    logger.info("Simple graphs can be constructed using the graph() function.")
+    logger.info("This function gets rid of duplicate edges.")
+    logger.info(">>> graph([[1, 2], [1, 2], [2, 3], [3, 1], [3, 2]])")
     logger.info(graph([[1, 2], [1, 2], [2, 3], [3, 1], [3, 2]]))
-    logger.info('\n')
-    logger.info('Given a Graph, we can get its set of vertices using vertices().')
-    logger.info('>>> vertices(graph([[1, 2], [3, 1]]))')
+    logger.info("\n")
+    logger.info("Given a Graph, we can get its set of vertices using vertices().")
+    logger.info(">>> vertices(graph([[1, 2], [3, 1]]))")
     logger.info(vertices(graph([[1, 2], [3, 1]])))

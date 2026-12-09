@@ -16,55 +16,54 @@ list:
 	@just --list
 
 
-# Check version of python.
+# Check that uv is installed and the lockfile is up to date.
 check-py:
-	# Check poetry installation and pyproject.toml is healthy.
-	poetry check
-	# Print environment being used by poetry.
-	poetry env info
-	# Make sure you are using Python >= 3.10
+	uv --version
+	uv lock --check
 
-# Install all pip requirements for "graphsat" project.
+# Install all requirements for "graphsat" project (Python >= 3.11.5).
 install: check-py
-	poetry install
-	poetry run nbstripout --install
+	uv sync
+	uv run nbstripout --install
 	# Consider running "just test" for testing the project.
 
 # Update dependendencies (for package devs only).
 update:
-	poetry self update
-	poetry update
-	poetry run pip-audit
+	uv self update
+	uv lock --upgrade
+	uv sync
+	uv run pip-audit
 
 # Lint and check the codebase for style.
 lint:
-	poetry run autoflake --in-place --recursive --expand-star-imports --remove-all-unused-imports graphsat/* tests/*
-	poetry run isort graphsat/ tests/
-	poetry run pylint -vvv graphsat/ tests/
-	poetry run pycodestyle graphsat/ tests/
-	poetry run pydocstyle graphsat/ tests/
-	poetry run interrogate -v --fail-under 82 graphsat/
+	uv run ruff check graphsat/ tests/
+	uv run ruff format --check graphsat/ tests/
+	uv run interrogate -v --fail-under 82 graphsat/
 
-# Typecheck the code using mypy.
+# Auto-fix lint issues and format the code.
+fmt:
+	uv run ruff check --fix graphsat/ tests/
+	uv run ruff format graphsat/ tests/
+
+# Typecheck the code using ty.
 typecheck files = "":
-	poetry run mypy {{files}}
-	# poetry run nbqa mypy benchmarking/
+	uv run ty check {{files}}
 	# Consider running "just lint" for linting the code.
 
 # Run all the tests.
-test flags = "--cov-report term-missing --cov=graphsat --cov-fail-under=62 --workers auto":
+test flags = "--cov-report term-missing --cov=graphsat --cov-fail-under=62 -n auto":
 	# Helpful command for debugging: just test "-x --ff -v -s --pdb"
-	poetry run pytest {{flags}}
+	uv run pytest {{flags}}
 	# To test Jupyter notebooks, uncomment the following:
-	# poetry run pytest --nbmake --nbmake-timeout=30 benchmarking/*.ipynb
+	# uv run pytest --nbmake --nbmake-timeout=30 benchmarking/*.ipynb
 	# Consider running "just typecheck" for statically checking types.
 
 # Run the "if __name__ == "__main__" block of all the scripts.
 mains:
-	python -m graphsat.cnf
-	python -m graphsat.graph
-	python -m graphsat.mhgraph
-	python -m graphsat.sat
+	uv run python -m graphsat.cnf
+	uv run python -m graphsat.graph
+	uv run python -m graphsat.mhgraph
+	uv run python -m graphsat.sat
 
 
 # Remove cache files.

@@ -88,15 +88,15 @@ def suspects(v: int = config.ARGDOCS['v'],
     cli_args: config.ArgsType = (v, emin, emax, mixed, multi)
 
     if USE_CONDA:
-        conda_env_path: Path = Path('~/.miniconda3/envs/sage')
-        command: str = f'conda run -p {conda_env_path} suspects.sage'
+        conda_env_path: Path = Path('~/.miniconda3/envs/sage').expanduser()
+        command: list[str] = ['conda', 'run', '-p', str(conda_env_path), 'suspects.sage']
     else:
-        command = f'sage suspects.sage'
+        command = ['sage', 'suspects.sage']
     suspects_file: str = config.files('suspects', cli_args)
-    logger.info(f'Running "{command}"')
-    subprocess.run(f'{command} {v} {emin} {emax} {mixed} {multi}',
-                   check=True, shell=True)
-    subprocess.run(f'wc -l {suspects_file}', check=True, shell=True)
+    logger.info(f'Running "{" ".join(command)}"')
+    subprocess.run([*command, str(v), str(emin), str(emax), mixed, multi],
+                   check=True)
+    subprocess.run(['wc', '-l', suspects_file], check=True)
 
 
 @app.command()
@@ -112,7 +112,7 @@ def criminals(v: int = config.ARGDOCS['v'],
     criminals_file: str = config.files('criminals', cli_args)
     crim.check_suspects_and_write_results(*cli_args)
     print()
-    subprocess.run(f'wc -l {criminals_file}', check=True, shell=True)
+    subprocess.run(['wc', '-l', criminals_file], check=True)
 
 
 @app.command()
@@ -126,7 +126,7 @@ def reduce_criminals(v: int = config.ARGDOCS['v'],
     rbr.write_reduced_criminals(*cli_args)
     criminals_reduced_file: str = config.files('criminals_reduced', cli_args)
     print()
-    subprocess.run(f'wc -l {criminals_reduced_file}', check=True, shell=True)
+    subprocess.run(['wc', '-l', criminals_reduced_file], check=True)
 
 
 @app.command()
@@ -139,7 +139,7 @@ def readable_criminals(v: int = config.ARGDOCS['v'],
     cli_args: config.ArgsType = (v, emin, emax, mixed, multi)
     readable.write_criminals_reduced_to_human_readable(*cli_args)
     criminals_readable_file: str = config.files('criminals_reduced_human', cli_args)
-    subprocess.run(f'wc -l {criminals_readable_file}', check=True, shell=True)
+    subprocess.run(['wc', '-l', criminals_readable_file], check=True)
 
 
 
@@ -147,9 +147,9 @@ def readable_criminals(v: int = config.ARGDOCS['v'],
 def combine_criminals() -> None:
     """Combine all criminals into one dat file."""
     combine.combine_criminals()
-    subprocess.run('wc -l criminals_default.dat', check=True, shell=True)
-    subprocess.run('wc -l criminals_combined.dat', check=True, shell=True)
-    subprocess.run('wc -l criminals_combined_human.dat', check=True, shell=True)
+    subprocess.run(['wc', '-l', 'criminals_default.dat'], check=True)
+    subprocess.run(['wc', '-l', 'criminals_combined.dat'], check=True)
+    subprocess.run(['wc', '-l', 'criminals_combined_human.dat'], check=True)
 
 
 @app.command()

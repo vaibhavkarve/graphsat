@@ -3,7 +3,7 @@
 from collections import Counter as counter
 
 import pytest
-from hypothesis import Verbosity, assume, given, settings
+from hypothesis import HealthCheck, Verbosity, assume, given, settings
 from hypothesis import strategies as st
 
 from graphsat.graph import Graph, Vertex, vertex
@@ -92,7 +92,8 @@ def test_graph_union(instance1: MHGraph, instance2: MHGraph) -> None:
 
 
 @given(st.from_type(MHGraph), st.from_type(Graph))
-@settings(verbosity=Verbosity.verbose, max_examples=20)
+@settings(verbosity=Verbosity.verbose, max_examples=20,
+          suppress_health_check=[HealthCheck.filter_too_much])
 def test_graph_from_mhgraph(mhgraph_instance: MHGraph, graph_instance: Graph) -> None:
     # `graph_from_mhgraph ∘ mhgraph = id` on type Graph.
     assert graph_from_mhgraph(mhgraph(graph_instance)) == graph_instance

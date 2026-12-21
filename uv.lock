@@ -847,7 +847,7 @@ requires-dist = [
     { name = "loguru", specifier = ">=0.6.0" },
     { name = "more-itertools", specifier = ">=8.14.0" },
     { name = "multipledispatch", specifier = ">=0.6.0" },
-    { name = "normal-form", git = "https://github.com/vaibhavkarve/normal-form?rev=fc99abdedf87136b3d77815a05663f82579b93c4" },
+    { name = "normal-form", git = "https://github.com/vaibhavkarve/normal-form?rev=d93b087881cd10729aed170bfcd78cb9b8e9eb56" },
     { name = "python-sat", extras = ["aiger", "pblib"], specifier = ">=0.1.7.dev19" },
     { name = "tabulate", specifier = ">=0.8.10" },
     { name = "tqdm", specifier = ">=4.66.3" },
@@ -1832,7 +1832,7 @@ wheels = [
 [[package]]
 name = "normal-form"
 version = "0.3.0"
-source = { git = "https://github.com/vaibhavkarve/normal-form?rev=fc99abdedf87136b3d77815a05663f82579b93c4#fc99abdedf87136b3d77815a05663f82579b93c4" }
+source = { git = "https://github.com/vaibhavkarve/normal-form?rev=d93b087881cd10729aed170bfcd78cb9b8e9eb56#d93b087881cd10729aed170bfcd78cb9b8e9eb56" }
 dependencies = [
     { name = "loguru" },
     { name = "more-itertools" },

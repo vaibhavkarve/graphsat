@@ -1,10 +1,9 @@
 #! /usr/bin/env python3.8
 
 
-from normal_form.sxpr import AtomicSxpr, SatSxpr
-
 from graphsat.mhgraph import mhgraph
 from graphsat.operations import sat_and, satg
+from graphsat.sxpr import AtomicSxpr, SatSxpr
 
 
 def test_satg() -> None:

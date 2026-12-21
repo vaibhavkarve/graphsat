@@ -88,8 +88,3 @@ extra-paths = ["stubs"]
 
 [tool.ty.src]
 include = ["graphsat", "tests"]
-
-# normal-form 0.3.0 is not on PyPI yet. Until it is, install it from the commit where
-# normal-form PR 152 merged. Remove this table and run `uv lock` once 0.3.0 is released.
-[tool.uv.sources]
-normal-form = { git = "https://github.com/vaibhavkarve/normal-form", rev = "d93b087881cd10729aed170bfcd78cb9b8e9eb56" }

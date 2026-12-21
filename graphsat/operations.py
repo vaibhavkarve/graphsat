@@ -7,13 +7,13 @@ from typing import Callable, Iterator, List, Set, Union, cast
 from loguru import logger
 from multipledispatch import dispatch
 from normal_form import cnf, prop, sat
-from normal_form.sxpr import AtomicSxpr, SatSxpr
 from typing_extensions import assert_never
 
 import graphsat.morphism as morph
 from graphsat import translation
 from graphsat.graph import Vertex, vertex
 from graphsat.mhgraph import GraphNode, MHGraph, degree, graph_union, mhgraph
+from graphsat.sxpr import AtomicSxpr, SatSxpr
 
 
 def satg(arg: bool | MHGraph | SatSxpr[bool | MHGraph]) -> bool:

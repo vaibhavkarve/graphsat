@@ -29,7 +29,6 @@ from loguru import logger
 from normal_form.cnf import (
     FALSE_CNF,
     TRUE_CNF,
-    Bool,
     Clause,
     Cnf,
     Lit,
@@ -199,12 +198,11 @@ def mhgraph_from_cnf(cnf_instance: Cnf) -> MHGraph:
             "Cnf reduced to trivial True/False & has no supporting MHGraph."
         )
 
-    # Iterator[frozenset[Lit]] <: Iterator[Collection[int]]
-    cnf_with_abs_variables: list[frozenset[int | Bool]]
-    cnf_with_abs_variables = [
-        frozenset({absolute_value(literal).value for literal in clause_instance})
+    # Literals are plain ints (or Bools), so absolute_value gives the Variable itself.
+    cnf_with_abs_variables: list[frozenset[Lit]] = [
+        frozenset({absolute_value(literal) for literal in clause_instance})
         for clause_instance in reduced_cnf
-    ]  # pylint: disable=not-an-iterable
+    ]
     for fset in cnf_with_abs_variables:
         assert all(isinstance(value, int) for value in fset)
 

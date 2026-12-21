@@ -51,7 +51,7 @@ typecheck files = "":
 	# Consider running "just lint" for linting the code.
 
 # Run all the tests.
-test flags = "--cov-report term-missing --cov=graphsat --cov-fail-under=62 -n auto":
+test flags = "--cov-report term-missing --cov=graphsat --cov-fail-under=78 -n auto":
 	# Helpful command for debugging: just test "-x --ff -v -s --pdb"
 	uv run pytest {{flags}}
 	# To test Jupyter notebooks, uncomment the following:

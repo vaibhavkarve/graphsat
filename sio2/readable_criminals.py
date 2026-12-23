@@ -32,7 +32,7 @@ def rw_subterm(pattern_subterm: Term, term: Term) -> Term:
         return term
 
     has_mhg: bool
-    has_mhg, subgraph_map = morph.subgraph_search(pattern_subterm.mhg, term.mhg, False)
+    has_mhg, subgraph_map = morph.subgraph_search(pattern_subterm.mhg, term.mhg, return_all=False)
     if not has_mhg:
         return term
 

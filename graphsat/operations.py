@@ -16,7 +16,8 @@ from graphsat.mhgraph import GraphNode, MHGraph, degree, graph_union, mhgraph
 from graphsat.sxpr import AtomicSxpr, SatSxpr
 
 
-def satg(arg: bool | MHGraph | SatSxpr[bool | MHGraph]) -> bool:
+# A bool is a known sat status, not a flag.
+def satg(arg: bool | MHGraph | SatSxpr[bool | MHGraph]) -> bool:  # noqa: FBT001
     """Sat-solve if it is a graph. Else just return the bool."""
     match arg:
         case bool():
@@ -30,14 +31,18 @@ def satg(arg: bool | MHGraph | SatSxpr[bool | MHGraph]) -> bool:
 
 
 def sat_and(
-    graph1: Union[bool, MHGraph, AtomicSxpr], graph2: Union[bool, MHGraph, AtomicSxpr]
+    # A bool is a known sat status, not a flag.
+    graph1: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
+    graph2: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
 ) -> bool:
     """Return the conjunction of the sat-status of each graph."""
     return satg(graph1) and satg(graph2)
 
 
 def sat_or(
-    graph1: Union[bool, MHGraph, AtomicSxpr], graph2: Union[bool, MHGraph, AtomicSxpr]
+    # A bool is a known sat status, not a flag.
+    graph1: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
+    graph2: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
 ) -> bool:
     """Return the disjunction of the sat-status of each graph."""
     return satg(graph1) or satg(graph2)

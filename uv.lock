@@ -847,7 +847,7 @@ requires-dist = [
     { name = "loguru", specifier = ">=0.6.0" },
     { name = "more-itertools", specifier = ">=8.14.0" },
     { name = "multipledispatch", specifier = ">=0.6.0" },
-    { name = "normal-form", specifier = ">=0.3.0" },
+    { name = "normal-form", specifier = ">=0.7.0" },
     { name = "python-sat", extras = ["aiger", "pblib"], specifier = ">=0.1.7.dev19" },
     { name = "tabulate", specifier = ">=0.8.10" },
     { name = "tqdm", specifier = ">=4.66.3" },
@@ -1831,16 +1831,15 @@ wheels = [
 
 [[package]]
 name = "normal-form"
-version = "0.3.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "loguru" },
-    { name = "more-itertools" },
     { name = "python-sat" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6d/58/0a37066c387f8864d0180dfb8eb087a4d0dfd94cb806981532863727b9c1/normal_form-0.3.0.tar.gz", hash = "sha256:84d808a0e012f6b1175e72eb2e772d65c22f4e73419f7c7f3a6ed9f6816dfab1", size = 34210, upload-time = "2026-12-21T15:55:35.699Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7e/23/f533d1b14ca96bf37a00f598c7f7506e6a581da56434508a2a5ec1a2360b/normal_form-0.7.0.tar.gz", hash = "sha256:182ac91a2d3d44511fbfb4a5c5dfa50e936ff872d9d77901171a5f12401ab288", size = 69671, upload-time = "2026-12-23T17:54:45.102Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/f5/3cc57886fecddbf59e9895517ebeda87598ce9cd6f11e38402810c6f8b67/normal_form-0.3.0-py3-none-any.whl", hash = "sha256:2164ef34b6a33310c72a82d9cbb950b27425b4c5af9b379fbb9d0a26d125b2ac", size = 38135, upload-time = "2026-12-21T15:55:34.742Z" },
+    { url = "https://files.pythonhosted.org/packages/54/25/8ad0b4e74545076fe09aec994e1fd0a0cc6587423b6fa7a49610b3169276/normal_form-0.7.0-py3-none-any.whl", hash = "sha256:77afd0dc9ec4dafc2fb22f57f9ed846f65400588039905f048931f44436098c7", size = 79112, upload-time = "2026-12-23T17:54:43.909Z" },
 ]
 
 [[package]]

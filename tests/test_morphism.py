@@ -151,7 +151,7 @@ def test_generate_vertexmaps() -> None:
         hgraph([[11, 12], [11, 12]]),
     ) in list(
         generate_vertexmaps(
-            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), True
+            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), injective=True
         )
     )
     assert inj(
@@ -160,7 +160,7 @@ def test_generate_vertexmaps() -> None:
         hgraph([[11, 12], [11, 12]]),
     ) in list(
         generate_vertexmaps(
-            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), True
+            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), injective=True
         )
     )
     assert vertexmap(
@@ -169,7 +169,7 @@ def test_generate_vertexmaps() -> None:
         hgraph([[11, 12], [11, 12]]),
     ) not in list(
         generate_vertexmaps(
-            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), True
+            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), injective=True
         )
     )
     assert vertexmap(
@@ -178,7 +178,7 @@ def test_generate_vertexmaps() -> None:
         hgraph([[11, 12], [11, 12]]),
     ) in list(
         generate_vertexmaps(
-            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), False
+            hgraph([[1, 2], [1, 2]]), hgraph([[11, 12], [11, 12]]), injective=False
         )
     )
 
@@ -212,11 +212,15 @@ def test_subgraph_search(
 
 @pytest.mark.parametrize("return_all", [(True,), (False,)])
 def test_subgraph_search2(return_all: bool) -> None:
-    assert subgraph_search(mhgraph([[1]]), mhgraph([[11, 12]]), return_all) == (
+    assert subgraph_search(
+        mhgraph([[1]]), mhgraph([[11, 12]]), return_all=return_all
+    ) == (
         False,
         None,
     )
-    assert subgraph_search(mhgraph([[1, 2]]), mhgraph([[1, 2, 3]]), return_all) == (
+    assert subgraph_search(
+        mhgraph([[1, 2]]), mhgraph([[1, 2, 3]]), return_all=return_all
+    ) == (
         False,
         None,
     )
@@ -252,3 +256,8 @@ def test_isomorphism_search() -> None:
         False,
         None,
     )
+
+
+def test_return_all_is_keyword_only() -> None:
+    with pytest.raises(TypeError, match="positional argument"):
+        isomorphism_search(mhgraph([[1]]), mhgraph([[11]]), False)  # ty: ignore[too-many-positional-arguments]

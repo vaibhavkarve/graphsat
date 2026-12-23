@@ -183,7 +183,7 @@ def morphism(ivmap: InjectiveVertexMap) -> Optional[Morphism]:
 
 
 def generate_vertexmaps(
-    hgraph1: HGraph, hgraph2: Optional[HGraph] = None, injective: bool = True
+    hgraph1: HGraph, hgraph2: Optional[HGraph] = None, *, injective: bool = True
 ) -> Iterator[Union[VertexMap, InjectiveVertexMap]]:
     """Generate all the (Injective)VertexMaps from domain HGraph to codomain HGraph.
 
@@ -287,7 +287,7 @@ def is_immediate_subgraph(mhg1: MHGraph, mhg2: MHGraph) -> bool:
 
 
 def subgraph_search(
-    mhg1: MHGraph, mhg2: MHGraph, return_all: bool
+    mhg1: MHGraph, mhg2: MHGraph, *, return_all: bool
 ) -> Tuple[bool, None | Morphism | Iterator[Morphism]]:
     """Brute-force subgraph search algorithm extended to MHGraphs.
 
@@ -360,7 +360,7 @@ def subgraph_search(
 
 
 def isomorphism_search(
-    mhg1: MHGraph, mhg2: MHGraph, return_all: bool = False
+    mhg1: MHGraph, mhg2: MHGraph, *, return_all: bool = False
 ) -> Tuple[bool, Union[None, Morphism, Iterator[Morphism]]]:
     """Brute-force isomorphism-search algorithm extended to MHGraphs.
 

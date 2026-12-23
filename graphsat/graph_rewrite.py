@@ -71,7 +71,7 @@ def satcheck_entangled(
 
 
 def compute_all_two_partitions_of_link(
-    mhg_: MHGraph, vertex: graph.Vertex, guarantee_nonempty: bool = True
+    mhg_: MHGraph, vertex: graph.Vertex, *, guarantee_nonempty: bool = True
 ) -> Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]]:
     """Compute the link and then all nonempty 2-paritions of the link."""
     link: tuple[mhg.HEdge, ...] = mhg.link(mhg_, vertex)
@@ -96,7 +96,7 @@ def compute_all_two_partitions_of_link(
 
 
 def local_rewrite(
-    mhg_: MHGraph, vertex: graph.Vertex = graph.vertex(1), print_full: bool = False
+    mhg_: MHGraph, vertex: graph.Vertex = graph.vertex(1), *, print_full: bool = False
 ) -> dict[Any, Any]:
     """Rewrite under the assumption that the graph is only partially known.
 
@@ -199,7 +199,7 @@ def satcheck_partition(
 
 
 def decompose_at_vertex(
-    mhg_: MHGraph, vertex: graph.Vertex, hyperbolic_only: bool = False
+    mhg_: MHGraph, vertex: graph.Vertex, *, hyperbolic_only: bool = False
 ) -> bool:
     """Decompose mhg at a specified vertex."""
     # sphr is empty iff every HEdge of mhg is incident on vertex.
@@ -238,7 +238,7 @@ def decompose_at_vertex(
 
 
 @ft.lru_cache(maxsize=1024)
-def decompose(mhg_: MHGraph, hyperbolic_only: bool = False) -> bool:
+def decompose(mhg_: MHGraph, *, hyperbolic_only: bool = False) -> bool:
     """Decompose using entangled graph-rewrite terms at max-degree vertex.
 
     We decompose and then reduce using `reduce_entangled()` before returning
@@ -287,7 +287,7 @@ if __name__ == "__main__":  # pragma: no cover
     time0 = time()
     # (124 ∧ 134 ∧ 135 ∧ 152)
     G = mhg.mhgraph([[1, 2, 4], [1, 3, 4], [1, 3, 5], [1, 2, 5]])
-    lrw = local_rewrite(G, graph.vertex(1), False)
+    lrw = local_rewrite(G, graph.vertex(1), print_full=False)
     print()
     print(tabulate(lrw))
     logger.info(f"Total time taken = {round(time() - time0, 2)}s")

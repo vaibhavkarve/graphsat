@@ -127,7 +127,7 @@ def cnfs_from_hedge(hedge: HEdge, multiplicity: int) -> Iterator[Cnf]:
 
 
 def cnfs_from_mhgraph(
-    mhgraph_instance: MHGraph, randomize: bool = True
+    mhgraph_instance: MHGraph, *, randomize: bool = True
 ) -> Iterator[Cnf]:
     r"""Return all Cnfs supported on a MHGraph.
 
@@ -330,7 +330,7 @@ def simplify_at_leaves_and_loops(mhg: MHGraph) -> bool | MHGraph:
 
 
 def mhgraph_bruteforce_satcheck(
-    mhgraph_instance: MHGraph, randomize: bool = True
+    mhgraph_instance: MHGraph, *, randomize: bool = True
 ) -> bool:
     """Use brute-force to check satisfiability of a MHGraph.
 
@@ -359,7 +359,9 @@ def mhgraph_bruteforce_satcheck(
 
 
 @ft.cache
-def mhgraph_pysat_satcheck(mhgraph_instance: MHGraph, randomize: bool = True) -> bool:
+def mhgraph_pysat_satcheck(
+    mhgraph_instance: MHGraph, *, randomize: bool = True
+) -> bool:
     """Use the `pysat` library's Minisat22 solver to check satisfiability of a MHGraph.
 
     Args:

@@ -12,11 +12,11 @@ import multiprocessing as mp
 from collections import Counter as counter
 from typing import Counter, Iterator
 
-import cnf
-import graph
-import mhgraph as mhg
-import sat
+from normal_form import cnf, sat
 from tqdm import tqdm
+
+import graphsat.mhgraph as mhg
+from graphsat import graph, translation
 
 
 def hyperbolic_filter(vertices: frozenset[graph.Vertex], cnf_: cnf.Cnf) -> bool:
@@ -38,13 +38,13 @@ def generate_hyperbolic_cnfs(mhgraph: mhg.MHGraph) -> Iterator[cnf.Cnf]:
     """
     vertices: frozenset[graph.Vertex] = mhg.vertices(mhgraph)
     return filter(lambda cnf_: hyperbolic_filter(vertices, cnf_),
-                  sat.cnfs_from_mhgraph(mhgraph))
+                  translation.cnfs_from_mhgraph(mhgraph))
 
 
 def mhgraph_hyperbolic_satcheck(mhgraph: mhg.MHGraph) -> bool:
     """Return True if all hyperbolic Cnfs on the mhgraph are satisfiable.
 
-    Currently this function is slower than sat.mhgraph_pysat_satcheck.
+    Currently this function is slower than translation.mhgraph_pysat_satcheck.
     """
     return  all(map(sat.cnf_pysat_satcheck, generate_hyperbolic_cnfs(mhgraph)))
 

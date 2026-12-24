@@ -10,15 +10,14 @@ import multiprocessing as mp
 from typing import Any, Iterator, NamedTuple, Optional, cast
 
 import config
+import dat_management as datm
 import more_itertools as mit
 import typer
 from loguru import logger
 
 import graphsat.mhgraph as mhg
 import graphsat.morphism as morph
-import graphsat.sat
-from graphsat.cnf import TRUE
-from graphsat.graph import Vertex, vertex
+import graphsat.operations as op
 
 # pylint: disable=invalid-name
 app = typer.Typer(add_completion=False)
@@ -81,6 +80,6 @@ def write_reduced_criminals(v: int = config.ARGDOCS['v'],
 if __name__ == '__main__':
     app()
     g: mhg.MHGraph = mhg.mhgraph([[1, 2, 3], [1,3,4], [2,3,4], [1,4,5], [2,4,5]])
-    g1: mhg.GraphNode = make_tree(g, None)
+    g1: mhg.GraphNode = op.make_tree(g, None)
     print(g1)
     print(g1.leaves)

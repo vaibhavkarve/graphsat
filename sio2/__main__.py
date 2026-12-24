@@ -6,13 +6,13 @@
 from typing import Iterator
 
 import dat_management as datm
-import graph_collapse as gcol
-import graph_rewrite as grw
-import mhgraph as mhg
-import operations as op
-import reduce_by_rules as rbr
 from loguru import logger
 from tqdm import tqdm
+
+import graphsat.graph_collapse as gcol
+import graphsat.graph_rewrite as grw
+import graphsat.mhgraph as mhg
+import graphsat.operations as op
 
 
 @logger.catch
@@ -24,7 +24,7 @@ def satcheck_triangulations(hyperbolic_only=False) -> None:
     """
     dat: Iterator[mhg.MHGraph] = datm.read_dat('triangulations.dat')
     for triangulation in tqdm(dat):
-        tree: rbr.GraphNode = rbr.make_tree(triangulation, None)
+        tree: mhg.GraphNode = op.make_tree(triangulation, None)
         logger.info(f'{triangulation = }')
         print(tree)
         logger.info(f'leaves = {tree.leaves}')
@@ -52,8 +52,8 @@ if __name__ == '__main__':
     from time import time
 
     time0 = time()
-    logger.disable('graph_rewrite')
-    logger.disable('sat')
+    logger.disable('graphsat.graph_rewrite')
+    logger.disable('graphsat.translation')
 
     #satcheck_triangulations(hyperbolic_only=True)
     #logger.debug(f'Total time = {round(time() - time0, 2)}s')

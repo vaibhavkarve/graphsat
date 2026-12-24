@@ -13,8 +13,9 @@ rewrite tree.
 from typing import Optional
 
 import anytree as at
-import mhgraph as mhg
-from graph import Vertex, vertex
+
+import graphsat.mhgraph as mhg
+from graphsat.graph import Vertex, vertex
 
 
 class GraphNode(at.NodeMixin):

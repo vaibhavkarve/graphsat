@@ -1,21 +1,19 @@
-#!/usr/bin/env python3.8
 """An implementation of the Local graph rewriting algorithm."""
 
 # Imports from standard library.
 import functools as ft
 import itertools as it
 from collections import defaultdict
-from typing import Any, Iterator, Sequence, cast
+from collections.abc import Iterator, Sequence
+from typing import Any, cast
 
 # Imports from third-paty modules.
 import more_itertools as mit
-from colorama import init
 from loguru import logger
 
 # Importing because single-dispatch does not do well with imported
 # types.
 from normal_form import cnf, prop, sat
-from tabulate import tabulate
 
 # Imports from local modules.
 import graphsat.graph_collapse as gcol
@@ -40,7 +38,7 @@ def decompose_pair(hyp1_hyp2: tuple[list[mhg.HEdge], list[mhg.HEdge]]) -> bool:
 
 
 def satcheck_independent(sphr_hyp1: MHGraph, sphr_hyp2: MHGraph) -> bool:
-    """Satcheck as if the pieces are indpendent.
+    """Satcheck as if the pieces are independent.
 
     This is a heuristic check.  The entangled version is SAT if this
     function returns True.
@@ -57,15 +55,13 @@ def satcheck_entangled(
     Return True iff ∀xₛ ∈ cnfs_sphr, ∀xₕ₁ ∈ cnfs_hyp1 and ∀xₕ₂ ∈
     cnfs_hyp2 we have (xₛ ∧ xₕ₁) ∼ ⊤ *or* (xₛ ∧ xₕ₂) ∼ ⊤.
     """
-    cnf_satcheck = sat.cnf_pysat_satcheck
-
     for x_sph, x_hyp1 in it.product(cnfs_sphr, cnfs_hyp1):
         x_sph_hyp1: cnf.Cnf = prop.cnf_and_cnf(x_sph, x_hyp1)
 
-        if not cnf_satcheck(x_sph_hyp1):
+        if not sat.cnf_pysat_satcheck(x_sph_hyp1):
             for x_hyp2 in cnfs_hyp2:
                 x_sph_hyp2: cnf.Cnf = prop.cnf_and_cnf(x_sph, x_hyp2)
-                if not cnf_satcheck(x_sph_hyp2):
+                if not sat.cnf_pysat_satcheck(x_sph_hyp2):
                     return False
     return True
 
@@ -81,7 +77,7 @@ def compute_all_two_partitions_of_link(
     assert link, "Link should be nonempty."
 
     if guarantee_nonempty:
-        # because user is ecpected to simplify at all degree 1 vertices.`
+        # because user is expected to simplify at all degree 1 vertices.
         assert len(link) > 1, (
             "Simplify graph using "
             " `translation.simplify_at_leaves_and_loops` or"
@@ -90,9 +86,7 @@ def compute_all_two_partitions_of_link(
 
     # All 2-partitions of the link. Guaranteed to be a nonempty iter if
     # guarantee_nonempty is set to True (default).
-    return cast(
-        Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]], mit.set_partitions(link, 2)
-    )
+    return cast(Iterator[tuple[list[mhg.HEdge], list[mhg.HEdge]]], mit.set_partitions(link, 2))
 
 
 def local_rewrite(
@@ -125,25 +119,22 @@ def local_rewrite(
     rewritten_cnfs: set[cnf.Cnf] = set()
     for hyp1, hyp2 in two_partitions:
         hyp1_hyp2: set[cnf.Cnf] = op.graph_or(mhgraph(hyp1), mhgraph(hyp2))
-        sphr_hyp: set[cnf.Cnf] = op.graph_and(sphr_mhg_, hyp1_hyp2)  # ty: ignore[invalid-argument-type, invalid-assignment]
+        sphr_hyp: set[cnf.Cnf] = op.graph_and(sphr_mhg_, hyp1_hyp2)
 
         rewritten_cnfs |= sphr_hyp
-
-    # with mp.Pool() as pool:
-    #    rewritten_cnfs = pool.map(csimp.reduce_cnf, rewritten_cnfs)
 
     grouping: dict[Any, Any] = gcol.create_grouping(set(rewritten_cnfs))
 
     if not print_full:
-        grouping_new = defaultdict(list)
+        grouping_new: defaultdict[str, list[MHGraph | gcol.TF_Graph]] = defaultdict(list)
         for k, v in grouping.items():
-            if v == {"Complete"}:
+            if v == "Complete":
                 grouping_new["Complete"].append(k)
             else:
                 grouping_new["Incomplete"].append(k)
         print(dict(grouping_new))
     else:
-        print("\n", tabulate(grouping, headers=list(grouping.keys()), showindex=True))
+        print("\n", gcol.grouping_table(grouping))
     return grouping
 
 
@@ -169,21 +160,16 @@ def satcheck_partition(
 
     if hyp1_oversaturated:
         logger.trace(f"{hyp1 = } is over-saturated.")
-        if not decompose(sphr_union_hyp2):
-            return False
-        return True
+        return decompose(sphr_union_hyp2)
 
     if hyp2_oversaturated:
         logger.trace(f"{hyp2 = } is over-saturated.")
-        if not decompose(sphr_union_hyp1):
-            return False
-        return True
+        return decompose(sphr_union_hyp1)
 
     # Perform heuristic check
     if satcheck_independent(sphr_union_hyp1, sphr_union_hyp2):
         logger.trace(
-            f"{sphr_union_hyp1} ∨ {sphr_union_hyp2} is SAT, "
-            "determined by heuristic check."
+            f"{sphr_union_hyp1} ∨ {sphr_union_hyp2} is SAT, determined by heuristic check."
         )
         return True
 
@@ -192,8 +178,8 @@ def satcheck_partition(
     cnfs_sphr: Iterator[cnf.Cnf] = translation.cnfs_from_mhgraph(mhg.mhgraph(sphr))
 
     if not satcheck_entangled(cnfs_sphr, cnfs_hyp1, list(cnfs_hyp2)):
-        logger.trace(f"{mhg_} is UNSAT, determined by reduce_entangled()")
-        print(f"{mhg_} is UNSAT, determined by reduce_entangled()")
+        logger.trace(f"{mhg_} is UNSAT, determined by satcheck_entangled()")
+        print(f"{mhg_} is UNSAT, determined by satcheck_entangled()")
         return False
     return True
 
@@ -226,7 +212,7 @@ def decompose_at_vertex(
 
     # Conjunction over all partitions.  hyp1 and hyp2 guaranteed to be
     # nonempty.
-    status_partitions = map(
+    status_partitions: Iterator[bool] = map(
         lambda hyp1_hyp2: satcheck_partition(mhg_, sphr, hyp1_hyp2), two_partitions
     )
     if not all(status_partitions):
@@ -241,10 +227,10 @@ def decompose_at_vertex(
 def decompose(mhg_: MHGraph, *, hyperbolic_only: bool = False) -> bool:
     """Decompose using entangled graph-rewrite terms at max-degree vertex.
 
-    We decompose and then reduce using `reduce_entangled()` before returning
+    We decompose and then reduce using `satcheck_entangled()` before returning
     the result.
     """
-    mhg_simp = translation.simplify_at_leaves_and_loops(mhg_)
+    mhg_simp: bool | MHGraph = translation.simplify_at_leaves_and_loops(mhg_)
     if isinstance(mhg_simp, bool):
         # mhg either a) has two or more loops at a vertex, or b) is
         # isomorphic to a single-loop graph or c) has only leaf edges.
@@ -261,7 +247,7 @@ def decompose(mhg_: MHGraph, *, hyperbolic_only: bool = False) -> bool:
     )
     # mhg_ now has no leaves.
     assert all(mhg.degree(v, mhg_) > 1 for v in mhg.vertices(mhg_)), (
-        "simplify_at_leaves_and_liips() failed to simplify all leaves."
+        "simplify_at_leaves_and_loops() failed to simplify all leaves."
     )
 
     vert: graph.Vertex = mhg.pick_max_degree_vertex(mhg_)
@@ -272,22 +258,21 @@ def decompose(mhg_: MHGraph, *, hyperbolic_only: bool = False) -> bool:
     return decompose_at_vertex(mhg_, vert, hyperbolic_only=hyperbolic_only)
 
 
-def square(a: int, b: int, c: int, d: int, x: int) -> mhg.MHGraph:  # pylint: disable=invalid-name
+def square(a: int, b: int, c: int, d: int, x: int) -> mhg.MHGraph:
     """Create a square of four hedges of size 3."""
     return mhg.mhgraph([[a, b, x], [b, c, x], [c, d, x], [d, a, x]])
 
 
-if __name__ == "__main__":  # pragma: no cover
+if __name__ == "__main__":
     import sys
     from time import time
 
     logger.remove()
     logger.add(sys.stdout, level=0)
-    init()  # for initializing terminal coloring
-    time0 = time()
+    time0: float = time()
     # (124 ∧ 134 ∧ 135 ∧ 152)
-    G = mhg.mhgraph([[1, 2, 4], [1, 3, 4], [1, 3, 5], [1, 2, 5]])
-    lrw = local_rewrite(G, graph.vertex(1), print_full=False)
+    G: MHGraph = mhg.mhgraph([[1, 2, 4], [1, 3, 4], [1, 3, 5], [1, 2, 5]])
+    lrw: dict[Any, Any] = local_rewrite(G, graph.vertex(1), print_full=False)
     print()
-    print(tabulate(lrw))
+    print(gcol.grouping_table(lrw))
     logger.info(f"Total time taken = {round(time() - time0, 2)}s")

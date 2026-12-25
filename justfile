@@ -1,97 +1,97 @@
-#!/usr/bin/env just --justfile
+# Run `just` to list the recipes. Install just with `uv tool install rust-just`.
 
-# We use this justfile to organize frequently-run commands and recipes
-# in one place.
-
-# To use this justfile, you must install "just" from
-# [[https://github.com/casey/just]]. After that, run the "just"
-# command from a terminal or command prompt to see a list of available recipes.
-
-
-# Use bash to execute backticked lines.
 set shell := ["bash", "-uc"]
 
-# (Default) list all the just recipes.
+# List all recipes.
 list:
-	@just --list
+    @just --list
 
+# Install the project and all dev dependencies into .venv.
+install:
+    uv python pin 3.11  # Minimal supported python version.
+    uv sync
 
-# Check that uv is installed and the lockfile is up to date.
-check-py:
-	uv --version
-	uv lock --check
-
-# Install all requirements for "graphsat" project (Python >= 3.11.5).
-install: check-py
-	uv sync
-	uv run nbstripout --install
-	# Consider running "just test" for testing the project.
-
-# Update dependendencies (for package devs only).
+# Update all packages and audit them for known vulnerabilities.
 update:
-	uv self update
-	uv lock --upgrade
-	uv sync
-	uv run pip-audit
+    uv sync --upgrade
+    uv audit --preview-features audit-command
 
-# Lint and check the codebase for style.
-lint:
-	uv run ruff check graphsat/ tests/
-	uv run ruff format --check graphsat/ tests/
-	uv run interrogate -v --fail-under 82 graphsat/
+# Lint and check formatting with ruff (including docstring and annotation rules), and
+# check that every variable has a type annotation.
+lint flags="":
+    uv run ruff check {{ flags }} .
+    uv run ruff format --check .
+    uv run pytest tests/test_variable_annotations.py --no-cov -q
 
-# Auto-fix lint issues and format the code.
+# Auto-fix lint issues and reformat the code with ruff.
 fmt:
-	uv run ruff check --fix graphsat/ tests/
-	uv run ruff format graphsat/ tests/
+    uv run ruff check --fix .
+    uv run ruff format .
 
 # Typecheck the code using ty.
-typecheck files = "":
-	uv run ty check {{files}}
-	# Consider running "just lint" for linting the code.
+typecheck:
+    uv run ty check
 
-# Run all the tests.
-test flags = "--cov-report term-missing --cov=graphsat --cov-fail-under=78 -n auto":
-	# Helpful command for debugging: just test "-x --ff -v -s --pdb"
-	uv run pytest {{flags}}
-	# To test Jupyter notebooks, uncomment the following:
-	# uv run pytest --nbmake --nbmake-timeout=30 benchmarking/*.ipynb
-	# Consider running "just typecheck" for statically checking types.
+# Run tests on the oldest and newest supported Python versions, as CI does. Each
+# version gets its own throwaway environment, so the project's .venv is untouched.
+# Needs the `minisat` executable. Debug with: just test "-x --ff -v -s --pdb --no-cov"
+test flags="-n auto":
+    uv run --isolated --python 3.11 pytest {{ flags }}
+    uv run --isolated --python 3.14 pytest {{ flags }}
 
-# Run the "if __name__ == "__main__" block of all the scripts.
+# Run the `if __name__ == "__main__"` block of each module.
 mains:
-	uv run python -m graphsat.graph
-	uv run python -m graphsat.mhgraph
-	uv run python -m graphsat.translation
+    uv run python -m graphsat.graph
+    uv run python -m graphsat.graph_collapse
+    uv run python -m graphsat.graph_rewrite
+    uv run python -m graphsat.mhgraph
+    uv run python -m graphsat.morphism
+    uv run python -m graphsat.translation
 
-
-# Remove cache files.
+# Remove cache and build files.
 clean:
-	rm -rf **/__pycache__
-	rm -rf graphsat/__pycache__
-	rm -rf graphsat/test/__pycache__
+    rm -rf .hypothesis .coverage* site dist
+    find . -name __pycache__ -type d -prune -not -path "./.venv/*" -exec rm -rf {} +
 
+# Redraw the figures of the docs' guide pages.
+figures:
+    uv run python docs/assets/figures/generate.py
 
-# Create etags for Emacs navigation.
-tags:
-	etags graphsat/*.py
+# Create website docs and serve on localhost.
+docs:
+    just _write_md
+    uv run mkdocs serve
 
+# Push the docs to GitHub Pages. The Release workflow does this on every
+# release; use this for manual redeploys.
+publish:
+    just _write_md
+    uv run mkdocs gh-deploy --force
 
-ORG_FILES := "benchmarking.org"
-TEX_FILES := "benchmarking.tex"
-PY_FILES := ""
+# Write an API reference page for each module that lacks one (add new ones to mkdocs.yml).
+_write_md:
+    #!/usr/bin/env bash
+    for file in graphsat/*.py; do
+      module=${file#graphsat/}
+      module=${module%.py}
+      page="docs/${module//\//_}.md"
+      if [ "$(basename -- "$module")" = "__init__" ] || [ -e "$page" ]; then
+        continue
+      fi
+      echo "::: graphsat.${module//\//.}" > "$page"
+    done
 
-# Convert org file to tex file using emacs script `lisp_code.el`
-org2tex:
-	cd benchmarking && emacs -l lisp_code.el --batch {{ORG_FILES}} -f org-latex-export-to-latex --kill
-
-
-# Convert tex file to pdf file using latexmk.
-tex2pdf:
-	cd benchmarking && latexmk -pdflatex=lualatex -pdf -shell-escape {{TEX_FILES}}
-
-
-# Convert org file to python and compare with direct-python copy.
-org2py:
-	emacs --batch {{ORG_FILES}} -f org-babel-tangle --kill
-	git diff {{ORG_FILES}} {{PY_FILES}}
+# Every merge to main releases a new patch version automatically (see
+# .github/workflows/release.yml). For a minor or major release instead, run
+# this, open a PR from the new branch, and merge it: that version is
+# released as is, with no extra patch bump.
+bump type="minor":
+    # Refuse to run with uncommitted changes.
+    git diff --quiet && git diff --cached --quiet
+    git fetch origin main
+    git switch --detach origin/main
+    uv version --bump {{ type }}
+    git switch -c "release-`uv version --short`"
+    git add pyproject.toml uv.lock
+    git commit -m "Bump version to `uv version --short`"
+    git push -u origin HEAD

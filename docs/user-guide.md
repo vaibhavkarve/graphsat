@@ -1,0 +1,192 @@
+# User guide
+
+This guide shows how to install graphsat, and how to build graphs, translate them to CNFs and back,
+check whether they are satisfiable, and rewrite them. For the ideas behind it, see
+[Theory](theory.md).
+
+## Install
+
+graphsat needs Python 3.11 or newer.
+
+```shell
+python3 -m pip install graphsat
+```
+
+This also installs [normal-form](https://vaibhavkarve.github.io/normal-form/), which provides the CNFs.
+[`mhgraph_minisat_satcheck`][graphsat.translation.mhgraph_minisat_satcheck] also needs the `minisat`
+program on your `PATH`: `sudo apt-get install minisat` or `brew install minisat`.
+
+## Quickstart
+
+Write a graph as a list of edges, and each edge as a list of vertices. A vertex is a positive integer.
+A graph is [satisfiable](theory.md#satisfiable-graphs) if every CNF on it is satisfiable. A triangle
+is, and the complete graph on four vertices is not:
+
+```pycon
+>>> from graphsat.mhgraph import MHGraph, mhgraph
+>>> from graphsat.translation import mhgraph_pysat_satcheck
+>>> triangle: MHGraph = mhgraph([[1, 2], [2, 3], [1, 3]])
+>>> mhgraph_pysat_satcheck(triangle)
+True
+>>> complete: MHGraph = mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
+>>> mhgraph_pysat_satcheck(complete)
+False
+
+```
+
+## Build graphs
+
+[`mhgraph`][graphsat.mhgraph.mhgraph] builds a [multi-hypergraph](theory.md#multi-hypergraphs). An edge
+can have any number of vertices, and can occur more than once. The small raised numbers are
+multiplicities:
+
+```pycon
+>>> mhgraph([[1], [1, 2], [2, 1], [2, 3, 4]])
+(1)¹,(1, 2)²,(2, 3, 4)¹
+
+```
+
+There are also two simpler kinds of graph, without multiplicities:
+
+| Constructor | Edges |
+| --- | --- |
+| [`graph.graph`][graphsat.graph.graph] | One or two vertices each |
+| [`mhgraph.hgraph`][graphsat.mhgraph.hgraph] | Any number of vertices each |
+| [`mhgraph.mhgraph`][graphsat.mhgraph.mhgraph] | Any number of vertices each, with multiplicities |
+
+An invalid vertex or an empty edge raises a `ValueError`:
+
+```pycon
+>>> mhgraph([[0, 1]])
+Traceback (most recent call last):
+...
+ValueError: Vertices should be positive integers.
+
+```
+
+These functions look at the parts of a graph around a vertex:
+
+```pycon
+>>> from graphsat.graph import Vertex, vertex
+>>> from graphsat.mhgraph import degree, link, sphr, star
+>>> house: MHGraph = mhgraph([[1, 2], [2, 3], [3, 4], [1, 4], [1, 2, 5]])
+>>> one: Vertex = vertex(1)
+>>> degree(one, house)  # How many edges contain vertex 1.
+3
+>>> star(house, one)  # The edges that contain it,
+((1, 2), (1, 4), (1, 2, 5))
+>>> link(house, one)  # the same edges without it,
+((2), (4), (2, 5))
+>>> sphr(house, one)  # and the edges that don't contain it.
+((2, 3), (3, 4))
+
+```
+
+## Translate between graphs and CNFs
+
+[`mhgraph_from_cnf`][graphsat.translation.mhgraph_from_cnf] gives the graph of a CNF. Each clause becomes
+an edge on its variables. In normal-form, `-2` is the negation of variable 2:
+
+```pycon
+>>> from normal_form.cnf import cnf
+>>> from graphsat.translation import mhgraph_from_cnf
+>>> mhgraph_from_cnf(cnf([[1, 2], [-1, 2], [-2, 3]]))
+(1, 2)²,(2, 3)¹
+
+```
+
+[`cnfs_from_mhgraph`][graphsat.translation.cnfs_from_mhgraph] goes the other way, and gives every CNF on a
+graph. [`number_of_cnfs`][graphsat.translation.number_of_cnfs] counts them without making them, which is
+useful before you ask for all of them:
+
+```pycon
+>>> from graphsat.translation import cnfs_from_mhgraph, number_of_cnfs
+>>> for x in sorted(cnfs_from_mhgraph(mhgraph([[1, 2]])), key=str):
+...     print(x)
+Cnf({Clause({-1, 2})})
+Cnf({Clause({-2, -1})})
+Cnf({Clause({-2, 1})})
+Cnf({Clause({1, 2})})
+>>> number_of_cnfs(mhgraph([[1, 2, 3], [2, 3, 4], [3, 4, 5]]))
+512
+
+```
+
+The CNFs come in random order, unless you pass `randomize=False`.
+
+## Check satisfiability
+
+| Function | How it works |
+| --- | --- |
+| [`graph_rewrite.decompose`][graphsat.graph_rewrite.decompose] | Splits the graph at a vertex into smaller graphs, again and again |
+| [`translation.mhgraph_pysat_satcheck`][graphsat.translation.mhgraph_pysat_satcheck] | Solves every CNF on the graph with [PySAT](https://pysathq.github.io/), and shows a progress bar |
+| [`translation.mhgraph_minisat_satcheck`][graphsat.translation.mhgraph_minisat_satcheck] | Solves every CNF on the graph with the `minisat` program |
+| [`translation.mhgraph_bruteforce_satcheck`][graphsat.translation.mhgraph_bruteforce_satcheck] | Tries every assignment for every CNF on the graph |
+
+All four give the same answer. The last three make every CNF, so use them only for small graphs.
+`decompose` can often avoid that, because the graphs get smaller first. It prints what it finds along
+the way:
+
+```python
+from graphsat.graph_rewrite import decompose
+
+chain: MHGraph = mhgraph([[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 1], [6, 1, 2]])
+assert decompose(chain)
+```
+
+## Rewrite graphs
+
+[`make_tree`][graphsat.operations.make_tree] applies the
+[reduction rules](theory.md#rewriting-a-graph) until none fits. The root is satisfiable exactly if every
+leaf is. Here the triangle becomes a double edge, and then a loop, which is satisfiable:
+
+```pycon
+>>> from graphsat.operations import make_tree
+>>> tree: list[str] = str(make_tree(triangle)).splitlines()
+>>> len(tree)
+3
+>>> [leaf.graph.total() for leaf in make_tree(triangle).leaves]
+[1]
+
+```
+
+To check a rule of your own, compare two graphs with
+[`graph_equisat_mod_sphr`][graphsat.operations.graph_equisat_mod_sphr]. If it returns `True`, you can
+replace one with the other inside a larger graph:
+
+```pycon
+>>> from graphsat.operations import graph_equisat_mod_sphr, graph_or
+>>> graph_equisat_mod_sphr(graph_or(mhgraph([[2]]), mhgraph([[3]])), mhgraph([[2, 3]]))
+True
+>>> graph_equisat_mod_sphr(mhgraph([[2, 3]]), mhgraph([[2, 3], [2, 3]]))
+False
+
+```
+
+## Compare graphs
+
+[`isomorphism_search`][graphsat.morphism.isomorphism_search] says whether two graphs are the same up to the
+names of their vertices, and gives a renaming. [`subgraph_search`][graphsat.morphism.subgraph_search] looks
+for one graph inside another. Both return a pair: the answer, and the renaming or `None`:
+
+```pycon
+>>> from graphsat.morphism import isomorphism_search, subgraph_search
+>>> isomorphism_search(triangle, mhgraph([[4, 5], [5, 6], [4, 6]]))[0]
+True
+>>> subgraph_search(triangle, complete, return_all=False)[0]
+True
+>>> subgraph_search(complete, triangle, return_all=False)
+(False, None)
+
+```
+
+[`unique_upto_isom`][graphsat.morphism.unique_upto_isom] keeps one graph of each kind:
+
+```pycon
+>>> from graphsat.morphism import unique_upto_isom
+>>> list(unique_upto_isom([mhgraph([[1, 2]]), mhgraph([[3, 4]]), mhgraph([[1]])]))
+[(1, 2)¹, (1)¹]
+
+```
+
+These searches try every renaming, so they are slow for graphs with many vertices.

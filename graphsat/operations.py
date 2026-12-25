@@ -1,13 +1,11 @@
-#!/usr/bin/env python3.8
 """Functions for working with graph-satisfiability and various graph parts."""
 
 import itertools as it
-from typing import Callable, Iterator, List, Set, Union, cast
+from collections.abc import Iterator
+from typing import assert_never, cast
 
-from loguru import logger
 from multipledispatch import dispatch
 from normal_form import cnf, prop, sat
-from typing_extensions import assert_never
 
 import graphsat.morphism as morph
 from graphsat import translation
@@ -32,8 +30,8 @@ def satg(arg: bool | MHGraph | SatSxpr[bool | MHGraph]) -> bool:  # noqa: FBT001
 
 def sat_and(
     # A bool is a known sat status, not a flag.
-    graph1: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
-    graph2: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
+    graph1: bool | MHGraph | AtomicSxpr,  # noqa: FBT001
+    graph2: bool | MHGraph | AtomicSxpr,  # noqa: FBT001
 ) -> bool:
     """Return the conjunction of the sat-status of each graph."""
     return satg(graph1) and satg(graph2)
@@ -41,61 +39,60 @@ def sat_and(
 
 def sat_or(
     # A bool is a known sat status, not a flag.
-    graph1: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
-    graph2: Union[bool, MHGraph, AtomicSxpr],  # noqa: FBT001
+    graph1: bool | MHGraph | AtomicSxpr,  # noqa: FBT001
+    graph2: bool | MHGraph | AtomicSxpr,  # noqa: FBT001
 ) -> bool:
     """Return the disjunction of the sat-status of each graph."""
     return satg(graph1) or satg(graph2)
 
 
-def graph_or(
-    graph1: Union[MHGraph, Set[cnf.Cnf]], graph2: Union[MHGraph, Set[cnf.Cnf]]
-) -> Set[cnf.Cnf]:
+def graph_or(graph1: MHGraph | set[cnf.Cnf], graph2: MHGraph | set[cnf.Cnf]) -> set[cnf.Cnf]:
     """Disjunction of the Cartesian product of Cnfs."""
     if not isinstance(graph1, set):
         graph1 = set(translation.cnfs_from_mhgraph(mhgraph(graph1)))
     if not isinstance(graph2, set):
         graph2 = set(translation.cnfs_from_mhgraph(mhgraph(graph2)))
 
-    product = it.product(graph1, graph2)
-    disjunction = it.starmap(prop.cnf_or_cnf, product)
-    disjunction_reduced = map(cnf.tauto_reduce, disjunction)
+    product: Iterator[tuple[cnf.Cnf, cnf.Cnf]] = it.product(graph1, graph2)
+    disjunction: Iterator[cnf.Cnf] = it.starmap(prop.cnf_or_cnf, product)
+    disjunction_reduced: Iterator[cnf.Cnf] = map(cnf.tauto_reduce, disjunction)
     return set(disjunction_reduced)
 
 
 @dispatch(MHGraph, MHGraph)
 def graph_and(graph1: MHGraph, graph2: MHGraph) -> MHGraph:
+    """Conjunction of two MHGraphs: their union, which adds multiplicities."""
     return graph_union(graph1, graph2)
 
 
-# Ignore mypy error because mypy doesn't work well with multipledispatch.
-@dispatch(MHGraph, set)  # type: ignore[no-redef]
-def graph_and(graph1: MHGraph, set2: set[cnf.Cnf]) -> set[cnf.Cnf]:  # pylint: disable=function-redefined
+# ty can't follow the overloads of multipledispatch.
+@dispatch(MHGraph, set)
+def graph_and(graph1: MHGraph, set2: set[cnf.Cnf]) -> set[cnf.Cnf]:
+    """Conjunction of each Cnf on a MHGraph with each Cnf of a set."""
     set1: set[cnf.Cnf] = set(translation.cnfs_from_mhgraph(mhgraph(graph1)))
-    return graph_and(set1, set2)  # ty: ignore[invalid-argument-type, invalid-explicit-return]
+    return graph_and(set1, set2)
 
 
-@dispatch(set, MHGraph)  # type: ignore[no-redef]
-def graph_and(set1: set[cnf.Cnf], mhgraph2: MHGraph) -> set[cnf.Cnf]:  # pylint: disable=function-redefined
-    return graph_and(mhgraph2, set1)  # ty: ignore[invalid-argument-type, invalid-explicit-return]
+@dispatch(set, MHGraph)
+def graph_and(set1: set[cnf.Cnf], mhgraph2: MHGraph) -> set[cnf.Cnf]:
+    """Conjunction of each Cnf of a set with each Cnf on a MHGraph."""
+    return graph_and(mhgraph2, set1)
 
 
-@dispatch(set, set)  # type: ignore[no-redef]
-def graph_and(set1: set[cnf.Cnf], set2: set[cnf.Cnf]) -> set[cnf.Cnf]:  # pylint: disable=function-redefined
+@dispatch(set, set)
+def graph_and(set1: set[cnf.Cnf], set2: set[cnf.Cnf]) -> set[cnf.Cnf]:
+    """Conjunction of the Cartesian product of two sets of Cnfs.
+
+    Either argument can also be a MHGraph, which stands for the set of all Cnfs on it. For
+    two MHGraphs, the result is a MHGraph: their union.
+    """
     product: it.product[tuple[cnf.Cnf, cnf.Cnf]] = it.product(set1, set2)
     conjunction: it.starmap[cnf.Cnf] = it.starmap(prop.cnf_and_cnf, product)
     conjunction_reduced: map[cnf.Cnf] = map(cnf.tauto_reduce, conjunction)
     return set(conjunction_reduced)
 
 
-# Override graph_and's type signature.
-graph_and: Union[  # type: ignore[no-redef]
-    Callable[[MHGraph, MHGraph], MHGraph],
-    Callable[[MHGraph | set[cnf.Cnf], MHGraph | set[cnf.Cnf]], set[cnf.Cnf]],
-]
-
-
-def graphs_equisat_a_bot(graph1: Set[cnf.Cnf], graph2: Set[cnf.Cnf]) -> bool:
+def graphs_equisat_a_bot(graph1: set[cnf.Cnf], graph2: set[cnf.Cnf]) -> bool:
     """Check ∀ x₁ ∈ G₁, ∃ x₂ ∈ G₂, ∀ a ∈ A, x₁[a] ~ ⊥ → x₂[a] ~ ⊥."""
     particular_x1: cnf.Cnf = graph1.pop()
     graph1.add(particular_x1)  # add it back in.
@@ -121,9 +118,9 @@ def graphs_equisat_a_bot(graph1: Set[cnf.Cnf], graph2: Set[cnf.Cnf]) -> bool:
 
 
 def graph_equisat_mod_sphr(
-    graph1: Union[MHGraph, Set[cnf.Cnf]], graph2: Union[MHGraph, Set[cnf.Cnf]]
+    graph1: MHGraph | set[cnf.Cnf], graph2: MHGraph | set[cnf.Cnf]
 ) -> bool:
-    """Check graphs are quisat by the A⊥ criterion.
+    """Check graphs are equisat by the A⊥ criterion.
 
     This helps us conclude that Sphr∧G₁ is equisat to Sphr∧G₂ by the ⊥
     criterion.
@@ -139,43 +136,43 @@ def graph_equisat_mod_sphr(
     )
 
 
-EDGE_SMOOTH = GraphNode(
+EDGE_SMOOTH: GraphNode = GraphNode(
     mhgraph([[1, 2], [1, 3]]), free=vertex(1), children=[mhgraph([[2, 3]])]
 )
 
-HEDGE_SMOOTH = GraphNode(
+HEDGE_SMOOTH: GraphNode = GraphNode(
     mhgraph([[1, 2, 3], [1, 2, 4]]), free=vertex(1), children=[mhgraph([[2, 3, 4]])]
 )
 
-R1 = GraphNode(
+R1: GraphNode = GraphNode(
     mhgraph([[1, 2, 3], [1, 2]]), free=vertex(1), children=[mhgraph([[2, 3]])]
 )
 
-R2 = GraphNode(
+R2: GraphNode = GraphNode(
     mhgraph([[1, 2, 3], [1, 2], [1, 3]]),
     free=vertex(1),
     children=[mhgraph([[2]]), mhgraph([[3]])],
 )
 
 
-R4 = GraphNode(
+R4: GraphNode = GraphNode(
     mhgraph([[1, 2, 3], [1, 2, 4], [1, 3, 4]]),
     free=vertex(1),
     children=[mhgraph([[2, 3]]), mhgraph([[2, 4]]), mhgraph([[3, 4]])],
 )
 
-R5 = GraphNode(
+R5: GraphNode = GraphNode(
     mhgraph([[1, 2, 3], [1, 4]]), free=vertex(1), children=[mhgraph([[2, 3, 4]])]
 )
 
-R7 = GraphNode(
+R7: GraphNode = GraphNode(
     mhgraph([[1, 2, 3], [1, 2, 3], [1, 2], [1, 3]]),
     free=vertex(1),
     children=[mhgraph([[2, 3]] * 3)],
 )
 
 
-LEAF1 = GraphNode(mhgraph([[1]]), free=vertex(1), children=[])
+LEAF1: GraphNode = GraphNode(mhgraph([[1]]), free=vertex(1), children=[])
 
 
 def pop2(n: int) -> GraphNode:
@@ -196,18 +193,27 @@ def pop3(n: int) -> GraphNode:
     )
 
 
-KNOWN_RULES = (
+KNOWN_RULES: list[GraphNode] = (
     [EDGE_SMOOTH, HEDGE_SMOOTH]
     + [R1, R2, R4, R5, R7]
     + [pop2(n) for n in range(2, 5)]
     + [pop3(n) for n in range(2, 9)]
-    + []
 )
+"""The reduction rules that `make_tree` applies, in this order.
+
+Each rule is a tree of height one. A graph that contains the root is satisfiable exactly if it
+is satisfiable with the root replaced by each of the children in turn. The rule only applies if
+no other edge contains its free vertex.
+"""
 
 
-def apply_rule(graph: MHGraph, rule: GraphNode) -> List[MHGraph]:
+def apply_rule(graph: MHGraph, rule: GraphNode) -> list[MHGraph]:
     """Apply the given reduction rule if possible.
 
+    If the rule does not fit anywhere, the result is a list of `graph` alone. If it does,
+    then `graph` is satisfiable exactly if every MHGraph in the result is.
+
+    ```text
     S : MHGraph -> R : list MHGraph
     fv : free Vertex of S
 
@@ -225,14 +231,15 @@ def apply_rule(graph: MHGraph, rule: GraphNode) -> List[MHGraph]:
     - If no, then check the next "m".
     - If yes, then do the rewrite.
     mhgraph ->   mhgraph - mO + mReplace
+    ```
     """
     is_subgraph: bool
+    sub_morphs: None | morph.Morphism | Iterator[morph.Morphism]
     is_subgraph, sub_morphs = morph.subgraph_search(rule.graph, graph, return_all=True)
     if not is_subgraph:
         return [graph]
 
-    sub_morphs = cast(Iterator[morph.Morphism], sub_morphs)
-    for sub_morph in sub_morphs:
+    for sub_morph in cast(Iterator[morph.Morphism], sub_morphs):
         mapped_free: Vertex
         mapped_free = sub_morph.translation[rule.free]
         if degree(mapped_free, graph) != degree(rule.free, rule.graph):
@@ -246,18 +253,17 @@ def apply_rule(graph: MHGraph, rule: GraphNode) -> List[MHGraph]:
             morph.graph_image(sub_morph, child.graph) for child in rule.children
         )
 
-        # Mypy does not realize that Counter[HEdge] - MHGraph is an
-        # allowed operation.
-        return [
-            mhgraph(graph - mapped_parent + child)  # type: ignore[operator]
-            for child in mapped_children
-        ]
+        return [mhgraph(graph - mapped_parent + child) for child in mapped_children]
     return [graph]
 
 
 def make_tree(mhgraph_instance: MHGraph, parent: None | GraphNode = None) -> GraphNode:
-    """Make a tree starting at mhgraph_instance as root."""
-    node = GraphNode(mhgraph_instance, parent=parent or GraphNode(mhgraph_instance))
+    """Make a tree starting at mhgraph_instance as root.
+
+    Each node is rewritten with the first of the `KNOWN_RULES` that fits. The root is
+    satisfiable exactly if every leaf is.
+    """
+    node: GraphNode = GraphNode(mhgraph_instance, parent=parent or GraphNode(mhgraph_instance))
 
     for rule in KNOWN_RULES:
         reduction: list[MHGraph] = apply_rule(mhgraph_instance, rule)
@@ -266,10 +272,3 @@ def make_tree(mhgraph_instance: MHGraph, parent: None | GraphNode = None) -> Gra
                 make_tree(child, parent=node)
             return node
     return node
-
-
-if __name__ == "__main__":  # pragma: no cover
-    from time import time
-
-    with logger.catch(message="Something unexpected happened ..."):
-        time0 = time()

@@ -1,34 +1,32 @@
-#!/usr/bin/env python3.10
 """Constructors and functions for simple graphs.
 
-.. _definitionofagraph:
+## Definition of a Simple Graph
 
-Definition of a Simple Graph
-============================
 Throughout this module, we will take the term *Graph* to refer to mathematical objects
 with the following properties:
 
-   - A Graph is a set of edges.
-   - There are only two kinds of edges allowed:
-        + edges incident on exactly one vertex, i.e. single-vertex-edges,
-          i.e. self loops.
-        + edges incident on exactly two vertices, i.e. vertex-pair-edges.
-   - Isolated vertices are allowed. (Not to be confused with a single-vertex-edge).
-   - Edges do not have a directionality.
-   - Edges do not have a multiplicity.
+- A Graph is a set of edges.
+- There are only two kinds of edges allowed:
+    - edges incident on exactly one vertex, i.e. single-vertex-edges,
+      i.e. self loops.
+    - edges incident on exactly two vertices, i.e. vertex-pair-edges.
+- Isolated vertices are allowed. (Not to be confused with a single-vertex-edge).
+- Edges do not have a directionality.
+- Edges do not have a multiplicity.
 """
 
 # Imports from standard library.
-from typing import Collection, FrozenSet, NewType, Set
+from collections.abc import Collection
+from typing import NewType
 
 # Importing third-party modules.
 from loguru import logger
 
 
-class Graph(Set[Collection[int]]):  # pylint: disable=too-few-public-methods
-    """`Graph` is a subclass of `Set[Collection[int]]`.
+class Graph(set[Collection[int]]):
+    """`Graph` is a subclass of `set[Collection[int]]`.
 
-    It overrides the ``__repr__`` method.
+    It overrides the `__repr__` method.
     """
 
     def __repr__(self) -> str:
@@ -46,8 +44,8 @@ class Graph(Set[Collection[int]]):  # pylint: disable=too-few-public-methods
 Vertex = NewType("Vertex", int)
 Vertex.__doc__ = """`Vertex` is a subtype of `int`."""
 
-Edge = NewType("Edge", FrozenSet[Vertex])
-Edge.__doc__ = """`Edge` is a subtype of `FrozenSet[Vertex]`."""
+Edge = NewType("Edge", frozenset[Vertex])
+Edge.__doc__ = """`Edge` is a subtype of `frozenset[Vertex]`."""
 
 
 # Constructor Functions
@@ -61,13 +59,13 @@ def vertex(positive_int: int) -> Vertex:
     This function is idempotent.
 
     Args:
-       positive_int (:obj:`int`)
+        positive_int: the integer to cast to a Vertex.
 
-    Return:
-       If input is indeed positive, then return ``positive_int`` after casting to Vertex.
+    Returns:
+        If input is indeed positive, then return `positive_int` after casting to Vertex.
 
     Raises:
-       ValueError: If ``positive_int <= 0``.
+        ValueError: If `positive_int <= 0`.
 
     """
     if positive_int <= 0:
@@ -78,20 +76,20 @@ def vertex(positive_int: int) -> Vertex:
 def edge(vertex_collection: Collection[int]) -> Edge:
     """Constructor-function for Edge type.
 
-    For definition of an Edge, refer to :ref:`definitionofagraph`.
+    For definition of an Edge, refer to [`graphsat.graph`][].
     This function is idempotent.
 
     Args:
-       vertex_collection (:obj:`Collection[int]`): a collection (list, tuple, set, or
-          frozenset) (of size one or two) of Vertices.
+        vertex_collection: a collection (list, tuple, set, or
+            frozenset) (of size one or two) of Vertices.
 
-    Return:
-       Check that each element satisfies the axioms for being a Vertex. If yes, then cast
-       to Edge.
+    Returns:
+        Check that each element satisfies the axioms for being a Vertex. If yes, then cast
+        to Edge.
 
     Raises:
-       ValueError: If ``vertex_collection`` is an empty collection.
-       ValueError: If ``vertex_collection`` has more than two elements.
+        ValueError: If `vertex_collection` is an empty collection.
+        ValueError: If `vertex_collection` has more than two elements.
 
     """
     if not vertex_collection:
@@ -106,20 +104,20 @@ def edge(vertex_collection: Collection[int]) -> Edge:
 def graph(edge_collection: Collection[Collection[int]]) -> Graph:
     """Constructor-function for Graph type.
 
-    For definition of a Graph, refer to :ref:`definitionofagraph`.
+    For definition of a Graph, refer to [`graphsat.graph`][].
     This function is idempotent.
 
     Args:
-       edge_collection (obj:`Collection[Collection[int]]`): a nonempty collection
-          (counter, list, tuple, set, frozenset) of nonempty collections (of length
-          one or two) of Vertices.
+        edge_collection: a nonempty collection
+            (counter, list, tuple, set, frozenset) of nonempty collections (of length
+            one or two) of Vertices.
 
-    Return:
-       If each element of the collection satisfies the axioms for being an Edge, then the
-       input is cast as a Graph.
+    Returns:
+        If each element of the collection satisfies the axioms for being an Edge, then the
+        input is cast as a Graph.
 
     Raises:
-       ValueError: If ``edge_collection`` is an empty collection.
+        ValueError: If `edge_collection` is an empty collection.
 
     """
     if not edge_collection:
@@ -133,20 +131,20 @@ def graph(edge_collection: Collection[Collection[int]]) -> Graph:
 # ===============
 
 
-def vertices(graph_instance: Graph) -> FrozenSet[Vertex]:
+def vertices(graph_instance: Graph) -> frozenset[Vertex]:
     """Return a `frozenset` of all vertices of a Graph.
 
     Args:
-       graph_instance (:obj:`Graph`)
+        graph_instance: a Graph.
 
-    Return:
-       A frozenset of all Vertices that any Edge of ``graph_instance`` is incident on.
+    Returns:
+        A frozenset of all Vertices that any Edge of `graph_instance` is incident on.
 
     """
     return frozenset.union(*graph_instance)  # ty: ignore[invalid-argument-type, invalid-explicit-return]
 
 
-if __name__ == "__main__":  # pragma: no cover
+if __name__ == "__main__":
     logger.info("Simple graphs can be constructed using the graph() function.")
     logger.info("This function gets rid of duplicate edges.")
     logger.info(">>> graph([[1, 2], [1, 2], [2, 3], [3, 1], [3, 2]])")

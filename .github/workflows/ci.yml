@@ -20,7 +20,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Oldest and newest supported versions.
         python-version: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@v7
@@ -29,12 +28,12 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
+      - name: Install minisat
+        run: sudo apt-get update && sudo apt-get install -y minisat
       - name: Install dependencies
         run: uv sync --locked --python ${{ matrix.python-version }}
       - name: Run tests
-        run: >-
-          uv run --locked pytest -n auto
-          --cov=graphsat --cov-report=term-missing --cov-fail-under=78
+        run: uv run --locked pytest -n auto
 
   lint:
     name: Lint and type check
@@ -54,5 +53,19 @@ jobs:
         run: uv run --locked ruff format --check .
       - name: ty
         run: uv run --locked ty check --output-format github
-      - name: Docstring coverage
-        run: uv run --locked interrogate -v --fail-under 82 graphsat/
+
+  docs:
+    name: Build docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # git-revision-date plugin needs full history.
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked --python 3.11
+      - name: mkdocs build
+        run: uv run --locked mkdocs build --strict

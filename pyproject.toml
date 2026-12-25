@@ -1,96 +1,126 @@
 [project]
 name = "graphsat"
-version = "0.1"
-description = "A python package for working with Graphs and Satisfiability"
+version = "0.2.0"
+description = "A Python package for graph satisfiability: multi-hypergraphs, their CNFs, and local graph rewriting"
 authors = [
-    { name = "Vaibhav Karve", email = "vkarve@pm.me" },
-    { name = "Anil N. Hirani", email = "hirani@illinois.edu" },
+  { name = "Vaibhav Karve", email = "vkarve@protonmail.com" },
+  { name = "Anil N. Hirani", email = "hirani@illinois.edu" },
 ]
+readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
-keywords = ["graph", "hypergraph", "multigraph", "typed"]
+requires-python = ">=3.11"
+keywords = ["graph", "hypergraph", "multigraph", "satisfiability", "sat", "cnf", "typed"]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Intended Audience :: Science/Research",
-    "Natural Language :: English",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Topic :: Scientific/Engineering :: Mathematics",
-    "Typing :: Typed",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
 ]
-requires-python = ">=3.11.5"
 dependencies = [
-    "anytree>=2.8.0",
-    "attrs>=22.2.0",
-    "colorama>=0.4.5",
-    "loguru>=0.6.0",
-    "more-itertools>=8.14.0",
-    "multipledispatch>=0.6.0",
-    "normal-form>=0.7.0",
-    "python-sat[aiger,pblib]>=0.1.7.dev19",
-    "tabulate>=0.8.10",
-    "tqdm>=4.66.3",
-    "typer>=0.16.0",
+  "anytree>=2.8,<3",
+  "loguru>=0.7,<0.9",
+  "more-itertools>=8.14",
+  "multipledispatch>=0.6,<2",
+  "normal-form>=0.7,<0.8",
+  "tabulate>=0.8.10,<0.11",
+  "tqdm>=4.66.3,<5",
 ]
+
+[project.urls]
+Homepage = "https://vaibhavkarve.github.io/graphsat/"
+Repository = "https://github.com/vaibhavkarve/graphsat"
+Documentation = "https://vaibhavkarve.github.io/graphsat/"
+Changelog = "https://vaibhavkarve.github.io/graphsat/changelog/"
 
 [dependency-groups]
 dev = [
-    "coverage>=7.6",
-    "hypothesis[cli]>=6.54.4",
-    "interrogate>=1.5.0",
-    "jupyterlab>=4.5.9",
-    "line-profiler>=5.1.0",
-    "nbmake>=1.3.3",
-    "nbqa>=1.4.0",
-    "nbstripout>=0.6.0",
-    "pip-audit>=2.9.0",
-    "pytest>=9.0.3",
-    "pytest-cov>=6.0",
-    "pytest-xdist>=3.6",
-    "ruff>=0.16",
-    "ty>=1.3",
-    "types-colorama>=0.4.15",
-    "types-tabulate>=0.8.11",
-    "types-tqdm>=4.64.4",
-    "wheel>=0.46.2",
+  "hypothesis[cli]>=6.168.5,<7",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6",
+  "pytest-xdist>=3.6,<4",
+  "ruff>=0.16",
+  "ty>=1.3",
+  "types-tabulate>=0.8.11",
+  "types-tqdm>=4.64.4",
+]
+docs = [
+  "mkdocs-git-revision-date-localized-plugin>=1.6.2,<2",
+  "mkdocs-material>=8.4.1,<10.0.0",
+  "mkdocstrings[python]>=1.0,<2",
+  "normal-form[plot]>=0.7,<0.8",  # The figures plot CNFs.
+]
+# What the research scripts in sio2/ need on top of the package.
+sio2 = [
+  "colorama>=0.4.5,<0.5",
+  "typer>=0.16",
+]
+# For benchmarking/benchmarking.ipynb. Not installed by default.
+notebooks = [
+  "jupyterlab>=4.5.9",
+  "nbstripout>=0.6",
 ]
 
-[build-system]
-requires = ["hatchling>=1.27"]
-build-backend = "hatchling.build"
+[tool.uv]
+default-groups = ["dev", "docs", "sio2"]
 
-[tool.hatch.build.targets.wheel]
-packages = ["graphsat"]
+[tool.uv.build-backend]
+module-name = "graphsat"
+module-root = ""
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-norecursedirs = ["literate_docs", "sio2"]
+filterwarnings = ["error"]
+# Every test run, local or CI, measures line and branch coverage of the library
+# and fails below 100%. Pass `--no-cov` to run a subset of tests without it.
+addopts = "--cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
 
 [tool.ruff]
+line-length = 95
 target-version = "py311"
-extend-exclude = ["sio2", "literate_docs", "benchmarking", "stubs"]
+# Research code and notebooks, which are not part of the package.
+extend-exclude = ["sio2", "literate_docs", "benchmarking"]
+
+[tool.ruff.format]
+quote-style = "preserve"
 
 [tool.ruff.lint]
-# FBT: every bool parameter is keyword-only (see AGENTS.md).
-select = ["E", "W", "F", "I", "B", "FBT"]
-ignore = ["E501"]  # line length is left to the formatter
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade, pydocstyle, annotations, and
+# boolean traps (a bool parameter must be keyword-only).
+select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT"]
 
 [tool.ruff.lint.per-file-ignores]
 # multipledispatch overloads are defined by redefining the same name.
 "graphsat/operations.py" = ["F811"]
-# pytest passes parametrized bools by name, and tests may pass positional bools
-# as data or to check that they are refused.
-"tests/**" = ["E731", "FBT001", "FBT003"]
+# Tests are the only code that does not need docstrings. pytest passes parametrized
+# bools by name, and tests may pass positional bools as data or to check that they
+# are refused.
+"tests/**" = ["D", "FBT001", "FBT003"]
+"stubs/**" = ["D"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["graphsat.graph.vertex"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.ty.environment]
 python-version = "3.11"
 extra-paths = ["stubs"]
 
 [tool.ty.src]
-include = ["graphsat", "tests"]
+include = ["graphsat", "tests", "scripts", "docs"]

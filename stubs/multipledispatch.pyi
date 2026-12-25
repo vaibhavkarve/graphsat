@@ -1,5 +1,4 @@
-#!/usr/bin/env python3.10
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
-def dispatch(*types: Any, **kwargs: Any) -> Callable[[Any], Any]:
-    ...
+def dispatch(*types: type, **kwargs: object) -> Callable[[Callable[..., object]], Any]: ...

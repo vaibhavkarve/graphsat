@@ -1,5 +1,4 @@
-#! /usr/bin/env python3.10
-"""Initialization module for the `graphsat` package.
+"""Work with graph satisfiability: graphs, multi-hypergraphs and their CNFs.
 
 This module is executed whenever graphsat or its sub-modules are
 imported. This module removes the default logger and adds one with
@@ -7,9 +6,12 @@ customized formatter.
 
 """
 
+import importlib.metadata
 import sys
 
 from loguru import logger
+
+__version__: str = importlib.metadata.version("graphsat")
 
 # Define a custom formatter string.
 CONSOLE_LOGGER_FORMAT: str = (

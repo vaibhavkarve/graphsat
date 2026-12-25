@@ -13,9 +13,9 @@ import readable_criminals as readable
 import reduce_by_rules as rbr
 import typer
 from loguru import logger
+from normal_form import cnf
+from normal_form import cnf_simplify as csimp
 
-import graphsat.cnf as cnf
-import graphsat.cnf_simplify as csimp
 import graphsat.graph_collapse as gcollapse
 import graphsat.mhgraph as mhg
 import graphsat.operations as op

@@ -12,7 +12,6 @@ from typing import Any, Iterator, NewType, Sequence
 
 import config
 import dat_management as datm
-import graph_rewrite as grw
 import more_itertools as mit
 import tqdm
 import typer
@@ -20,6 +19,7 @@ import typer
 from loguru import logger
 
 # Local imports.
+import graphsat.graph_rewrite as grw
 import graphsat.mhgraph as mhg
 import graphsat.morphism as morph
 
@@ -152,7 +152,6 @@ def init_logs(cli_args: config.ArgsType) -> None:
     criminals_log: str = config.files('criminals_log', cli_args)
     logger.remove()
     logger.add(criminals_log, colorize=True, level=0, retention=1)
-    logger.disable('graph_rewrite')
     logger.disable('graphsat')
 
 

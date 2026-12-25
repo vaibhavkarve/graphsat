@@ -55,6 +55,6 @@ def test_generate_hyperbolic_cnfs():
     assert len(list(generate_hyperbolic_cnfs(k4))) == 2**4 * 3**4
 
     # This checks that every unsatisfiable Cnf on K4 is hyperbolic.
-    for x in sat.cnfs_from_mhgraph(k4):
+    for x in translation.cnfs_from_mhgraph(k4):
         if not sat.cnf_pysat_satcheck(x):
             assert hyperbolic_filter(vertices, x)

@@ -60,10 +60,9 @@ test flags = "--cov-report term-missing --cov=graphsat --cov-fail-under=78 -n au
 
 # Run the "if __name__ == "__main__" block of all the scripts.
 mains:
-	uv run python -m graphsat.cnf
 	uv run python -m graphsat.graph
 	uv run python -m graphsat.mhgraph
-	uv run python -m graphsat.sat
+	uv run python -m graphsat.translation
 
 
 # Remove cache files.

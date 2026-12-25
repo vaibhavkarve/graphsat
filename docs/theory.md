@@ -14,6 +14,11 @@ To get the graph of a CNF, make a vertex of each variable and an edge of each cl
 the variables of the clause, and ignores which of them were negated. So many CNFs share the same
 graph.
 
+We write $\pi$ for this map, so $\pi(x)$ is the graph of the CNF $x$. In the other direction,
+$\pi^{-1}(G)$ is the set of all CNFs on a graph $G$:
+
+$$\pi^{-1}(G) = \{x : \text{CNF} \mid \pi(x) = G\}$$
+
 <figure class="fig">
 --8<-- "docs/assets/figures/cnf-to-graph.svg"
 <figcaption><strong>Figure 1. Two CNFs, one graph.</strong> The negations are ignored, so both CNFs give the same triangle.</figcaption>
@@ -64,11 +69,11 @@ graphsat calls a multi-hypergraph a [`MHGraph`][graphsat.mhgraph.MHGraph], and e
 
 ## Satisfiable graphs
 
-A CNF is **satisfiable** if some choice of true and false for its variables makes it true. A graph is
-**satisfiable** if
+A CNF is **satisfiable** if some choice of true and false for its variables makes it true. A graph $G$
+is **satisfiable** if
 
-- there is at least one CNF on it, and
-- *every* CNF on it is satisfiable.
+- there is at least one CNF on it, so $\pi^{-1}(G)$ is not empty, and
+- *every* CNF in $\pi^{-1}(G)$ is satisfiable.
 
 So one unsatisfiable CNF is enough to make a graph unsatisfiable. Deciding whether a graph is
 satisfiable is the **GraphSAT** problem.

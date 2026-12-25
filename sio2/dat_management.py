@@ -48,11 +48,27 @@ def read_dat(filename: str) -> Iterator[mhg.MHGraph]:
         return map(str_to_mhgraph, readfile.readlines())
 
 
+def read_nonempty_dat(filename: str) -> list[mhg.MHGraph]:
+    """Read a database file that must hold at least one MHGraph.
+
+    Use this before overwriting results that are computed from filename.
+    """
+    mhgraphs: list[mhg.MHGraph] = list(read_dat(filename))
+    if not mhgraphs:
+        raise ValueError(f'{filename} is empty. Compute it first.')
+    return mhgraphs
+
+
 def write_dat(filename: str, mhg_iter: Iterator[mhg.MHGraph]) -> None:
-    """Write to database file."""
+    """Write to database file.
+
+    The file is opened only once every MHGraph is computed, so an error in
+    mhg_iter leaves the old file as it was.
+    """
     mhg_str: Iterator[str]
     mhg_str = map(lambda mhgraph: str(list(map(tuple, mhgraph.elements()))),
                   mhg_iter)
+    contents: str = ''.join(f'{line}\n' for line in mhg_str)
 
     with open(filename, 'w') as writefile:
-        writefile.write('\n'.join(mhg_str) + '\n')
+        writefile.write(contents)

@@ -5,6 +5,11 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- `translation.has_double_loop` returns a vertex that has two or more loops, or `None` if there is
+  none, instead of `True` or `False`. Truth tests such as `if has_double_loop(g)` work as before.
+
 ## 0.2.6 (2026-12-26)
 
 ### Changed

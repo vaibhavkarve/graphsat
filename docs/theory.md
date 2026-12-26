@@ -200,3 +200,23 @@ because each of its vertices is in three edges.
 splits the other ends of its edges into two parts in every possible way: those where $v$ occurs
 as it is, and those where it is negated. For $v$ to have a value that works, all clauses of at least one part must be
 true without it. So the question about the graph becomes questions about smaller graphs, without $v$.
+
+This is the **local rewriting theorem** of our [paper on GraphSAT](https://arxiv.org/abs/2105.11390).
+For a graph $g$ and a vertex $v$ in at least two edges, it says
+
+$$g \;\sim \bigcup_{h_1 \wedge h_2 \,=\, \mathrm{link}(g, v)} (h_1 \vee h_2) \wedge \mathrm{rest}(g, v)$$
+
+The parts of this equation are:
+
+- $\sim$ means that both sides are satisfiable, or neither is.
+- $\mathrm{link}(g, v)$ has the edges at $v$, with $v$ taken out of each
+  ([`link`][graphsat.mhgraph.link]).
+- $\mathrm{rest}(g, v)$ has the edges that don't touch $v$ ([`sphr`][graphsat.mhgraph.sphr]).
+- $h_1$ and $h_2$ are the two parts of the link. Neither is empty, and the union runs over every way
+  to choose them.
+- $h_1 \vee h_2$ is the set of all CNFs that are the "or" of a CNF on $h_1$ and a CNF on $h_2$. In the
+  same way, $\wedge$ joins two CNFs with "and".
+
+Smoothing is the smallest case. If vertex 1 is only in the edges 12 and 13, then its link has the two
+loops 2 and 3. There is one way to split them, and the "or" of a loop at 2 and a loop at 3 is the edge
+23.

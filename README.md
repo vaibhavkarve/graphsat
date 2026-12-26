@@ -54,7 +54,7 @@ pictures.
 **What is the equation in the banner?** It is the
 [local rewriting theorem](https://vaibhavkarve.github.io/graphsat/theory/#splitting-at-a-vertex).
 It removes a vertex *v* from a graph *g*, and what is left is satisfiable exactly if *g* is. The
-graph next to it is the bowtie, one of the smallest unsatisfiable graphs.
+graph next to it is the bowtie, one of the four minimal unsatisfiable simple graphs.
 
 The CNFs themselves come from [normal-form](https://vaibhavkarve.github.io/normal-form/), which
 `graphsat` depends on. If you only need Boolean formulas, you only need `normal-form`.

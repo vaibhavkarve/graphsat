@@ -1,6 +1,6 @@
 [project]
 name = "graphsat"
-version = "0.2.0"
+version = "0.2.1"
 description = "A Python package for graph satisfiability: multi-hypergraphs, their CNFs, and local graph rewriting"
 authors = [
   { name = "Vaibhav Karve", email = "vkarve@protonmail.com" },
@@ -44,6 +44,7 @@ Changelog = "https://vaibhavkarve.github.io/graphsat/changelog/"
 dev = [
   "hypothesis[cli]>=6.168.5,<7",
   "pytest>=9.0.3,<10",
+  "pytest-benchmark>=5.3.1",
   "pytest-cov>=6",
   "pytest-xdist>=3.6,<4",
   "ruff>=0.16",
@@ -57,14 +58,19 @@ docs = [
   "mkdocstrings[python]>=1.0,<2",
   "normal-form[plot]>=0.7,<0.8",  # The figures plot CNFs.
 ]
-# What the code in research/ needs on top of the package.
-research = [
+# What the research scripts in sio2/ need on top of the package.
+sio2 = [
   "colorama>=0.4.5,<0.5",
   "typer>=0.16",
 ]
+# For benchmarking/benchmarking.ipynb. Not installed by default.
+notebooks = [
+  "jupyterlab>=4.5.9",
+  "nbstripout>=0.6",
+]
 
 [tool.uv]
-default-groups = ["dev", "docs", "research"]
+default-groups = ["dev", "docs", "sio2"]
 
 [tool.uv.build-backend]
 module-name = "graphsat"
@@ -75,11 +81,12 @@ requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "benchmarks"]
 filterwarnings = ["error"]
 # Every test run, local or CI, measures line and branch coverage of the library
 # and fails below 100%. Pass `--no-cov` to run a subset of tests without it.
-addopts = "--cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
+# Each benchmark runs once, as a test. `just bench` times them instead.
+addopts = "--benchmark-disable --cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
 
 [tool.coverage.report]
 exclude_also = ['if __name__ == "__main__":']
@@ -87,9 +94,8 @@ exclude_also = ['if __name__ == "__main__":']
 [tool.ruff]
 line-length = 95
 target-version = "py311"
-extend-exclude = ["research/archive"]
-extend-include = ["*.sage"]
-extension = { sage = "python" }
+# Research code and notebooks, which are not part of the package.
+extend-exclude = ["sio2", "literate_docs", "benchmarking"]
 
 [tool.ruff.format]
 quote-style = "preserve"
@@ -107,6 +113,7 @@ select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT", "TID251"]
 # bools by name, and tests may pass positional bools as data or to check that they
 # are refused.
 "tests/**" = ["D", "FBT001", "FBT003"]
+"benchmarks/test_*.py" = ["D"]
 "stubs/**" = ["D", "TID251"]
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
@@ -123,5 +130,4 @@ python-version = "3.11"
 extra-paths = ["stubs"]
 
 [tool.ty.src]
-include = ["graphsat", "tests", "research", "scripts", "docs"]
-exclude = ["research/archive"]
+include = ["graphsat", "tests", "benchmarks", "scripts", "docs"]

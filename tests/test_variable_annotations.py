@@ -22,7 +22,10 @@ from typing import TypeAlias
 import pytest
 
 REPO_ROOT: Path = Path(__file__).resolve().parents[1]
-SKIPPED_DIRS: frozenset[str] = frozenset({".venv", ".git", "site", "build", "dist", "archive"})
+# The research code in the last three folders is not part of the package.
+SKIPPED_DIRS: frozenset[str] = frozenset(
+    {".venv", ".git", "site", "build", "dist", "sio2", "literate_docs", "benchmarking"}
+)
 TYPE_FACTORIES: frozenset[str] = frozenset(
     {"NewType", "TypeVar", "ParamSpec", "TypeVarTuple", "TypeAliasType"}
 )

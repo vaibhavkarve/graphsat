@@ -5,6 +5,12 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.2.1 (2026-12-26)
+
+### Added
+
+- The theory page states the local rewriting theorem, which is also in the new banner.
+
 ## 0.2.0 (2026-12-26)
 
 The first version on the Python Package Index: `python3 -m pip install graphsat`.

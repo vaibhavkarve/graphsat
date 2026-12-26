@@ -25,20 +25,17 @@ whatever makes it.
 - If a change matters to people who use the package, add an entry under "Unreleased" in
   `CHANGELOG.md`, in the same pull request. Write it for a reader who doesn't know the code.
 - Every merge to `main` releases a new patch version automatically, unless it only changes
-  `research/` or `tests/research/`. The release moves the "Unreleased" entries to a section for
-  the new version (`scripts/changelog.py`). For a minor or major release, run `just bump minor`
-  (or `major`) and merge that PR.
+  `sio2/`, `literate_docs/` or `benchmarking/`. The release moves the "Unreleased" entries to a
+  section for the new version (`scripts/changelog.py`). For a minor or major release, run
+  `just bump minor` (or `major`) and merge that PR.
 - `normal-form` is always installed from PyPI. Never point it at a git commit or a local path,
   not even for a short time. If a change needs an unreleased version, wait for the release.
-- Each kind of file has one place:
-  - `graphsat/` is the package.
-  - `tests/` has one test file per module, and `tests/research/` tests the research code.
-  - `docs/` is the website.
-  - `research/` is code that uses the package to search for unsatisfiable graphs. It is not
-    published. Its data files are in `research/data/`, and its
-    [README](research/README.md) lists the commands. `research/archive/` holds old
-    files that nothing uses, and no check covers them.
-  - `scripts/` helps with releases, and `stubs/` has types for packages that lack them.
+- `sio2/`, `literate_docs/` and `benchmarking/` hold research code that is not part of the
+  package. ruff, ty and the tests skip them. Run the `sio2/` tests with
+  `cd sio2 && uv run python -m pytest --no-cov`.
+- For a change that may affect speed, run `just bench-compare` and put its table in the pull
+  request. Add a benchmark to `benchmarks/` for new code that is likely to be slow. See
+  `docs/performance.md`.
 
 ## Code
 
@@ -58,7 +55,7 @@ whatever makes it.
   - Where the bool is the data itself, such as a known sat status passed to
     `operations.satg`, silence `FBT001` on that line with a `noqa` that says why.
 - Annotate every variable, parameter and return type, everywhere: the library,
-  tests, scripts, docs and research code. This is enforced, and ty checks the types:
+  tests, benchmarks, scripts and docs. This is enforced, and ty checks the types:
   - ruff's `ANN` rules require annotated parameters and return types (tests
     return `-> None`).
   - `Any` is banned outside `stubs/`, also inside types such as `list[Any]` (ruff's
@@ -78,8 +75,8 @@ whatever makes it.
 ## Tests
 
 - Test public behaviour and invariants.
-- 100% line and branch coverage is enforced on every run. New code needs a
-  test for every branch.
+- 100% line and branch coverage of `graphsat/` is enforced on every run. New code needs a
+  test for every branch. The tests also run each benchmark once, without timing it.
 - Consider a [Hypothesis](https://hypothesis.readthedocs.io/) property first
   for every new test. Use fixed examples only when a property doesn't fit:
   too slow per example, or a fixed table that reads better.

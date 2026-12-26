@@ -1,7 +1,7 @@
 #!/usr/bin/env python3.9
 """Rewriting calculus for Criminal MHGraphs to make them human-readable."""
 
-from typing import (AbstractSet, Counter, Iterable, Iterator, NamedTuple,
+from typing import (AbstractSet, Counter, Iterable, NamedTuple,
                     Optional, TextIO, Tuple, cast)
 
 import config
@@ -114,8 +114,8 @@ def write_criminals_reduced_to_human_readable(v: int = config.ARGDOCS['v'],
     criminals_reduced_human_dat: str
     criminals_reduced_human_dat = config.files('criminals_reduced_human', cli_args)
 
-    criminals_reduced: Iterator[mhg.MHGraph]
-    criminals_reduced = datm.read_dat(criminals_reduced_dat)
+    criminals_reduced: list[mhg.MHGraph]
+    criminals_reduced = datm.read_nonempty_dat(criminals_reduced_dat)
 
     with open(criminals_reduced_human_dat, 'w') as writefile:
         write_in_readable_form(criminals_reduced, writefile)

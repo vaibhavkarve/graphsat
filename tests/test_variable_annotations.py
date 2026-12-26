@@ -22,7 +22,7 @@ from typing import TypeAlias
 import pytest
 
 REPO_ROOT: Path = Path(__file__).resolve().parents[1]
-SKIPPED_DIRS: frozenset[str] = frozenset({".venv", ".git", "site", "build", "dist", "archive"})
+SKIPPED_DIRS: frozenset[str] = frozenset({".venv", ".git", "site", "build", "dist"})
 TYPE_FACTORIES: frozenset[str] = frozenset(
     {"NewType", "TypeVar", "ParamSpec", "TypeVarTuple", "TypeAliasType"}
 )
@@ -30,11 +30,10 @@ Scope: TypeAlias = ast.Module | ast.FunctionDef | ast.AsyncFunctionDef | ast.Cla
 
 
 def python_files() -> list[Path]:
-    """Every Python file outside virtualenvs, build output and research code."""
+    """Every Python file outside virtualenvs and build output."""
     return sorted(
         path
-        for pattern in ("*.py", "*.sage")
-        for path in REPO_ROOT.rglob(pattern)
+        for path in REPO_ROOT.rglob("*.py")
         if not SKIPPED_DIRS.intersection(path.relative_to(REPO_ROOT).parts)
     )
 

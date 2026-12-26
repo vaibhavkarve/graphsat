@@ -17,7 +17,7 @@ whatever makes it.
 
   Keep `lint` and `typecheck` as separate recipes. If `just` is missing, install
   it with `uv tool install rust-just`. `just fmt` applies ruff's fixes and
-  formatting. Tests need the `minisat` executable (`sudo apt-get install minisat`).
+  formatting. Tests need the `minisat` and `nauty` programs (`sudo apt-get install minisat nauty`).
 - Test only the oldest and newest supported Python versions (3.11 and 3.14),
   locally and in CI.
 - To run a subset of tests, pass `--no-cov`, for example
@@ -25,20 +25,23 @@ whatever makes it.
 - If a change matters to people who use the package, add an entry under "Unreleased" in
   `CHANGELOG.md`, in the same pull request. Write it for a reader who doesn't know the code.
 - Every merge to `main` releases a new patch version automatically, unless it only changes
-  `research/` or `tests/research/`. The release moves the "Unreleased" entries to a section for
-  the new version (`scripts/changelog.py`). For a minor or major release, run `just bump minor`
-  (or `major`) and merge that PR.
+  `data/`. The release moves the "Unreleased" entries to a section for the new version
+  (`scripts/changelog.py`). For a minor or major release, run `just bump minor` (or `major`) and
+  merge that PR.
 - `normal-form` is always installed from PyPI. Never point it at a git commit or a local path,
   not even for a short time. If a change needs an unreleased version, wait for the release.
-- Each kind of file has one place:
-  - `graphsat/` is the package.
-  - `tests/` has one test file per module, and `tests/research/` tests the research code.
+- Each kind of file has one place. All code follows the same rules, so don't add a folder for
+  experiments or old code, and don't exclude a file from a check.
+  - `graphsat/` is the package, with all code that works on graphs. That includes the searches
+    for unsatisfiable graphs, which `graphsat/__main__.py` runs.
+  - `data/` holds the results of the searches. It has no code, and is not published on PyPI.
+  - `tests/` has one test file per module.
+  - `benchmarks/` times the package.
   - `docs/` is the website.
-  - `research/` is code that uses the package to search for unsatisfiable graphs. It is not
-    published. Its data files are in `research/data/`, and its
-    [README](research/README.md) lists the commands. `research/archive/` holds old
-    files that nothing uses, and no check covers them.
   - `scripts/` helps with releases, and `stubs/` has types for packages that lack them.
+- For a change that may affect speed, run `just bench-compare` and put its table in the pull
+  request. Add a benchmark to `benchmarks/` for new code that is likely to be slow. See
+  `docs/performance.md`.
 
 ## Code
 
@@ -58,7 +61,7 @@ whatever makes it.
   - Where the bool is the data itself, such as a known sat status passed to
     `operations.satg`, silence `FBT001` on that line with a `noqa` that says why.
 - Annotate every variable, parameter and return type, everywhere: the library,
-  tests, scripts, docs and research code. This is enforced, and ty checks the types:
+  tests, benchmarks, scripts and docs. This is enforced, and ty checks the types:
   - ruff's `ANN` rules require annotated parameters and return types (tests
     return `-> None`).
   - `Any` is banned outside `stubs/`, also inside types such as `list[Any]` (ruff's
@@ -79,11 +82,11 @@ whatever makes it.
 
 - Test public behaviour and invariants.
 - 100% line and branch coverage is enforced on every run, for all Python code in the
-  repository: the library, the research code, the scripts, the docs' figures and the tests
-  themselves. Only `research/archive/` is left out. New code needs a test for every branch.
-- Tests of the research code use the `data_dir` fixture, so that they never write to
-  `research/data/`. The `threads` fixture lets coverage see what a process pool runs.
-  `suspects.sage` is tested with a stand-in for nauty, because SageMath is not on PyPI.
+  repository: the package, the scripts, the benchmarks, the docs' figures and the tests
+  themselves. New code needs a test for every branch. The tests also run each benchmark once,
+  without timing it.
+- Tests never write to `data/`. Pass a temporary folder instead: `main(["--data", str(tmp_path), ...])`.
+  The `threads` fixture lets coverage see what a process pool runs.
 - Consider a [Hypothesis](https://hypothesis.readthedocs.io/) property first
   for every new test. Use fixed examples only when a property doesn't fit:
   too slow per example, or a fixed table that reads better.

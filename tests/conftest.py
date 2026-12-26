@@ -1,10 +1,17 @@
 """Shared Hypothesis settings, strategies and an independent satcheck for the test suite."""
 
 import itertools as it
+import multiprocessing
+import sys
+from collections.abc import Iterator
+from multiprocessing.pool import ThreadPool
 
+import pytest
 from hypothesis import settings
 from hypothesis import strategies as st
+from loguru import logger
 
+import graphsat
 from graphsat.graph import Edge, Graph, Vertex, edge, graph, vertex
 from graphsat.mhgraph import HEdge, HGraph, MHGraph, hedge, hgraph, mhgraph, vertices
 from graphsat.translation import number_of_cnfs
@@ -79,3 +86,18 @@ def is_satisfiable(mhg: MHGraph) -> bool:
             for choice in it.combinations(falsified, multiplicity)
         }
     return bool(covers) and all(len(cover) < len(assignments) for cover in covers)
+
+
+@pytest.fixture
+def restore_logger() -> Iterator[None]:
+    """Give the logger its usual settings again after a test that changes them."""
+    yield
+    logger.remove()
+    logger.add(sys.stdout, format=graphsat.CONSOLE_LOGGER_FORMAT)
+    logger.enable("graphsat")
+
+
+@pytest.fixture
+def threads(monkeypatch: pytest.MonkeyPatch, restore_logger: None) -> None:
+    """Run pools in threads: they start faster, and coverage sees what they run."""
+    monkeypatch.setattr(multiprocessing, "Pool", ThreadPool)

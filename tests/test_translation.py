@@ -4,6 +4,7 @@ from collections.abc import Callable
 import pytest
 from hypothesis import given
 from normal_form.cnf import Bool, Cnf, clause, cnf, lit, tauto_reduce
+from normal_form.sat import cnf_pysat_satcheck
 
 from graphsat.graph import vertex
 from graphsat.mhgraph import HEdge, MHGraph, degree, hedge, mhgraph, vertices
@@ -11,10 +12,13 @@ from graphsat.translation import (
     clauses_from_hedge,
     cnfs_from_hedge,
     cnfs_from_mhgraph,
+    hyperbolic_cnfs_from_mhgraph,
+    is_hyperbolic,
     is_oversaturated,
     lits_from_vertex,
     mhgraph_bruteforce_satcheck,
     mhgraph_from_cnf,
+    mhgraph_hyperbolic_satcheck,
     mhgraph_minisat_satcheck,
     mhgraph_pysat_satcheck,
     number_of_cnfs,
@@ -272,3 +276,49 @@ def test_randomize_is_keyword_only() -> None:
         mhgraph_bruteforce_satcheck(triangle, False)  # ty: ignore[too-many-positional-arguments]
     with pytest.raises(TypeError, match="positional argument"):
         mhgraph_pysat_satcheck(triangle, False)
+
+
+K4: MHGraph = mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
+
+
+@pytest.mark.parametrize(
+    ("clauses", "expected"),
+    [
+        ([[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]], False),
+        ([[1, 2, 3], [-1, 2, 4], [1, 3, 4], [2, 3, 4]], False),
+        ([[1, 2, -3], [-1, -2, -4], [1, -3, 4], [2, 3, -4]], True),
+        ([[-1, -2, -3], [-1, -2, -4], [-1, -3, -4], [-2, -3, -4]], False),
+    ],
+)
+def test_is_hyperbolic(clauses: list[list[int]], expected: bool) -> None:
+    assert is_hyperbolic(cnf(clauses)) == expected
+
+
+@pytest.mark.parametrize(
+    ("edges", "number"),
+    [
+        ([[1]], 2),
+        ([[1, 2]], 4),
+        ([[1, 2]] * 2, 2),
+        ([[1, 2]] * 3, 4),
+        ([[1, 2]] * 4, 1),
+        ([[1, 2, 3]], 8),
+        ([[1, 2, 3]] * 8, 1),
+        ([[1, 2], [2, 3]], 8),
+        ([[1, 2], [2, 3], [1, 3]], 8),
+        (list(K4), 2**4 * 3**4),
+    ],
+)
+def test_number_of_hyperbolic_cnfs(edges: list[list[int]], number: int) -> None:
+    assert len(list(hyperbolic_cnfs_from_mhgraph(mhgraph(edges)))) == number
+
+
+def test_unsatisfiable_cnfs_on_k4_are_hyperbolic() -> None:
+    assert all(cnf_pysat_satcheck(x) or is_hyperbolic(x) for x in cnfs_from_mhgraph(K4))
+    assert not mhgraph_hyperbolic_satcheck(K4)
+
+
+@given(small_mhgraphs)
+def test_mhgraph_hyperbolic_satcheck(g: MHGraph) -> None:
+    # An unsatisfiable hyperbolic Cnf makes the graph unsatisfiable.
+    assert mhgraph_hyperbolic_satcheck(g) or not is_satisfiable(g)

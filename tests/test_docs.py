@@ -19,7 +19,7 @@ from normal_form.cnf import TRUE_CNF, Cnf
 from tests.test_variable_annotations import unannotated_variables
 
 DOCS: Path = Path(__file__).resolve().parents[1] / "docs"
-PAGES: list[str] = ["../README.md", "theory.md", "user-guide.md"]
+PAGES: list[str] = ["../README.md", "search.md", "theory.md", "user-guide.md"]
 CODE_BLOCK: re.Pattern[str] = re.compile(
     r"^( *)```(python|pycon)\n(.*?)^\1```$", re.DOTALL | re.MULTILINE
 )

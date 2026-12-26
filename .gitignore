@@ -34,3 +34,4 @@ TAGS
 
 site/
 dist/
+.benchmarks/

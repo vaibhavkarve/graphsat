@@ -46,7 +46,6 @@ from normal_form.sat import (
 from tqdm import tqdm
 
 from graphsat import graph
-from graphsat import morphism as morph
 from graphsat.mhgraph import (
     HEdge,
     MHGraph,
@@ -235,12 +234,14 @@ def simplify_at_leaves(mhg: MHGraph) -> bool | MHGraph:
     return mhgraph(sphr_)
 
 
-def has_double_loop(mhg: MHGraph) -> bool:
-    """Return True iff mhg has a double loop."""
-    double_loop_graph: MHGraph
-    double_loop_graph = mhgraph([[37], [37]])
+def has_double_loop(mhg: MHGraph) -> graph.Vertex | None:
+    """Return a vertex that supports two or more loops in mhg.
 
-    return morph.subgraph_search(double_loop_graph, mhg, return_all=False)[0]
+    If no such vertex exists, return None. A Vertex is a positive integer, so the result
+    is truthy exactly when mhg has a double loop.
+
+    """
+    return next((v for v in vertices(mhg) if mhg.get(frozenset([v]), 0) >= 2), None)
 
 
 def supports_single_loop(mhg: MHGraph) -> bool | graph.Vertex:
@@ -261,8 +262,9 @@ def simplify_at_loops(mhg: MHGraph) -> bool | MHGraph:
 
     This results in a graph that is equisatisfiable to the first.
     """
-    if has_double_loop(mhg):
-        logger.trace(f"{mhg} simplified to False because of double loop.")
+    double_loop_vertex: graph.Vertex | None = has_double_loop(mhg)
+    if double_loop_vertex is not None:
+        logger.trace(f"{mhg} simplified to False: double loop at {double_loop_vertex}.")
         return False
 
     vertex: bool | graph.Vertex = supports_single_loop(mhg)

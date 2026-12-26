@@ -3813,6 +3813,23 @@ because each of its vertices is in three edges.</p>
 splits the other ends of its edges into two parts in every possible way: those where <span class="arithmatex">\(v\)</span> occurs
 as it is, and those where it is negated. For <span class="arithmatex">\(v\)</span> to have a value that works, all clauses of at least one part must be
 true without it. So the question about the graph becomes questions about smaller graphs, without <span class="arithmatex">\(v\)</span>.</p>
+<p>This is the <strong>local rewriting theorem</strong> of our <a href="https://arxiv.org/abs/2105.11390">paper on GraphSAT</a>.
+For a graph <span class="arithmatex">\(g\)</span> and a vertex <span class="arithmatex">\(v\)</span> in at least two edges, it says</p>
+<div class="arithmatex">\[g \;\sim \bigcup_{h_1 \wedge h_2 \,=\, \mathrm{link}(g, v)} (h_1 \vee h_2) \wedge \mathrm{rest}(g, v)\]</div>
+<p>The parts of this equation are:</p>
+<ul>
+<li><span class="arithmatex">\(\sim\)</span> means that both sides are satisfiable, or neither is.</li>
+<li><span class="arithmatex">\(\mathrm{link}(g, v)\)</span> has the edges at <span class="arithmatex">\(v\)</span>, with <span class="arithmatex">\(v\)</span> taken out of each
+  (<a class="autorefs autorefs-internal" title="link" href="../mhgraph/#graphsat.mhgraph.link"><code>link</code></a>).</li>
+<li><span class="arithmatex">\(\mathrm{rest}(g, v)\)</span> has the edges that don't touch <span class="arithmatex">\(v\)</span> (<a class="autorefs autorefs-internal" title="sphr" href="../mhgraph/#graphsat.mhgraph.sphr"><code>sphr</code></a>).</li>
+<li><span class="arithmatex">\(h_1\)</span> and <span class="arithmatex">\(h_2\)</span> are the two parts of the link. Neither is empty, and the union runs over every way
+  to choose them.</li>
+<li><span class="arithmatex">\(h_1 \vee h_2\)</span> is the set of all CNFs that are the "or" of a CNF on <span class="arithmatex">\(h_1\)</span> and a CNF on <span class="arithmatex">\(h_2\)</span>. In the
+  same way, <span class="arithmatex">\(\wedge\)</span> joins two CNFs with "and".</li>
+</ul>
+<p>Smoothing is the smallest case. If vertex 1 is only in the edges 12 and 13, then its link has the two
+loops 2 and 3. There is one way to split them, and the "or" of a loop at 2 and a loop at 3 is the edge
+23.</p>
 
 
 
@@ -3833,7 +3850,7 @@ true without it. So the question about the graph becomes questions about smaller
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 00:52:21 UTC">December 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 02:50:35 UTC">December 26, 2026</span>
   </span>
 
     

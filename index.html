@@ -928,9 +928,13 @@ graph-rewriting, graph-satchecking, calculation of graph disjunctions, as well a
 new reduction rules.</p>
 <p><strong>What is graph satisfiability?</strong> Take a Boolean formula in conjunctive normal form (a CNF).
 Make a vertex of each variable and an edge of each clause, and ignore the negations. The result
-is a graph, and many CNFs share the same graph. The banner calls this map π, so π⁻¹(G) is the set
-of all CNFs on a graph G. The graph is satisfiable if <em>every</em> CNF on it is satisfiable.
-The <a href="https://vaibhavkarve.github.io/graphsat/theory/">theory page</a> explains this with pictures.</p>
+is a graph, and many CNFs share the same graph. The graph is satisfiable if <em>every</em> CNF on it is
+satisfiable. The <a href="https://vaibhavkarve.github.io/graphsat/theory/">theory page</a> explains this with
+pictures.</p>
+<p><strong>What is the equation in the banner?</strong> It is the
+<a href="https://vaibhavkarve.github.io/graphsat/theory/#splitting-at-a-vertex">local rewriting theorem</a>.
+It removes a vertex <em>v</em> from a graph <em>g</em>, and what is left is satisfiable exactly if <em>g</em> is. The
+graph next to it is the bowtie, one of the four minimal unsatisfiable simple graphs.</p>
 <p>The CNFs themselves come from <a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a>, which
 <code>graphsat</code> depends on. If you only need Boolean formulas, you only need <code>normal-form</code>.</p>
 <p>This package supports Python 3.11 and newer, and is publicly available under the

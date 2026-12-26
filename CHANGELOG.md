@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.2.4 (2026-12-26)
+
 ### Added
 
 - The `graphsat` command, which finds all unsatisfiable graphs of a given size. See

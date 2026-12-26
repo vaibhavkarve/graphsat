@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.2.0 (2026-12-26)
+
 The first version on the Python Package Index: `python3 -m pip install graphsat`.
 
 ### Added

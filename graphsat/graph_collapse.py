@@ -2,7 +2,7 @@
 
 import itertools as it
 from collections import defaultdict
-from collections.abc import Collection, Iterator, Mapping
+from collections.abc import Collection, Iterator, Mapping, Set
 from typing import Literal, TypeAlias
 
 from normal_form import cnf
@@ -24,9 +24,24 @@ _TRUE_FALSE: dict[cnf.Cnf, TF_Graph]
 _TRUE_FALSE = {cnf.TRUE_CNF: "TRUE_Graph", cnf.FALSE_CNF: "FALSE_Graph"}
 
 
-def is_complete_cnf_set(cnf_set: set[cnf.Cnf], graph: mhg.MHGraph) -> bool:
-    """Check if a set of Cnfs is the complete set on the given MHGraph."""
-    return all(x in cnf_set for x in cnfs_from_mhgraph(graph))
+def missing_cnf(cnf_set: Set[cnf.Cnf], graph: mhg.MHGraph) -> cnf.Cnf | None:
+    """Return the first Cnf on the given MHGraph that is missing from a set of Cnfs.
+
+    Args:
+        cnf_set: a set of Cnfs. Those that the graph does not support are ignored.
+        graph: a MHGraph.
+
+    Returns:
+        The first Cnf, in the order of `translation.cnfs_from_mhgraph` without shuffling,
+        that is supported on `graph` and is not in `cnf_set`. If there is none, then
+        `cnf_set` is complete, and this function returns `None`.
+
+    Edge case:
+        An over-saturated graph supports no Cnfs, so the result is `None`.
+
+    """
+    cnfs: Iterator[cnf.Cnf] = cnfs_from_mhgraph(graph, randomize=False)
+    return next((x for x in cnfs if x not in cnf_set), None)
 
 
 def group_trivial_cnf(cnf_set: set[cnf.Cnf]) -> dict[TF_Graph, set[cnf.Cnf]]:
@@ -74,7 +89,7 @@ def create_grouping(cnf_set: set[cnf.Cnf]) -> Grouping:
 
     group_combined: Grouping = {}
     for key, value in group_nontrivial.items():
-        if is_complete_cnf_set(value, key):
+        if missing_cnf(value, key) is None:
             group_combined[key] = "Complete"
         else:
             group_combined[key] = value

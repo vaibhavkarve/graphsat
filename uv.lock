@@ -1013,7 +1013,7 @@ wheels = [
 
 [[package]]
 name = "graphsat"
-version = "0.2.1"
+version = "0.2.2"
 source = { editable = "." }
 default-groups = ["dev", "docs", "sio2"]
 dependencies = [

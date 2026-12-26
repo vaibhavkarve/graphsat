@@ -5,6 +5,12 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- `translation.is_oversaturated` returns the first HEdge that occurs too often, or `None` if there
+  is none, instead of `True` or `False`. Truth tests such as `if is_oversaturated(g):` work as
+  before, but comparisons such as `is_oversaturated(g) == True` don't.
+
 ## 0.2.7 (2026-12-26)
 
 ### Changed

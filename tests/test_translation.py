@@ -203,18 +203,17 @@ def test_mhgraph_from_cnf() -> None:
     assert mhgraph_from_cnf(cnf([[1, 2], [1, -2]])) == mhgraph([[1, 2], [1, 2]])
 
 
-def test_is_oversaturated() -> None:
-    assert not is_oversaturated(mhgraph([[1]]))
-    assert not is_oversaturated(mhgraph([[1]] * 2))
-    assert is_oversaturated(mhgraph([[1]] * 3))
+@pytest.mark.parametrize("vertices_", [[1], [1, 2], [1, 2, 3]])
+def test_is_oversaturated_only_above_two_to_the_size(vertices_: list[int]) -> None:
+    most: int = 2 ** len(vertices_)
+    assert is_oversaturated(mhgraph([vertices_] * (most - 1))) is None
+    assert is_oversaturated(mhgraph([vertices_] * most)) is None
+    assert is_oversaturated(mhgraph([vertices_] * (most + 1))) == hedge(vertices_)
 
-    assert not is_oversaturated(mhgraph([[1, 2]] * 3))
-    assert not is_oversaturated(mhgraph([[1, 2]] * 4))
-    assert is_oversaturated(mhgraph([[1, 2]] * 5))
 
-    assert not is_oversaturated(mhgraph([[1, 2, 3]] * 7))
-    assert not is_oversaturated(mhgraph([[1, 2, 3]] * 8))
-    assert is_oversaturated(mhgraph([[1, 2, 3]] * 9))
+def test_is_oversaturated_returns_the_first_such_hedge() -> None:
+    mhg: MHGraph = mhgraph([[1, 2]] * 4 + [[2, 3]] * 5 + [[4]] * 3)
+    assert is_oversaturated(mhg) == hedge([2, 3])
 
 
 @given(small_mhgraphs)
@@ -292,7 +291,10 @@ def test_simplify_at_loops() -> None:
 def test_cnfs_from_mhgraph_are_counted_and_supported(mhg: MHGraph) -> None:
     cnfs: list[Cnf] = list(cnfs_from_mhgraph(mhg, randomize=False))
     assert len(cnfs) == len(set(cnfs)) == number_of_cnfs(mhg)
-    assert (not cnfs) == is_oversaturated(mhg)
+    # No Cnf is supported on the MHGraph exactly when some HEdge occurs too often.
+    offender: HEdge | None = is_oversaturated(mhg)
+    assert bool(cnfs) == (offender is None)
+    assert offender is None or not list(cnfs_from_hedge(offender, mhg[offender]))
     assert set(cnfs_from_mhgraph(mhg)) == set(cnfs)
     # Translating back gives the same MHGraph, unless the Cnf can be reduced.
     assert all(mhgraph_from_cnf(x) == mhg for x in cnfs if tauto_reduce(x) == x)

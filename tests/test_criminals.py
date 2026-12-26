@@ -1,3 +1,4 @@
+from itertools import combinations
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,7 @@ from loguru import logger
 from graphsat.criminals import (
     KNOWN_CRIMINALS,
     Status,
+    UnsatSubgraph,
     criminal_status,
     find_criminals,
     has_unsat_subgraph,
@@ -15,7 +17,7 @@ from graphsat.criminals import (
 )
 from graphsat.dat_files import read_dat
 from graphsat.mhgraph import MHGraph, mhgraph, vertices
-from graphsat.morphism import isomorphism_search
+from graphsat.morphism import graph_image, is_immediate_subgraph, isomorphism_search
 from tests.conftest import is_satisfiable, small_mhgraphs
 
 RESULTS: Path = Path(__file__).resolve().parents[1] / "data" / "5_3_8_Mixed_Uni"
@@ -33,7 +35,30 @@ def test_known_criminals_are_unsatisfiable() -> None:
 def test_criminal_status(g: MHGraph) -> None:
     status: Status = criminal_status(g)
     assert (status == "sat") == is_satisfiable(g)
-    assert (status == "unsat-subgraph") == has_unsat_subgraph(g, KNOWN_CRIMINALS)
+    assert (status == "unsat-subgraph") == bool(has_unsat_subgraph(g, KNOWN_CRIMINALS))
+
+
+@given(small_mhgraphs)
+def test_has_unsat_subgraph_shows_where_the_criminal_is(g: MHGraph) -> None:
+    found: UnsatSubgraph | None = has_unsat_subgraph(g, KNOWN_CRIMINALS)
+    if found is None:
+        assert not any(
+            isomorphism_search(criminal, mhgraph(hedges))[0]
+            for criminal in KNOWN_CRIMINALS
+            for hedges in combinations(g.elements(), criminal.total())
+        )
+    else:
+        assert found.criminal in KNOWN_CRIMINALS
+        assert is_immediate_subgraph(graph_image(found.morphism, found.criminal), g)
+
+
+def test_has_unsat_subgraph_returns_the_first_match() -> None:
+    suspect: MHGraph = mhgraph([[5], [5], [5, 6], [6]])
+    found: UnsatSubgraph | None = has_unsat_subgraph(suspect, KNOWN_CRIMINALS)
+    assert found is not None
+    assert found.criminal == KNOWN_CRIMINALS[0]
+    assert found.morphism.translation == {1: 5}
+    assert has_unsat_subgraph(TRIANGLE, KNOWN_CRIMINALS) is None
 
 
 def test_find_criminals_in_separate_processes() -> None:

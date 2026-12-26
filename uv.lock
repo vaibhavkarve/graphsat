@@ -688,7 +688,7 @@ wheels = [
 
 [[package]]
 name = "graphsat"
-version = "0.2.4"
+version = "0.2.6"
 source = { editable = "." }
 default-groups = ["dev", "docs"]
 dependencies = [

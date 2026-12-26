@@ -78,6 +78,19 @@ edges. This gives the suspects on three vertices with three edges of size 2 or 3
 
 ```
 
+[`has_unsat_subgraph`][graphsat.criminals.has_unsat_subgraph] shows which known criminal is inside a
+graph, and where. Here it is two loops at one vertex, and vertex 1 of the criminal is vertex 2 of the
+graph:
+
+```pycon
+>>> from graphsat.criminals import KNOWN_CRIMINALS, UnsatSubgraph, has_unsat_subgraph
+>>> two_loops: MHGraph = mhgraph([[2], [2], [2, 3]])
+>>> found: UnsatSubgraph | None = has_unsat_subgraph(two_loops, KNOWN_CRIMINALS)
+>>> print(found.criminal, found.morphism.translation)
+(1)² {1: 2}
+
+```
+
 [`readable`][graphsat.shapes.readable] names the shapes in a graph:
 
 ```pycon

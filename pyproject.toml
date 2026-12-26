@@ -57,19 +57,14 @@ docs = [
   "mkdocstrings[python]>=1.0,<2",
   "normal-form[plot]>=0.7,<0.8",  # The figures plot CNFs.
 ]
-# What the research scripts in sio2/ need on top of the package.
-sio2 = [
+# What the code in research/ needs on top of the package.
+research = [
   "colorama>=0.4.5,<0.5",
   "typer>=0.16",
 ]
-# For benchmarking/benchmarking.ipynb. Not installed by default.
-notebooks = [
-  "jupyterlab>=4.5.9",
-  "nbstripout>=0.6",
-]
 
 [tool.uv]
-default-groups = ["dev", "docs", "sio2"]
+default-groups = ["dev", "docs", "research"]
 
 [tool.uv.build-backend]
 module-name = "graphsat"
@@ -92,8 +87,8 @@ exclude_also = ['if __name__ == "__main__":']
 [tool.ruff]
 line-length = 95
 target-version = "py311"
-# Research code and notebooks, which are not part of the package.
-extend-exclude = ["sio2", "literate_docs", "benchmarking"]
+# Research code, which is not part of the package.
+extend-exclude = ["research/*.py", "research/archive"]  # But not tests/research/.
 
 [tool.ruff.format]
 quote-style = "preserve"

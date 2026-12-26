@@ -1,12 +1,15 @@
-#!/usr/bin/env python3.9
 """Unit tests for `hyperbolic_guess.py`"""
-import pytest
-from hyperbolic_guess import *
+
+from normal_form import cnf, sat
+
+import graphsat.mhgraph as mhg
+from graphsat import graph, translation
+from research.hyperbolic_guess import generate_hyperbolic_cnfs, hyperbolic_filter
 
 
-def test_hyperbolic_filter():
+def test_hyperbolic_filter() -> None:
     g: mhg.MHGraph = mhg.mhgraph([[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]])
-    vertices: frozenset[graph.Vertex] = {1, 2, 3, 4}
+    vertices: frozenset[graph.Vertex] = mhg.vertices(g)
 
     x1: cnf.Cnf = cnf.cnf([[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]])
     x2: cnf.Cnf = cnf.cnf([[1, 2, 3], [-1, 2, 4], [1, 3, 4], [2, 3, 4]])
@@ -19,39 +22,39 @@ def test_hyperbolic_filter():
     assert not hyperbolic_filter(vertices, x4)
 
 
-def test_generate_hyperbolic_cnfs():
+def test_generate_hyperbolic_cnfs() -> None:
     g: mhg.MHGraph = mhg.mhgraph([[1]])
     assert len(list(generate_hyperbolic_cnfs(g))) == 2
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2]])
+    g = mhg.mhgraph([[1, 2]])
     assert len(list(generate_hyperbolic_cnfs(g))) == 4
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2]]*2)
+    g = mhg.mhgraph([[1, 2]] * 2)
     assert len(list(generate_hyperbolic_cnfs(g))) == 2
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2]]*3)
+    g = mhg.mhgraph([[1, 2]] * 3)
     assert len(list(generate_hyperbolic_cnfs(g))) == 4
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2]]*4)
+    g = mhg.mhgraph([[1, 2]] * 4)
     assert len(list(generate_hyperbolic_cnfs(g))) == 1
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2]])
+    g = mhg.mhgraph([[1, 2]])
     assert len(list(generate_hyperbolic_cnfs(g))) == 4
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2, 3]])
+    g = mhg.mhgraph([[1, 2, 3]])
     assert len(list(generate_hyperbolic_cnfs(g))) == 8
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2, 3]]*8)
+    g = mhg.mhgraph([[1, 2, 3]] * 8)
     assert len(list(generate_hyperbolic_cnfs(g))) == 1
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2], [2, 3]])
+    g = mhg.mhgraph([[1, 2], [2, 3]])
     assert len(list(generate_hyperbolic_cnfs(g))) == 8
 
-    g: mhg.MHGraph = mhg.mhgraph([[1, 2], [2, 3], [1, 3]])
+    g = mhg.mhgraph([[1, 2], [2, 3], [1, 3]])
     assert len(list(generate_hyperbolic_cnfs(g))) == 8
 
     k4: mhg.MHGraph = mhg.mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
-    vertices: dict[graph.Vertex, int] = {1, 2, 3, 4}
+    vertices: frozenset[graph.Vertex] = mhg.vertices(k4)
     assert len(list(generate_hyperbolic_cnfs(k4))) == 2**4 * 3**4
 
     # This checks that every unsatisfiable Cnf on K4 is hyperbolic.

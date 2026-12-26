@@ -24,9 +24,8 @@ on:
     branches: [main]
     # The research code and its data are not part of the package.
     paths-ignore:
-      - "sio2/**"
-      - "literate_docs/**"
-      - "benchmarking/**"
+      - "research/**"
+      - "tests/research/**"
   workflow_dispatch:
 
 permissions:

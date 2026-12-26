@@ -1,8 +1,7 @@
-#!/usr/bin/env python3.9
 """Functions for reading and writing the dat files."""
 # Imports from standard library.
 import ast
-import os
+from pathlib import Path
 from typing import Any, Iterator, Optional
 
 # Imports from third-party packages.
@@ -38,7 +37,7 @@ def log_fuction(function_name: str, output_file: Optional[str] = None) -> Any:
     return logger.bind(name=function_name)
 
 
-def read_dat(filename: str) -> Iterator[mhg.MHGraph]:
+def read_dat(filename: str | Path) -> Iterator[mhg.MHGraph]:
     """Read a database file.
 
     Return an iterator of MHGraphs.
@@ -48,7 +47,7 @@ def read_dat(filename: str) -> Iterator[mhg.MHGraph]:
         return map(str_to_mhgraph, readfile.readlines())
 
 
-def read_nonempty_dat(filename: str) -> list[mhg.MHGraph]:
+def read_nonempty_dat(filename: str | Path) -> list[mhg.MHGraph]:
     """Read a database file that must hold at least one MHGraph.
 
     Use this before overwriting results that are computed from filename.
@@ -59,7 +58,7 @@ def read_nonempty_dat(filename: str) -> list[mhg.MHGraph]:
     return mhgraphs
 
 
-def write_dat(filename: str, mhg_iter: Iterator[mhg.MHGraph]) -> None:
+def write_dat(filename: str | Path, mhg_iter: Iterator[mhg.MHGraph]) -> None:
     """Write to database file.
 
     The file is opened only once every MHGraph is computed, so an error in

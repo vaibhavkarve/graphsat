@@ -120,7 +120,7 @@ some edges may be replaced with longer paths. This is the main result of our
 <figcaption><strong>Figure 5. The four minimal unsatisfiable simple graphs.</strong> In the book, three triangles share the edge between 1 and 2.</figcaption>
 </figure>
 
-This result is about simple graphs only. The `sio2/` folder of the
+This result is about simple graphs only. The `research/` folder of the
 [repository](https://github.com/vaibhavkarve/graphsat) searches for unsatisfiable graphs with
 hyperedges on three vertices.
 

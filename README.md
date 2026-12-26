@@ -114,7 +114,7 @@ The package consists of the following modules.
 | [`graph_rewrite.py`](https://vaibhavkarve.github.io/graphsat/graph_rewrite/) | An implementation of the local graph rewriting algorithm |
 | **Outside the package** | |
 | `tests/` | Unit- and property-based tests for each module |
-| `sio2/` | Research code that searches for unsatisfiable graphs, and its results |
+| `research/` | Research code that searches for unsatisfiable graphs, and its results |
 
 ## Algorithms
 
@@ -128,7 +128,7 @@ Currently, `graphsat` implements the following algorithms.
   [MiniSat](http://minisat.se/) solver.
 - Additionally, for graph theory, the library also implements vertex maps, vertex degree,
   morphisms, subgraph search, and isomorphism search. This allows us to encode local rewriting
-  rules as well as parallelized searching for forbidden structures (in the `sio2/` folder).
+  rules as well as parallelized searching for forbidden structures (in the `research/` folder).
 - Finally, `graphsat` has a tree-based recursive reduction algorithm that uses known local-rewrite
   rules, as well as algorithms for checking satisfiability invariance of proposed reduction rules.
 

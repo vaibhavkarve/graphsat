@@ -1,4 +1,3 @@
-#!/usr/bin/env python3.9
 """Functions for dealing with Criminals in the Hyper-Graph space.
 
 A Criminal is a HGraph G such that:
@@ -8,13 +7,13 @@ A Criminal is a HGraph G such that:
 """
 # Imports from standard library.
 import multiprocessing as mp
+from pathlib import Path
 from typing import Any, Iterator, NewType, Sequence
 
-import config
-import dat_management as datm
 import more_itertools as mit
 import tqdm
 import typer
+
 # Imports from third-party packages.
 from loguru import logger
 
@@ -22,6 +21,8 @@ from loguru import logger
 import graphsat.graph_rewrite as grw
 import graphsat.mhgraph as mhg
 import graphsat.morphism as morph
+from research import config
+from research import dat_management as datm
 
 # Initializing
 # ------------
@@ -33,7 +34,7 @@ Criminal = NewType('Criminal', mhg.MHGraph)
 # Constants
 # ---------
 CRIMINALS_DEFAULT: list[Criminal]
-CRIMINALS_DEFAULT = list(map(Criminal, datm.read_dat(config.CRIMINALS_DEFAULT_DAT)))
+CRIMINALS_DEFAULT = list(map(Criminal, datm.read_dat(config.DATA_DIR / config.CRIMINALS_DEFAULT_DAT)))
 
 
 def has_unsat_subgraph(suspect: mhg.MHGraph, criminals_known: Sequence[Criminal]) -> bool:
@@ -47,7 +48,7 @@ def write_criminals(criminals: Iterator[Criminal], cli_args: config.ArgsType) ->
     criminals = mit.unique_everseen(criminals)
     criminals = filter(lambda c: c not in CRIMINALS_DEFAULT, criminals)
 
-    criminals_dat: str = config.files('criminals', cli_args)
+    criminals_dat: Path = config.files('criminals', cli_args)
     datm.write_dat(criminals_dat, criminals)
 
 
@@ -97,7 +98,7 @@ def check_criminals(v: int = config.ARGDOCS['v'],
     """
     # We re-read criminals because they might have been over-written
     # by check_suspects()
-    """criminals_dat: str = config.files('criminals', (v, emin, emax, mixed, multi))
+    """criminals_dat: Path = config.files('criminals', (v, emin, emax, mixed, multi))
     criminals = list(map(Criminal, datm.read_dat(criminals_dat)))  # pylint: disable=redefined-outer-name, invalid-name
     counts: Dict[str, int] = {'criminal': 0, 'unsat-sub': 0}
 
@@ -139,7 +140,7 @@ def check_suspects_and_write_results(v: int = config.ARGDOCS['v'],
     global PROGRESS_BAR
     PROGRESS_BAR = tqdm.tqdm(desc='criminals.py', leave=False)
 
-    suspects_dat: str = config.files('suspects', cli_args)
+    suspects_dat: Path = config.files('suspects', cli_args)
     suspects: Iterator[mhg.MHGraph] = datm.read_dat(suspects_dat)
 
     criminals_new: Iterator[Criminal] = check_suspects(suspects)
@@ -149,7 +150,7 @@ def check_suspects_and_write_results(v: int = config.ARGDOCS['v'],
 
 def init_logs(cli_args: config.ArgsType) -> None:
     """Initialize appropriate logs."""
-    criminals_log: str = config.files('criminals_log', cli_args)
+    criminals_log: Path = config.files('criminals_log', cli_args)
     logger.remove()
     logger.add(criminals_log, colorize=True, level=0, retention=1)
     logger.disable('graphsat')

@@ -1,11 +1,17 @@
-#!/usr/bin/env python3.9
 """Rewriting calculus for Criminal MHGraphs to make them human-readable."""
 
-from typing import (AbstractSet, Counter, Iterable, NamedTuple,
-                    Optional, TextIO, Tuple, cast)
+from pathlib import Path
+from typing import (
+    AbstractSet,
+    Counter,
+    Iterable,
+    NamedTuple,
+    Optional,
+    TextIO,
+    Tuple,
+    cast,
+)
 
-import config
-import dat_management as datm
 import typer
 from colorama import Fore, Style, init
 from loguru import logger
@@ -13,6 +19,8 @@ from loguru import logger
 import graphsat.graph as graph
 import graphsat.mhgraph as mhg
 import graphsat.morphism as morph
+from research import config
+from research import dat_management as datm
 
 # pylint: disable=invalid-name
 app: typer.Typer = typer.Typer(add_completion=False)
@@ -108,10 +116,10 @@ def write_criminals_reduced_to_human_readable(v: int = config.ARGDOCS['v'],
     cli_args: config.ArgsType = (v, emin, emax, mixed, multi)
     logger.add(config.files('readable_criminals_log', cli_args))
 
-    criminals_reduced_dat: str
+    criminals_reduced_dat: Path
     criminals_reduced_dat = config.files('criminals_reduced', cli_args)
 
-    criminals_reduced_human_dat: str
+    criminals_reduced_human_dat: Path
     criminals_reduced_human_dat = config.files('criminals_reduced_human', cli_args)
 
     criminals_reduced: list[mhg.MHGraph]

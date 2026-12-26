@@ -22,10 +22,7 @@ from typing import TypeAlias
 import pytest
 
 REPO_ROOT: Path = Path(__file__).resolve().parents[1]
-# The research code in the last three folders is not part of the package.
-SKIPPED_DIRS: frozenset[str] = frozenset(
-    {".venv", ".git", "site", "build", "dist", "sio2", "literate_docs", "benchmarking"}
-)
+SKIPPED_DIRS: frozenset[str] = frozenset({".venv", ".git", "site", "build", "dist"})
 TYPE_FACTORIES: frozenset[str] = frozenset(
     {"NewType", "TypeVar", "ParamSpec", "TypeVarTuple", "TypeAliasType"}
 )
@@ -38,6 +35,8 @@ def python_files() -> list[Path]:
         path
         for path in REPO_ROOT.rglob("*.py")
         if not SKIPPED_DIRS.intersection(path.relative_to(REPO_ROOT).parts)
+        # The research code is not part of the package.
+        and path.relative_to(REPO_ROOT).parts[0] != "research"
     )
 
 

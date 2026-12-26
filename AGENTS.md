@@ -25,14 +25,19 @@ whatever makes it.
 - If a change matters to people who use the package, add an entry under "Unreleased" in
   `CHANGELOG.md`, in the same pull request. Write it for a reader who doesn't know the code.
 - Every merge to `main` releases a new patch version automatically, unless it only changes
-  `sio2/`, `literate_docs/` or `benchmarking/`. The release moves the "Unreleased" entries to a
-  section for the new version (`scripts/changelog.py`). For a minor or major release, run
-  `just bump minor` (or `major`) and merge that PR.
+  `research/` or `tests/research/`. The release moves the "Unreleased" entries to a section for
+  the new version (`scripts/changelog.py`). For a minor or major release, run `just bump minor`
+  (or `major`) and merge that PR.
 - `normal-form` is always installed from PyPI. Never point it at a git commit or a local path,
   not even for a short time. If a change needs an unreleased version, wait for the release.
-- `sio2/`, `literate_docs/` and `benchmarking/` hold research code that is not part of the
-  package. ruff, ty and the tests skip them. Run the `sio2/` tests with
-  `cd sio2 && uv run python -m pytest --no-cov`.
+- Each kind of file has one place:
+  - `graphsat/` is the package.
+  - `tests/` has one test file per module, and `tests/research/` tests the research code.
+  - `docs/` is the website.
+  - `research/` is code that uses the package to search for unsatisfiable graphs. It is not
+    published. Its data files are in `research/data/`, and its
+    [README](research/README.md) lists the commands. ruff and ty skip it.
+  - `scripts/` helps with releases, and `stubs/` has types for packages that lack them.
 
 ## Code
 

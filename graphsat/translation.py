@@ -209,9 +209,21 @@ def mhgraph_from_cnf(cnf_instance: Cnf) -> MHGraph:
 # ====================================================
 
 
-def is_oversaturated(mhg: MHGraph) -> bool:
-    """Return True if any edge of mhg of size n has multiplicity more than 2^n."""
-    return any(mult > 2 ** len(hedge) for hedge, mult in mhg.items())
+def is_oversaturated(mhg: MHGraph) -> HEdge | None:
+    r"""Return an HEdge that occurs too often for any Cnf to be supported on `mhg`.
+
+    An HEdge of size $n$ supports only $2^n$ different Clauses, so it is oversaturated if
+    its multiplicity is more than $2^n$.
+
+    Args:
+        mhg: a MHGraph.
+
+    Returns:
+        The first oversaturated HEdge of `mhg`, or `None` if there is none. An HEdge is never
+        empty, so it is truthy, and the result can be used directly in an `if` statement.
+
+    """
+    return next((hedge for hedge, mult in mhg.items() if mult > 2 ** len(hedge)), None)
 
 
 def simplify_at_leaves(mhg: MHGraph) -> bool | MHGraph:

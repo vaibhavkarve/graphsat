@@ -148,22 +148,25 @@ def satcheck_partition(
     hyp2: list[HEdge]
     hyp1, hyp2 = hyp1_hyp2
 
-    hyp1_oversaturated: bool = translation.is_oversaturated(mhg.mhgraph(hyp1))
-    hyp2_oversaturated: bool = translation.is_oversaturated(mhg.mhgraph(hyp2))
+    hyp1_oversaturated: HEdge | None = translation.is_oversaturated(mhg.mhgraph(hyp1))
+    hyp2_oversaturated: HEdge | None = translation.is_oversaturated(mhg.mhgraph(hyp2))
 
     if hyp1_oversaturated and hyp2_oversaturated:
-        logger.trace(f"{hyp1 = } and {hyp2 = } are both over-saturated.")
+        logger.trace(
+            f"{hyp1 = } and {hyp2 = } are over-saturated at {hyp1_oversaturated} "
+            f"and {hyp2_oversaturated}."
+        )
         return False
 
     sphr_union_hyp1: MHGraph = mhg.graph_union(sphr, tuple(hyp1))
     sphr_union_hyp2: MHGraph = mhg.graph_union(sphr, tuple(hyp2))
 
     if hyp1_oversaturated:
-        logger.trace(f"{hyp1 = } is over-saturated.")
+        logger.trace(f"{hyp1 = } is over-saturated at {hyp1_oversaturated}.")
         return decompose(sphr_union_hyp2)
 
     if hyp2_oversaturated:
-        logger.trace(f"{hyp2 = } is over-saturated.")
+        logger.trace(f"{hyp2 = } is over-saturated at {hyp2_oversaturated}.")
         return decompose(sphr_union_hyp1)
 
     # Perform heuristic check
@@ -205,8 +208,9 @@ def decompose_at_vertex(
         # i.e. if mhg is a star-graph around the vertex.
         return all(decompose_pair(hyp1_hyp2) for hyp1_hyp2 in two_partitions)
 
-    if translation.is_oversaturated(mhg.mhgraph(sphr)):
-        logger.trace(f"{sphr =} is over-saturated.")
+    sphr_oversaturated: HEdge | None = translation.is_oversaturated(mhg.mhgraph(sphr))
+    if sphr_oversaturated:
+        logger.trace(f"{sphr = } is over-saturated at {sphr_oversaturated}.")
         return False
 
     # Conjunction over all partitions.  hyp1 and hyp2 guaranteed to be

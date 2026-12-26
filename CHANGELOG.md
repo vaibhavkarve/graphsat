@@ -22,6 +22,22 @@ This page lists the changes that matter to people who use graphsat. The format i
   `VertexMap`, `InjectiveVertexMap` and `Translation`. Use `is_morphism`, `generate_vertexmaps`
   and the other functions of `multihypergraph.morphisms`.
 
+## 0.2.9 (2026-12-26)
+
+### Changed
+
+- `graph_collapse.missing_cnf` replaces `is_complete_cnf_set`. It returns the first Cnf on the
+  graph that is missing from the set, or `None` if the set is complete. So
+  `is_complete_cnf_set(cnfs, graph)` becomes `missing_cnf(cnfs, graph) is None`.
+
+## 0.2.8 (2026-12-26)
+
+### Changed
+
+- `translation.is_oversaturated` returns the first HEdge that occurs too often, or `None` if there
+  is none, instead of `True` or `False`. Truth tests such as `if is_oversaturated(g):` work as
+  before, but comparisons such as `is_oversaturated(g) == True` don't.
+
 ## 0.2.7 (2026-12-26)
 
 ### Changed

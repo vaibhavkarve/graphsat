@@ -124,8 +124,7 @@ The CNFs come in random order, unless you pass `randomize=False`.
 | [`translation.mhgraph_bruteforce_satcheck`][graphsat.translation.mhgraph_bruteforce_satcheck] | Tries every assignment for every CNF on the graph |
 
 All four give the same answer. The last three make every CNF, so use them only for small graphs.
-`decompose` can often avoid that, because the graphs get smaller first. It prints what it finds along
-the way:
+`decompose` can often avoid that, because the graphs get smaller first:
 
 ```python
 from graphsat.graph_rewrite import decompose

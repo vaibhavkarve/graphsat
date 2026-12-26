@@ -5,6 +5,18 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Added
+
+- The `graphsat` command, which finds all unsatisfiable graphs of a given size. See
+  [Searching](https://vaibhavkarve.github.io/graphsat/search/).
+- The modules behind it: `suspects`, `criminals`, `triangulations`, `shapes` and `dat_files`.
+- `translation.mhgraph_hyperbolic_satcheck`, which checks only the CNFs that are most likely to be
+  unsatisfiable.
+
+### Changed
+
+- `graph_rewrite.decompose` no longer prints what it finds. It still logs it, at the level `TRACE`.
+
 ## 0.2.3 (2026-12-26)
 
 No changes to how the package behaves.

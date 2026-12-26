@@ -1,3 +1,4 @@
+#!/usr/bin/env python3.9
 """Module for reducing graphs according to known reduction rules.
 
 The rules are in graphsat.operations.KNOWN_RULES.
@@ -5,9 +6,10 @@ The rules are in graphsat.operations.KNOWN_RULES.
 import functools as ft
 import itertools as it
 import multiprocessing as mp
-from pathlib import Path
 from typing import Any, Iterator, NamedTuple, Optional, cast
 
+import config
+import dat_management as datm
 import more_itertools as mit
 import typer
 from loguru import logger
@@ -16,8 +18,6 @@ import graphsat.graph_rewrite as grw
 import graphsat.mhgraph as mhg
 import graphsat.morphism as morph
 import graphsat.operations as op
-from research import config
-from research import dat_management as datm
 
 # pylint: disable=invalid-name
 app = typer.Typer(add_completion=False)
@@ -73,11 +73,11 @@ def write_reduced_criminals(v: int = config.ARGDOCS['v'],
     cli_args: config.ArgsType = (v, emin, emax, mixed, multi)
     logger.disable('graphsat')
 
-    reduce_by_rules_log: Path = config.files('reduce_by_rules_log', cli_args)
+    reduce_by_rules_log: str = config.files('reduce_by_rules_log', cli_args)
     logger.add(reduce_by_rules_log, colorize=True, level=0, retention=1)
 
-    criminals_dat: Path = config.files('criminals', cli_args)
-    criminals_reduced_dat: Path = config.files('criminals_reduced', cli_args)
+    criminals_dat: str = config.files('criminals', cli_args)
+    criminals_reduced_dat: str = config.files('criminals_reduced', cli_args)
 
     criminals: Iterator[mhg.MHGraph] = datm.read_dat(criminals_dat)
     reductions: Iterator[mhg.MHGraph] = compute_all_reductions(criminals)

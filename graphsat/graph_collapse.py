@@ -2,8 +2,8 @@
 
 import itertools as it
 from collections import defaultdict
-from collections.abc import Iterator, Mapping
-from typing import Any, Literal, TypeAlias
+from collections.abc import Collection, Iterator, Mapping
+from typing import Literal, TypeAlias
 
 from normal_form import cnf
 from tabulate import tabulate
@@ -14,6 +14,12 @@ from graphsat import translation
 from graphsat.translation import cnfs_from_mhgraph
 
 TF_Graph: TypeAlias = Literal["TRUE_Graph", "FALSE_Graph"]
+CnfGroup: TypeAlias = set[cnf.Cnf] | Literal["Complete"]
+"""The Cnfs on a graph: a set of them, or "Complete" if it has every Cnf on that graph."""
+
+Grouping: TypeAlias = dict[mhg.MHGraph | TF_Graph, CnfGroup]
+"""Cnfs, grouped by the graph that supports them."""
+
 _TRUE_FALSE: dict[cnf.Cnf, TF_Graph]
 _TRUE_FALSE = {cnf.TRUE_CNF: "TRUE_Graph", cnf.FALSE_CNF: "FALSE_Graph"}
 
@@ -50,9 +56,7 @@ def group_set_cnf_by_mhgraph(cnf_set: set[cnf.Cnf]) -> dict[mhg.MHGraph, set[cnf
     return group
 
 
-def create_grouping(
-    cnf_set: set[cnf.Cnf],
-) -> dict[mhg.MHGraph | TF_Graph, set[cnf.Cnf] | Literal["Complete"]]:
+def create_grouping(cnf_set: set[cnf.Cnf]) -> Grouping:
     """Group Cnfs in the set according to their MHGraph supports.
 
     We return a dictionary of MHGraph -> set[Cnf] type.
@@ -68,7 +72,7 @@ def create_grouping(
     group_nontrivial: dict[mhg.MHGraph, set[cnf.Cnf]]
     group_nontrivial = group_set_cnf_by_mhgraph(cnf_set - set(_TRUE_FALSE.keys()))
 
-    group_combined: dict[mhg.MHGraph | TF_Graph, set[cnf.Cnf] | Literal["Complete"]] = {}
+    group_combined: Grouping = {}
     for key, value in group_nontrivial.items():
         if is_complete_cnf_set(value, key):
             group_combined[key] = "Complete"
@@ -80,14 +84,14 @@ def create_grouping(
     return group_combined
 
 
-def grouping_table(grouping: Mapping[Any, Any]) -> str:
+def grouping_table(grouping: Mapping[mhg.MHGraph | TF_Graph, CnfGroup]) -> str:
     """Format a grouping as a table with one column for each MHGraph.
 
     Indicate complete sets by the string 'Complete'.
 
     """
     # `tabulate` would spread the letters of a bare string over the rows.
-    columns: dict[Any, Any] = {
+    columns: dict[mhg.MHGraph | TF_Graph, Collection[cnf.Cnf | str]] = {
         key: [value] if isinstance(value, str) else value for key, value in grouping.items()
     }
     return tabulate(columns, headers=list(columns), showindex=True)

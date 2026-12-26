@@ -1,9 +1,10 @@
+#!/usr/bin/env python3.9
 """Global configurations for running all the files that compute criminals."""
 
 # stdlib imports
+import os
 import socket
 import time
-from pathlib import Path
 from typing import Any
 
 import tqdm
@@ -36,26 +37,25 @@ ARGDOCS = {'v': argdoc('(int) number of vertices'),
 # Folder and file names
 # =====================
 
-DATA_DIR: Path = Path(__file__).resolve().parent / 'data'
-
 CRIMINALS_COMBINED: str = 'criminals_combined.dat'
 CRIMINALS_COMBINED_HUMAN: str = 'criminals_combined_human.dat'
 CRIMINALS_DEFAULT_DAT: str = 'criminals_default.dat'
 
 
-def logfolder(cli_args: ArgsType) -> Path:
+def logfolder(cli_args: ArgsType) -> str:
     """Name of folder in which all files for a particular run are to be added."""
     v, emin, emax, mixed, multi = cli_args
 
     assert mixed in ['Mixed', 'Pure']
     assert multi in ['Multi', 'Uni']
 
-    return DATA_DIR / f'{v}_{emin}_{emax}_{mixed}_{multi}'
+    return f'{v}_{emin}_{emax}_{mixed}_{multi}'
 
 
-def files(name: str, cli_args: ArgsType) -> Path:
+def files(name: str, cli_args: ArgsType) -> str:
     """Return filenames for a particular run."""
-    return logfolder(cli_args) / f'{name}.dat'
+    basename = name + '.dat'
+    return os.path.join(logfolder(cli_args), basename)
 
 
 # Progress and Logs

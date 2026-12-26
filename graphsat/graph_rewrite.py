@@ -5,7 +5,7 @@ import functools as ft
 import itertools as it
 from collections import defaultdict
 from collections.abc import Iterator, Sequence
-from typing import Any, cast
+from typing import cast
 
 # Imports from third-paty modules.
 import more_itertools as mit
@@ -91,7 +91,7 @@ def compute_all_two_partitions_of_link(
 
 def local_rewrite(
     mhg_: MHGraph, vertex: graph.Vertex = graph.vertex(1), *, print_full: bool = False
-) -> dict[Any, Any]:
+) -> gcol.Grouping:
     """Rewrite under the assumption that the graph is only partially known.
 
     This function will perform a local rewrite at vertex while only affecting
@@ -123,7 +123,7 @@ def local_rewrite(
 
         rewritten_cnfs |= sphr_hyp
 
-    grouping: dict[Any, Any] = gcol.create_grouping(set(rewritten_cnfs))
+    grouping: gcol.Grouping = gcol.create_grouping(set(rewritten_cnfs))
 
     if not print_full:
         grouping_new: defaultdict[str, list[MHGraph | gcol.TF_Graph]] = defaultdict(list)
@@ -272,7 +272,7 @@ if __name__ == "__main__":
     time0: float = time()
     # (124 ∧ 134 ∧ 135 ∧ 152)
     G: MHGraph = mhg.mhgraph([[1, 2, 4], [1, 3, 4], [1, 3, 5], [1, 2, 5]])
-    lrw: dict[Any, Any] = local_rewrite(G, graph.vertex(1), print_full=False)
+    lrw: gcol.Grouping = local_rewrite(G, graph.vertex(1), print_full=False)
     print()
     print(gcol.grouping_table(lrw))
     logger.info(f"Total time taken = {round(time() - time0, 2)}s")

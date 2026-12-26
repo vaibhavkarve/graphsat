@@ -1,9 +1,11 @@
-"""Satcheck triangulations of surfaces.
+#!/usr/bin/env python3.9
+"""Computations at the module level.
 
-Run it with `uv run python -m research.triangulations`.
+1. satcheck_triangulations
 """
 from typing import Iterator
 
+import dat_management as datm
 from loguru import logger
 from tqdm import tqdm
 
@@ -11,8 +13,6 @@ import graphsat.graph_collapse as gcol
 import graphsat.graph_rewrite as grw
 import graphsat.mhgraph as mhg
 import graphsat.operations as op
-from research import config
-from research import dat_management as datm
 
 
 @logger.catch
@@ -22,7 +22,7 @@ def satcheck_triangulations(hyperbolic_only=False) -> None:
     Input: triangulations.dat
     Output : sat or unsat
     """
-    dat: Iterator[mhg.MHGraph] = datm.read_dat(config.DATA_DIR / 'triangulations.dat')
+    dat: Iterator[mhg.MHGraph] = datm.read_dat('triangulations.dat')
     for triangulation in tqdm(dat):
         tree: mhg.GraphNode = op.make_tree(triangulation, None)
         logger.info(f'{triangulation = }')

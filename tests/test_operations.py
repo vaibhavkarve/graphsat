@@ -1,5 +1,4 @@
 from collections.abc import Callable
-from typing import Any
 
 import pytest
 from hypothesis import given, settings
@@ -43,9 +42,9 @@ def test_satg() -> None:
 
 
 def test_satg_refuses_other_types() -> None:
-    wrong: Any = "(1, 2)"
+    wrong: object = "(1, 2)"
     with pytest.raises(AssertionError):
-        satg(wrong)
+        satg(wrong)  # ty: ignore[invalid-argument-type]
 
 
 def test_graph_or() -> None:

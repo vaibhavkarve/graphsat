@@ -72,6 +72,7 @@ nav:
     - Home: index.md
     - User guide: user-guide.md
     - Theory: theory.md
+    - Performance: performance.md
     - Changelog: changelog.md
     - API Reference:
         - graph: graph.md

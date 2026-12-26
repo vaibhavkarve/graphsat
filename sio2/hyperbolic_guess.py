@@ -1,3 +1,4 @@
+#!/usr/bin/env python3.9
 """Given a MHGraph, this module constructs highly hyperbolic Cnf that's likely
 to be unsatisfiable.
 

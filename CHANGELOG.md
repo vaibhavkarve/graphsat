@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.2.6 (2026-12-26)
+
 ### Changed
 
 - `criminals.has_unsat_subgraph` returns the known criminal it finds, and a morphism that shows where

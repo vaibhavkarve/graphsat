@@ -114,6 +114,7 @@ The package consists of the following modules.
 | [`graph_rewrite.py`](https://vaibhavkarve.github.io/graphsat/graph_rewrite/) | An implementation of the local graph rewriting algorithm |
 | **Outside the package** | |
 | `tests/` | Unit- and property-based tests for each module |
+| `benchmarks/` | Benchmarks, which compare the speed of two versions |
 | `research/` | Research code that searches for unsatisfiable graphs, and its results |
 
 ## Algorithms

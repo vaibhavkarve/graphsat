@@ -30,9 +30,13 @@ whatever makes it.
   (or `major`) and merge that PR.
 - `normal-form` is always installed from PyPI. Never point it at a git commit or a local path,
   not even for a short time. If a change needs an unreleased version, wait for the release.
+- For a change that may affect speed, run `just bench-compare` and put its table in the pull
+  request. Add a benchmark to `benchmarks/` for new code that is likely to be slow. See
+  `docs/performance.md`.
 - Each kind of file has one place:
   - `graphsat/` is the package.
   - `tests/` has one test file per module, and `tests/research/` tests the research code.
+  - `benchmarks/` times the package. The tests run each benchmark once, without timing it.
   - `docs/` is the website.
   - `research/` is code that uses the package to search for unsatisfiable graphs. It is not
     published. Its data files are in `research/data/`, and its
@@ -79,7 +83,7 @@ whatever makes it.
 
 - Test public behaviour and invariants.
 - 100% line and branch coverage is enforced on every run, for all Python code in the
-  repository: the library, the research code, the scripts, the docs' figures and the tests
+  repository: the library, the research code, the scripts, the benchmarks, the docs' figures and the tests
   themselves. Only `research/archive/` is left out. New code needs a test for every branch.
 - Tests of the research code use the `data_dir` fixture, so that they never write to
   `research/data/`. The `threads` fixture lets coverage see what a process pool runs.

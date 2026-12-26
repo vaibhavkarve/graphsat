@@ -3,22 +3,146 @@ from collections.abc import Iterator
 import pytest
 from hypothesis import given
 from normal_form.cnf import Cnf, cnf
+from normal_form.prop import cnf_and_cnf
+from normal_form.sat import cnf_pysat_satcheck
 
-from graphsat import mhgraph
-from graphsat.graph import vertex
+from graphsat import mhgraph, translation
+from graphsat.graph import Vertex, vertex
 from graphsat.graph_collapse import Grouping
 from graphsat.graph_rewrite import (
+    DecomposeResult,
+    DoubleLoop,
+    EntangledUnsat,
+    NeitherPart,
+    OversaturatedSphere,
+    UnsatPartition,
+    UnsatProof,
     compute_all_two_partitions_of_link,
     decompose,
+    decompose_at_vertex,
+    decompose_pair,
     get_head_and_cnfs,
     local_rewrite,
     satcheck_entangled,
+    satcheck_independent,
     satcheck_partition,
     square,
 )
-from graphsat.mhgraph import HEdge, MHGraph, hedge
-from graphsat.translation import cnfs_from_mhgraph
+from graphsat.mhgraph import HEdge, MHGraph, degree, graph_union, hedge, link, sphr
+from graphsat.translation import (
+    OversaturatedMHGraph,
+    SatMHGraph,
+    cnfs_from_mhgraph,
+    is_oversaturated,
+    mhgraph_from_cnf,
+)
 from tests.conftest import is_satisfiable, small_mhgraphs
+
+
+def check_proof(g: MHGraph, proof: UnsatProof) -> None:
+    """Fail unless `proof` shows, step by step, that `g` is unsatisfiable."""
+    assert not bool(proof)
+    assert not is_satisfiable(g)
+    simplified: bool | MHGraph = translation.simplify_at_leaves_and_loops(g)
+    if isinstance(proof, DoubleLoop):
+        assert simplified is False
+        assert proof.graph == g
+        looped: MHGraph
+        at: Vertex
+        looped, at = proof.find()
+        assert looped.get(hedge([at]), 0) >= 2
+        assert not is_satisfiable(looped)
+        return
+    assert proof.graph == simplified
+    assert degree(proof.vertex, proof.graph) > 1
+    rest: tuple[HEdge, ...] = sphr(proof.graph, proof.vertex)
+    if isinstance(proof, OversaturatedSphere):
+        assert proof.hedge in rest
+        assert rest.count(proof.hedge) > 2 ** len(proof.hedge)
+        return
+    assert sorted(map(str, [*proof.hyp1, *proof.hyp2])) == sorted(
+        map(str, link(proof.graph, proof.vertex))
+    )
+    if isinstance(proof.reason, EntangledUnsat):
+        cnfs: tuple[Cnf, Cnf, Cnf] = (
+            proof.reason.sphr_cnf,
+            proof.reason.hyp1_cnf,
+            proof.reason.hyp2_cnf,
+        )
+        assert tuple(map(mhgraph_from_cnf, cnfs)) == tuple(
+            map(mhgraph.mhgraph, (rest, proof.hyp1, proof.hyp2))
+        )
+        assert not cnf_pysat_satcheck(cnf_and_cnf(cnfs[0], cnfs[1]))
+        assert not cnf_pysat_satcheck(cnf_and_cnf(cnfs[0], cnfs[2]))
+        return
+    for part, why in ((proof.hyp1, proof.reason.first), (proof.hyp2, proof.reason.second)):
+        if isinstance(why, OversaturatedMHGraph):
+            assert is_oversaturated(mhgraph.mhgraph(part)) is not None
+        else:
+            check_proof(
+                graph_union(rest, part) if rest else mhgraph.mhgraph(part),
+                why,
+            )
+
+
+@given(small_mhgraphs)
+def test_decompose_proves_that_a_graph_is_unsatisfiable(mhg: MHGraph) -> None:
+    decompose.cache_clear()
+    result: DecomposeResult = decompose(mhg)
+    if not isinstance(result, SatMHGraph):
+        check_proof(mhg, result)
+
+
+@pytest.mark.parametrize(
+    "hedges",
+    [
+        [[1], [1]],
+        # Removing the loop at 1 leaves two loops at 2.
+        [[1], [1, 2], [1, 2]],
+        [[1, 2]] * 4,
+        # K4.
+        [[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]],
+        # Butterfly.
+        [[1, 2], [1, 3], [2, 3], [2, 4], [2, 5], [4, 5]],
+        # An oversaturated sphere.
+        [[2, 3]] * 5 + [[1, v] for v in (2, 3, 4, 5)] * 2,
+        # One part of a split is oversaturated.
+        [[1, 2]] * 5 + [[1, 3], [2, 3]],
+        # A star with many copies of one HEdge.
+        [[1, 2, 3]] * 9,
+    ],
+)
+def test_proofs_of_well_known_graphs(hedges: list[list[int]]) -> None:
+    g: MHGraph = mhgraph.mhgraph(hedges)
+    result: DecomposeResult = decompose(g)
+    assert not isinstance(result, SatMHGraph)
+    check_proof(g, result)
+
+
+def test_the_kind_of_proof() -> None:
+    looped: DecomposeResult = decompose(mhgraph.mhgraph([[1], [1, 2], [1, 2]]))
+    assert isinstance(looped, DoubleLoop)
+    # Removing the loop at 1 leaves two loops at 2.
+    assert looped.find() == (mhgraph.mhgraph([[2], [2]]), vertex(2))
+    oversaturated: MHGraph = mhgraph.mhgraph([[2, 3]] * 5 + [[1, v] for v in (2, 3, 4, 5)] * 2)
+    assert decompose(oversaturated) == OversaturatedSphere(
+        oversaturated, vertex(1), hedge([2, 3])
+    )
+    assert isinstance(
+        decompose_at_vertex(mhgraph.mhgraph([[1, 2]] * 4), vertex(1)), UnsatPartition
+    )
+
+
+def test_the_parts_of_a_pair() -> None:
+    loop: list[HEdge] = [hedge([1])]
+    double_loop: list[HEdge] = loop * 2
+    assert decompose_pair((loop, double_loop)) == SatMHGraph()
+    assert decompose_pair((double_loop, loop)) == SatMHGraph()
+    why: DoubleLoop = DoubleLoop(mhgraph.mhgraph(double_loop))
+    assert decompose_pair((double_loop, double_loop)) == NeitherPart(why, why)
+    assert satcheck_independent(
+        mhgraph.mhgraph(double_loop), mhgraph.mhgraph(double_loop)
+    ) == NeitherPart(why, why)
 
 
 def test_decompose() -> None:
@@ -57,7 +181,7 @@ def test_decompose() -> None:
 @given(small_mhgraphs)
 def test_decompose_agrees_with_brute_force(mhg: MHGraph) -> None:
     decompose.cache_clear()
-    assert decompose(mhg) == is_satisfiable(mhg)
+    assert bool(decompose(mhg)) == is_satisfiable(mhg)
 
 
 @given(small_mhgraphs)
@@ -92,7 +216,9 @@ def test_satcheck_entangled() -> None:
     not_a: Cnf = cnf([[-1]])
     assert satcheck_entangled(iter([a]), iter([a]), [not_a])
     assert satcheck_entangled(iter([a]), iter([not_a]), [a])
-    assert not satcheck_entangled(iter([a]), iter([not_a]), [a, not_a])
+    assert satcheck_entangled(iter([a]), iter([not_a]), [a, not_a]) == EntangledUnsat(
+        a, not_a, not_a
+    )
 
 
 @pytest.mark.parametrize(
@@ -114,7 +240,7 @@ def test_satcheck_partition(
 ) -> None:
     parts: tuple[list[HEdge], list[HEdge]] = (list(map(hedge, hyp1)), list(map(hedge, hyp2)))
     whole: MHGraph = mhgraph.mhgraph([*sphr, *([1, *h] for h in [*hyp1, *hyp2])])
-    assert satcheck_partition(whole, tuple(map(hedge, sphr)), parts) == expected
+    assert bool(satcheck_partition(whole, tuple(map(hedge, sphr)), parts)) == expected
 
 
 def test_two_partitions_of_link() -> None:

@@ -161,6 +161,36 @@ chain: MHGraph = mhgraph([[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 1],
 assert decompose(chain)
 ```
 
+## Why is a graph unsatisfiable?
+
+For an unsatisfiable graph, `decompose` returns a proof, which counts as false. In the complete
+graph on four vertices, one way of splitting the edges at vertex 1 already fails:
+
+```python
+from graphsat.graph_rewrite import DecomposeResult, EntangledUnsat, UnsatPartition
+
+k4: MHGraph = mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
+proof: DecomposeResult = decompose(k4)
+assert not proof
+assert isinstance(proof, UnsatPartition)
+assert proof.vertex == 1
+assert len(proof.hyp1) + len(proof.hyp2) == 3  # The other ends of the edges at vertex 1.
+assert isinstance(proof.reason, EntangledUnsat)
+```
+
+The `reason` here holds three CNFs: one on the edges away from vertex 1, and one on each part of the
+split. The first clashes with each of the other two. A proof is one of these:
+
+| Result | What it says |
+| --- | --- |
+| [`DoubleLoop`][graphsat.graph_rewrite.DoubleLoop] | Removing leaves and loops leaves two loops at one vertex |
+| [`OversaturatedSphere`][graphsat.graph_rewrite.OversaturatedSphere] | An edge away from the splitting vertex occurs too often |
+| [`UnsatPartition`][graphsat.graph_rewrite.UnsatPartition] | One way of splitting the edges at a vertex gives no satisfiable graph |
+
+The `reason` of an `UnsatPartition` is an
+[`EntangledUnsat`][graphsat.graph_rewrite.EntangledUnsat] or a
+[`NeitherPart`][graphsat.graph_rewrite.NeitherPart], which holds a proof for each of the two parts.
+
 ## Rewrite graphs
 
 [`make_tree`][graphsat.operations.make_tree] applies the

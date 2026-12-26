@@ -11,7 +11,7 @@ from graphsat.mhgraph import MHGraph, mhgraph
 def decompose_afresh(g: MHGraph) -> bool:
     """Decompose without the results of earlier rounds."""
     clear_caches()
-    return decompose(g)
+    return bool(decompose(g))
 
 
 @pytest.mark.benchmark(group="decompose")

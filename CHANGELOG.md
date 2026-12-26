@@ -11,6 +11,20 @@ This page lists the changes that matter to people who use graphsat. The format i
   graph that is missing from the set, or `None` if the set is complete. So
   `is_complete_cnf_set(cnfs, graph)` becomes `missing_cnf(cnfs, graph) is None`.
 
+## 0.2.7 (2026-12-26)
+
+### Changed
+
+- `translation.has_double_loop` returns a vertex that has two or more loops, or `None` if there is
+  none, instead of `True` or `False`. Truth tests such as `if has_double_loop(g)` work as before.
+
+## 0.2.6 (2026-12-26)
+
+### Changed
+
+- `criminals.has_unsat_subgraph` returns the known criminal it finds, and a morphism that shows where
+  it is in the graph, instead of `True`. It returns `None` instead of `False`.
+
 ## 0.2.5 (2026-12-26)
 
 No changes to how the package behaves.

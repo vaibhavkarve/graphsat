@@ -22,14 +22,17 @@ IGNORE: list[str] = ['.mypy_cache', '__pycache__']
 
 @app.command()
 def combine_criminals() -> None:
-    """Combine all criminals into one dat file."""
+    """Combine all criminals into one dat file.
+
+    Every criminals_reduced.dat must be non-empty. Otherwise nothing is written.
+    """
     dirs = list(filter(os.path.isdir, os.listdir()))
     dirs = list(filter(lambda d: d not in IGNORE, dirs))
 
     criminal_files: list[str] = [config.CRIMINALS_DEFAULT_DAT]
     criminal_files.extend([os.path.join(d, 'criminals_reduced.dat') for d in dirs])
 
-    criminal_list = mit.flatten(map(datm.read_dat, criminal_files))
+    criminal_list = mit.flatten(map(datm.read_nonempty_dat, criminal_files))
     criminal_list_nodup = list(morph.unique_upto_isom(criminal_list))
 
     with open(config.CRIMINALS_COMBINED, 'w') as writefile:

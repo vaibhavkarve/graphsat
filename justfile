@@ -100,8 +100,8 @@ publish:
 # Write an API reference page for each module that lacks one (add new ones to mkdocs.yml).
 _write_md:
     #!/usr/bin/env bash
-    for file in graphsat/*.py; do
-      module=${file#graphsat/}
+    for file in src/graphsat/*.py; do
+      module=${file#src/graphsat/}
       module=${module%.py}
       page="docs/${module//\//_}.md"
       if [ "$(basename -- "$module")" = "__init__" ] || [ "$module" = "__main__" ] || [ -e "$page" ]; then

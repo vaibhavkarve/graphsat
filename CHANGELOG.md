@@ -5,6 +5,16 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Added
+
+- `graphsat --version`.
+
+### Changed
+
+- graphsat is now packaged as an application, to be run as the `graphsat` command. It no longer
+  ships type information (`py.typed`), so type checkers don't check code that imports it. Importing
+  it still works.
+
 ## 0.3.0 (2026-12-26)
 
 ### Changed

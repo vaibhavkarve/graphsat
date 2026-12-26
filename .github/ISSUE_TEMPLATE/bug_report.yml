@@ -26,4 +26,4 @@ body:
     id: version
     attributes:
       label: Versions
-      description: Output of `python -c "import importlib.metadata as m, sys; print(m.version('graphsat'), sys.version)"`, and `minisat --version` if the bug involves MiniSat.
+      description: Output of `graphsat --version`, your Python version, and `minisat --version` if the bug involves MiniSat.

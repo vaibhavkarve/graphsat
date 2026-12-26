@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
 
 site_name: graphsat
-site_description: A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.
+site_description: A command-line program that searches for unsatisfiable graphs.
 site_url: https://vaibhavkarve.github.io/graphsat/
 
 repo_url: https://github.com/vaibhavkarve/graphsat
@@ -37,7 +37,7 @@ plugins:
 - mkdocstrings:
     handlers:
       python:
-        paths: [.]
+        paths: [src]
         options:
           show_signature_annotations: true
           separate_signature: true
@@ -49,7 +49,7 @@ validation:
   anchors: warn
 
 watch:
-- graphsat
+- src/graphsat
 - README.md
 - CHANGELOG.md
 
@@ -70,9 +70,9 @@ markdown_extensions:
 
 nav:
     - Home: index.md
-    - User guide: user-guide.md
-    - Theory: theory.md
     - Searching: search.md
+    - Theory: theory.md
+    - Python guide: user-guide.md
     - Performance: performance.md
     - Changelog: changelog.md
     - API Reference:

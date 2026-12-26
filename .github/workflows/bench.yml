@@ -6,7 +6,7 @@ name: Benchmarks
 on:
   pull_request:
     paths:
-      - "graphsat/**"
+      - "src/**"
       - "benchmarks/**"
       - "pyproject.toml"
       - "uv.lock"

@@ -1,15 +1,15 @@
-# User guide
+# Python guide
 
-This guide shows how to install graphsat, and how to build graphs, translate them to CNFs and back,
-check whether they are satisfiable, and rewrite them. For the ideas behind it, see
-[Theory](theory.md).
+graphsat is mostly run as a [command](search.md). Its functions also work from Python. This guide
+shows how to build graphs, translate them to CNFs and back, check whether they are satisfiable, and
+rewrite them. For the ideas behind it, see [Theory](theory.md).
 
 ## Install
 
 graphsat needs Python 3.11 or newer.
 
 ```shell
-python3 -m pip install graphsat
+python3 -m pip install graphsat  # or, in a uv project: uv add graphsat
 ```
 
 This also installs [normal-form](https://vaibhavkarve.github.io/normal-form/), which provides the CNFs.

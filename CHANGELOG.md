@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.2.8 (2026-12-26)
+
 ### Changed
 
 - `translation.is_oversaturated` returns the first HEdge that occurs too often, or `None` if there

@@ -67,7 +67,10 @@ def simplify_graph_rewrite_output() -> None:
         | op.graph_or(g11, g12)
         | op.graph_or(g13, g14)
     )
-    gcollapse.print_grouping_table(set(map(csimp.reduce_cnf, cnfs)))
+    # `reduce_cnf` refuses the constant Cnfs.
+    constants: set[cnf.Cnf] = {cnf.TRUE_CNF, cnf.FALSE_CNF}
+    reduced: set[cnf.Cnf] = set(map(csimp.reduce_cnf, cnfs - constants))
+    gcollapse.print_grouping_table(reduced | (cnfs & constants))
 
 
 @app.command()

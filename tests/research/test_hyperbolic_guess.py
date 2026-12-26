@@ -1,10 +1,16 @@
 """Unit tests for `hyperbolic_guess.py`"""
 
+from hypothesis import given
 from normal_form import cnf, sat
 
 import graphsat.mhgraph as mhg
 from graphsat import graph, translation
-from research.hyperbolic_guess import generate_hyperbolic_cnfs, hyperbolic_filter
+from research.hyperbolic_guess import (
+    generate_hyperbolic_cnfs,
+    hyperbolic_filter,
+    mhgraph_hyperbolic_satcheck,
+)
+from tests.conftest import is_satisfiable, small_mhgraphs
 
 
 def test_hyperbolic_filter() -> None:
@@ -59,5 +65,15 @@ def test_generate_hyperbolic_cnfs() -> None:
 
     # This checks that every unsatisfiable Cnf on K4 is hyperbolic.
     for x in translation.cnfs_from_mhgraph(k4):
-        if not sat.cnf_pysat_satcheck(x):
-            assert hyperbolic_filter(vertices, x)
+        assert sat.cnf_pysat_satcheck(x) or hyperbolic_filter(vertices, x)
+
+
+@given(small_mhgraphs)
+def test_mhgraph_hyperbolic_satcheck(g: mhg.MHGraph) -> None:
+    # An unsatisfiable hyperbolic Cnf makes the graph unsatisfiable.
+    assert mhgraph_hyperbolic_satcheck(g) or not is_satisfiable(g)
+
+
+def test_mhgraph_hyperbolic_satcheck_finds_k4() -> None:
+    k4: mhg.MHGraph = mhg.mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
+    assert not mhgraph_hyperbolic_satcheck(k4)

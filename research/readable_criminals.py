@@ -10,6 +10,7 @@ from loguru import logger
 
 import graphsat.mhgraph as mhg
 import graphsat.morphism as morph
+from graphsat.graph import Vertex
 from graphsat.mhgraph import MHGraph
 from research import config
 from research import dat_management as datm
@@ -95,12 +96,13 @@ def rw_pattern(mhgraph: mhg.MHGraph) -> Term:
 
 
 def mhgraph_string(mhgraph: mhg.MHGraph | None) -> str:
-    """Convert to string."""
+    """Print a MHGraph, without multiplicities if they are all one."""
     if mhgraph is None:
         return ""
-    if all(mul == 1 for mul in mhgraph.values()):
-        return str(mhg.hgraph_from_mhgraph(mhgraph))
-    return str(mhgraph)
+    if any(mul > 1 for mul in mhgraph.values()):
+        return str(mhgraph)
+    hedges: list[list[Vertex]] = sorted(map(sorted, mhgraph), key=lambda h: (len(h), h))
+    return ",".join(f"({','.join(map(str, hedge))})" for hedge in hedges)
 
 
 def write_in_readable_form(criminals_iter: Iterable[mhg.MHGraph], writefile: TextIO) -> None:

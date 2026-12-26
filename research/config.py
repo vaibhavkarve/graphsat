@@ -15,7 +15,9 @@ START_TIME: float = time.time()
 
 NumVertices: TypeAlias = Annotated[int, typer.Argument(help="Number of vertices.")]
 MinEdges: TypeAlias = Annotated[int, typer.Argument(help="Lower end of the edge range.")]
-MaxEdges: TypeAlias = Annotated[int, typer.Argument(help="Upper end of the edge range.")]
+MaxEdges: TypeAlias = Annotated[
+    int, typer.Argument(help="Upper end of the edge range, not included.")
+]
 Mixed: TypeAlias = Annotated[
     str, typer.Argument(help='"Mixed" for edges of size 2 and 3, or "Pure" for size 3.')
 ]

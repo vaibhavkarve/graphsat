@@ -78,8 +78,12 @@ whatever makes it.
 ## Tests
 
 - Test public behaviour and invariants.
-- 100% line and branch coverage is enforced on every run. New code needs a
-  test for every branch.
+- 100% line and branch coverage is enforced on every run, for all Python code in the
+  repository: the library, the research code, the scripts, the docs' figures and the tests
+  themselves. Only `research/archive/` is left out. New code needs a test for every branch.
+- Tests of the research code use the `data_dir` fixture, so that they never write to
+  `research/data/`. The `threads` fixture lets coverage see what a process pool runs.
+  `suspects.sage` is tested with a stand-in for nauty, because SageMath is not on PyPI.
 - Consider a [Hypothesis](https://hypothesis.readthedocs.io/) property first
   for every new test. Use fixed examples only when a property doesn't fit:
   too slow per example, or a fixed table that reads better.

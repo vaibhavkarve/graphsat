@@ -44,6 +44,7 @@ Changelog = "https://vaibhavkarve.github.io/graphsat/changelog/"
 dev = [
   "hypothesis[cli]>=6.168.5,<7",
   "pytest>=9.0.3,<10",
+  "pytest-benchmark>=5.3.1",
   "pytest-cov>=6",
   "pytest-xdist>=3.6,<4",
   "ruff>=0.16",
@@ -80,11 +81,12 @@ requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "benchmarks"]
 filterwarnings = ["error"]
 # Every test run, local or CI, measures line and branch coverage of the library
 # and fails below 100%. Pass `--no-cov` to run a subset of tests without it.
-addopts = "--cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
+# Each benchmark runs once, as a test. `just bench` times them instead.
+addopts = "--benchmark-disable --cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
 
 [tool.coverage.report]
 exclude_also = ['if __name__ == "__main__":']
@@ -110,6 +112,7 @@ select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT"]
 # bools by name, and tests may pass positional bools as data or to check that they
 # are refused.
 "tests/**" = ["D", "FBT001", "FBT003"]
+"benchmarks/test_*.py" = ["D"]
 "stubs/**" = ["D"]
 
 [tool.ruff.lint.flake8-bugbear]
@@ -123,4 +126,4 @@ python-version = "3.11"
 extra-paths = ["stubs"]
 
 [tool.ty.src]
-include = ["graphsat", "tests", "scripts", "docs"]
+include = ["graphsat", "tests", "benchmarks", "scripts", "docs"]

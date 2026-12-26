@@ -33,6 +33,9 @@ whatever makes it.
 - `sio2/`, `literate_docs/` and `benchmarking/` hold research code that is not part of the
   package. ruff, ty and the tests skip them. Run the `sio2/` tests with
   `cd sio2 && uv run python -m pytest --no-cov`.
+- For a change that may affect speed, run `just bench-compare` and put its table in the pull
+  request. Add a benchmark to `benchmarks/` for new code that is likely to be slow. See
+  `docs/performance.md`.
 
 ## Code
 
@@ -70,8 +73,8 @@ whatever makes it.
 ## Tests
 
 - Test public behaviour and invariants.
-- 100% line and branch coverage is enforced on every run. New code needs a
-  test for every branch.
+- 100% line and branch coverage of `graphsat/` is enforced on every run. New code needs a
+  test for every branch. The tests also run each benchmark once, without timing it.
 - Consider a [Hypothesis](https://hypothesis.readthedocs.io/) property first
   for every new test. Use fixed examples only when a property doesn't fit:
   too slow per example, or a fixed table that reads better.

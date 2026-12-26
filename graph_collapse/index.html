@@ -690,10 +690,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#graphsat.graph_collapse.is_complete_cnf_set" class="md-nav__link">
+  <a href="#graphsat.graph_collapse.missing_cnf" class="md-nav__link">
     <span class="md-ellipsis">
       
-        is_complete_cnf_set
+        missing_cnf
       
     </span>
   </a>
@@ -1081,10 +1081,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#graphsat.graph_collapse.is_complete_cnf_set" class="md-nav__link">
+  <a href="#graphsat.graph_collapse.missing_cnf" class="md-nav__link">
     <span class="md-ellipsis">
       
-        is_complete_cnf_set
+        missing_cnf
       
     </span>
   </a>
@@ -1228,22 +1228,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-59">59</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-60">60</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-61">61</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-62">62</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-63">63</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-64">64</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-65">65</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-66">66</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-67">67</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-68">68</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-69">69</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-70">70</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-71">71</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-72">72</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-73">73</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-74">74</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-74">74</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-75">75</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-76">76</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-77">77</a></span>
@@ -1253,32 +1238,47 @@
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-81">81</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-82">82</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-83">83</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-84">84</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-59" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-59"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_grouping</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Grouping</span><span class="p">:</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-60" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-60"></a><span class="w">    </span><span class="sd">"""Group Cnfs in the set according to their MHGraph supports.</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-61" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-61"></a>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-62" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-62"></a><span class="sd">    We return a dictionary of MHGraph -&gt; set[Cnf] type.</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-63" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-63"></a><span class="sd">    - Every Cnf gets assinged to a key (MHGraph) which supports it.</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-64" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-64"></a><span class="sd">    - The True and False Cnfs gets assigned to the literal strings "TRUE_Graph"</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-65" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-65"></a><span class="sd">      and "FALSE_Graph" respectively.</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-66" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-66"></a><span class="sd">    - If a MHGraph supports all possible underlying Cnfs, instead of listing them individually,</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-67" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-67"></a><span class="sd">      we replace the set with the literal string "Complete".</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-68" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-68"></a><span class="sd">    """</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-69" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-69"></a>    <span class="n">group_trivial</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">TF_Graph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-70" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-70"></a>    <span class="n">group_trivial</span> <span class="o">=</span> <span class="n">group_trivial_cnf</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">)</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-71" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-71"></a>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-72" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-72"></a>    <span class="n">group_nontrivial</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-73" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-73"></a>    <span class="n">group_nontrivial</span> <span class="o">=</span> <span class="n">group_set_cnf_by_mhgraph</span><span class="p">(</span><span class="n">cnf_set</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">_TRUE_FALSE</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-74" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-74"></a>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-75" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-75"></a>    <span class="n">group_combined</span><span class="p">:</span> <span class="n">Grouping</span> <span class="o">=</span> <span class="p">{}</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-76" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-76"></a>    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">group_nontrivial</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-77" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-77"></a>        <span class="k">if</span> <span class="n">is_complete_cnf_set</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-78" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-78"></a>            <span class="n">group_combined</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Complete"</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-79" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-79"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-80" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-80"></a>            <span class="n">group_combined</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-81" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-81"></a>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-82" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-82"></a>    <span class="c1"># ty can't match a dict type whose keys and values are both unions.</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-83" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-83"></a>    <span class="n">group_combined</span> <span class="o">|=</span> <span class="n">group_trivial</span>  <span class="c1"># ty: ignore[unsupported-operator]</span>
-<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-84" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-84"></a>    <span class="k">return</span> <span class="n">group_combined</span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-89">89</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-90">90</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-91">91</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-92">92</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-93">93</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-94">94</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-95">95</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-96">96</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-97">97</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-98">98</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-99">99</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-74" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-74"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_grouping</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Grouping</span><span class="p">:</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-75" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-75"></a><span class="w">    </span><span class="sd">"""Group Cnfs in the set according to their MHGraph supports.</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-76" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-76"></a>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-77" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-77"></a><span class="sd">    We return a dictionary of MHGraph -&gt; set[Cnf] type.</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-78" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-78"></a><span class="sd">    - Every Cnf gets assinged to a key (MHGraph) which supports it.</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-79" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-79"></a><span class="sd">    - The True and False Cnfs gets assigned to the literal strings "TRUE_Graph"</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-80" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-80"></a><span class="sd">      and "FALSE_Graph" respectively.</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-81" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-81"></a><span class="sd">    - If a MHGraph supports all possible underlying Cnfs, instead of listing them individually,</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-82" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-82"></a><span class="sd">      we replace the set with the literal string "Complete".</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-83" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-83"></a><span class="sd">    """</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-84" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-84"></a>    <span class="n">group_trivial</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">TF_Graph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-85" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-85"></a>    <span class="n">group_trivial</span> <span class="o">=</span> <span class="n">group_trivial_cnf</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">)</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-86" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-86"></a>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-87" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-87"></a>    <span class="n">group_nontrivial</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-88" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-88"></a>    <span class="n">group_nontrivial</span> <span class="o">=</span> <span class="n">group_set_cnf_by_mhgraph</span><span class="p">(</span><span class="n">cnf_set</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">_TRUE_FALSE</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-89" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-89"></a>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-90" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-90"></a>    <span class="n">group_combined</span><span class="p">:</span> <span class="n">Grouping</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-91" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-91"></a>    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">group_nontrivial</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-92" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-92"></a>        <span class="k">if</span> <span class="n">missing_cnf</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-93" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-93"></a>            <span class="n">group_combined</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Complete"</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-94" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-94"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-95" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-95"></a>            <span class="n">group_combined</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-96" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-96"></a>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-97" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-97"></a>    <span class="c1"># ty can't match a dict type whose keys and values are both unions.</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-98" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-98"></a>    <span class="n">group_combined</span> <span class="o">|=</span> <span class="n">group_trivial</span>  <span class="c1"># ty: ignore[unsupported-operator]</span>
+<a id="graphsat.graph_collapse.create_grouping--source--__codelineno-0-99" name="graphsat.graph_collapse.create_grouping--source--__codelineno-0-99"></a>    <span class="k">return</span> <span class="n">group_combined</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1329,37 +1329,37 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-41">41</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-42">42</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-43">43</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-44">44</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-45">45</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-46">46</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-47">47</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-48">48</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-49">49</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-50">50</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-51">51</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-52">52</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-53">53</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-54">54</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-55">55</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-56">56</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-41" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-41"></a><span class="k">def</span><span class="w"> </span><span class="nf">group_set_cnf_by_mhgraph</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]:</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-42" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-42"></a><span class="w">    </span><span class="sd">"""Group non-trivial Cnfs by mhgraphs.</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-43" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-43"></a>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-44" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-44"></a><span class="sd">    The key of each group is given by `translation.mhgraph_from_cnf`.</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-45" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-45"></a>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-46" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-46"></a><span class="sd">    Raises:</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-47" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-47"></a><span class="sd">        ValueError: If `cnf_set` contains a trivially true or trivially false Cnf.</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-48" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-48"></a>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-49" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-49"></a><span class="sd">    """</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-50" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-50"></a>    <span class="n">group</span><span class="p">:</span> <span class="n">defaultdict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-51" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-51"></a>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-52" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-52"></a>    <span class="n">key</span><span class="p">:</span> <span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-53" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-53"></a>    <span class="n">value</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-54" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-54"></a>    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">it</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">,</span> <span class="n">translation</span><span class="o">.</span><span class="n">mhgraph_from_cnf</span><span class="p">):</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-55" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-55"></a>        <span class="n">group</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
-<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-56" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-56"></a>    <span class="k">return</span> <span class="n">group</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-71">71</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-56" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-56"></a><span class="k">def</span><span class="w"> </span><span class="nf">group_set_cnf_by_mhgraph</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]:</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-57" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-57"></a><span class="w">    </span><span class="sd">"""Group non-trivial Cnfs by mhgraphs.</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-58" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-58"></a>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-59" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-59"></a><span class="sd">    The key of each group is given by `translation.mhgraph_from_cnf`.</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-60" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-60"></a>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-61" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-61"></a><span class="sd">    Raises:</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-62" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-62"></a><span class="sd">        ValueError: If `cnf_set` contains a trivially true or trivially false Cnf.</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-63" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-63"></a>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-64" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-64"></a><span class="sd">    """</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-65" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-65"></a>    <span class="n">group</span><span class="p">:</span> <span class="n">defaultdict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-66" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-66"></a>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-67" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-67"></a>    <span class="n">key</span><span class="p">:</span> <span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-68" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-68"></a>    <span class="n">value</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-69" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-69"></a>    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">it</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">,</span> <span class="n">translation</span><span class="o">.</span><span class="n">mhgraph_from_cnf</span><span class="p">):</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-70" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-70"></a>        <span class="n">group</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">|=</span> <span class="nb">set</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<a id="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-71" name="graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-71"></a>    <span class="k">return</span> <span class="n">group</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1386,19 +1386,19 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-32">32</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-33">33</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-34">34</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-35">35</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-36">36</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-37">37</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-32" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-32"></a><span class="k">def</span><span class="w"> </span><span class="nf">group_trivial_cnf</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">TF_Graph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]:</span>
-<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-33" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-33"></a><span class="w">    </span><span class="sd">"""Put trivial Cnfs in a printable dict."""</span>
-<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-34" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-34"></a>    <span class="k">return</span> <span class="p">{</span>
-<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-35" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-35"></a>        <span class="n">str_value</span><span class="p">:</span> <span class="p">{</span><span class="n">cnf_key</span><span class="p">}</span>
-<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-36" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-36"></a>        <span class="k">for</span> <span class="n">cnf_key</span><span class="p">,</span> <span class="n">str_value</span> <span class="ow">in</span> <span class="n">_TRUE_FALSE</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-37" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-37"></a>        <span class="k">if</span> <span class="n">cnf_key</span> <span class="ow">in</span> <span class="n">cnf_set</span>
-<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-38" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-38"></a>    <span class="p">}</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-53">53</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-47" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-47"></a><span class="k">def</span><span class="w"> </span><span class="nf">group_trivial_cnf</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">TF_Graph</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]]:</span>
+<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-48" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-48"></a><span class="w">    </span><span class="sd">"""Put trivial Cnfs in a printable dict."""</span>
+<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-49" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-49"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-50" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-50"></a>        <span class="n">str_value</span><span class="p">:</span> <span class="p">{</span><span class="n">cnf_key</span><span class="p">}</span>
+<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-51" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-51"></a>        <span class="k">for</span> <span class="n">cnf_key</span><span class="p">,</span> <span class="n">str_value</span> <span class="ow">in</span> <span class="n">_TRUE_FALSE</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-52" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-52"></a>        <span class="k">if</span> <span class="n">cnf_key</span> <span class="ow">in</span> <span class="n">cnf_set</span>
+<a id="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-53" name="graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-53"></a>    <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1426,27 +1426,27 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-87">87</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-88">88</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-89">89</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-90">90</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-91">91</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-92">92</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-93">93</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-94">94</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-95">95</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-96">96</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-97">97</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-87" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-87"></a><span class="k">def</span><span class="w"> </span><span class="nf">grouping_table</span><span class="p">(</span><span class="n">grouping</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span> <span class="o">|</span> <span class="n">TF_Graph</span><span class="p">,</span> <span class="n">CnfGroup</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-88" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-88"></a><span class="w">    </span><span class="sd">"""Format a grouping as a table with one column for each MHGraph.</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-89" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-89"></a>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-90" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-90"></a><span class="sd">    Indicate complete sets by the string 'Complete'.</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-91" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-91"></a>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-92" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-92"></a><span class="sd">    """</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-93" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-93"></a>    <span class="c1"># `tabulate` would spread the letters of a bare string over the rows.</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-94" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-94"></a>    <span class="n">columns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span> <span class="o">|</span> <span class="n">TF_Graph</span><span class="p">,</span> <span class="n">Collection</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-95" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-95"></a>        <span class="n">key</span><span class="p">:</span> <span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">grouping</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-96" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-96"></a>    <span class="p">}</span>
-<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-97" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-97"></a>    <span class="k">return</span> <span class="n">tabulate</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="n">showindex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-112">112</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-102" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-102"></a><span class="k">def</span><span class="w"> </span><span class="nf">grouping_table</span><span class="p">(</span><span class="n">grouping</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span> <span class="o">|</span> <span class="n">TF_Graph</span><span class="p">,</span> <span class="n">CnfGroup</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-103" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-103"></a><span class="w">    </span><span class="sd">"""Format a grouping as a table with one column for each MHGraph.</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-104" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-104"></a>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-105" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-105"></a><span class="sd">    Indicate complete sets by the string 'Complete'.</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-106" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-106"></a>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-107" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-107"></a><span class="sd">    """</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-108" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-108"></a>    <span class="c1"># `tabulate` would spread the letters of a bare string over the rows.</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-109" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-109"></a>    <span class="n">columns</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span> <span class="o">|</span> <span class="n">TF_Graph</span><span class="p">,</span> <span class="n">Collection</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-110" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-110"></a>        <span class="n">key</span><span class="p">:</span> <span class="p">[</span><span class="n">value</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">grouping</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-111" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-111"></a>    <span class="p">}</span>
+<a id="graphsat.graph_collapse.grouping_table--source--__codelineno-0-112" name="graphsat.graph_collapse.grouping_table--source--__codelineno-0-112"></a>    <span class="k">return</span> <span class="n">tabulate</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="n">showindex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1456,28 +1456,153 @@
 <div class="doc doc-object doc-function">
 
 
-<h2 id="graphsat.graph_collapse.is_complete_cnf_set" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">is_complete_cnf_set</span>
+<h2 id="graphsat.graph_collapse.missing_cnf" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">missing_cnf</span>
 
 
 </h2>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_complete_cnf_set</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Cnf</span><span class="p">],</span> <span class="n">graph</span><span class="p">:</span> <span class="n">MHGraph</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">missing_cnf</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">cnf_set</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="n">Cnf</span><span class="p">],</span> <span class="n">graph</span><span class="p">:</span> <span class="n">MHGraph</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span> <span class="o">|</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Check if a set of Cnfs is the complete set on the given MHGraph.</p>
+        <p>Return the first Cnf on the given MHGraph that is missing from a set of Cnfs.</p>
 
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>cnf_set</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Set">Set</span>[<span title="normal_form.cnf.Cnf">Cnf</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a set of Cnfs. Those that the graph does not support are ignored.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>graph</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="MHGraph (graphsat.mhgraph.MHGraph)" href="../mhgraph/#graphsat.mhgraph.MHGraph">MHGraph</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a MHGraph.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="normal_form.cnf.Cnf">Cnf</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The first Cnf, in the order of <code>translation.cnfs_from_mhgraph</code> without shuffling,</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="normal_form.cnf.Cnf">Cnf</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>that is supported on <code>graph</code> and is not in <code>cnf_set</code>. If there is none, then</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="normal_form.cnf.Cnf">Cnf</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>cnf_set</code> is complete, and this function returns <code>None</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="edge-case" open>
+  <summary>Edge case</summary>
+  <p>An over-saturated graph supports no Cnfs, so the result is <code>None</code>.</p>
+</details>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-27">27</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-29">29</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-27" name="graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_complete_cnf_set</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">],</span> <span class="n">graph</span><span class="p">:</span> <span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-28" name="graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-28"></a><span class="w">    </span><span class="sd">"""Check if a set of Cnfs is the complete set on the given MHGraph."""</span>
-<a id="graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-29" name="graphsat.graph_collapse.is_complete_cnf_set--source--__codelineno-0-29"></a>    <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="n">x</span> <span class="ow">in</span> <span class="n">cnf_set</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">cnfs_from_mhgraph</span><span class="p">(</span><span class="n">graph</span><span class="p">))</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-44">44</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-27" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-27"></a><span class="k">def</span><span class="w"> </span><span class="nf">missing_cnf</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="n">Set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">],</span> <span class="n">graph</span><span class="p">:</span> <span class="n">mhg</span><span class="o">.</span><span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-28" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-28"></a><span class="w">    </span><span class="sd">"""Return the first Cnf on the given MHGraph that is missing from a set of Cnfs.</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-29" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-29"></a>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-30" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-30"></a><span class="sd">    Args:</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-31" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-31"></a><span class="sd">        cnf_set: a set of Cnfs. Those that the graph does not support are ignored.</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-32" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-32"></a><span class="sd">        graph: a MHGraph.</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-33" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-33"></a>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-34" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-34"></a><span class="sd">    Returns:</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-35" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-35"></a><span class="sd">        The first Cnf, in the order of `translation.cnfs_from_mhgraph` without shuffling,</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-36" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-36"></a><span class="sd">        that is supported on `graph` and is not in `cnf_set`. If there is none, then</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-37" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-37"></a><span class="sd">        `cnf_set` is complete, and this function returns `None`.</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-38" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-38"></a>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-39" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-39"></a><span class="sd">    Edge case:</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-40" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-40"></a><span class="sd">        An over-saturated graph supports no Cnfs, so the result is `None`.</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-41" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-41"></a>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-42" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-42"></a><span class="sd">    """</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-43" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-43"></a>    <span class="n">cnfs</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">]</span> <span class="o">=</span> <span class="n">cnfs_from_mhgraph</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">randomize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-44" name="graphsat.graph_collapse.missing_cnf--source--__codelineno-0-44"></a>    <span class="k">return</span> <span class="nb">next</span><span class="p">((</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">cnfs</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cnf_set</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1502,11 +1627,11 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-100">100</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-101">101</a></span>
-<span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-102">102</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-100" name="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-100"></a><span class="k">def</span><span class="w"> </span><span class="nf">print_grouping_table</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-101" name="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-101"></a><span class="w">    </span><span class="sd">"""Print table after grouping. See `grouping_table()`."""</span>
-<a id="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-102" name="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-102"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">grouping_table</span><span class="p">(</span><span class="n">create_grouping</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">)))</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-117">117</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-115" name="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-115"></a><span class="k">def</span><span class="w"> </span><span class="nf">print_grouping_table</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-116" name="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-116"></a><span class="w">    </span><span class="sd">"""Print table after grouping. See `grouping_table()`."""</span>
+<a id="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-117" name="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-117"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">grouping_table</span><span class="p">(</span><span class="n">create_grouping</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">)))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

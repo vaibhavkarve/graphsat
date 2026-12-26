@@ -5,6 +5,23 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- graphsat is now built on [multihypergraph](https://pypi.org/project/multihypergraph/).
+  A `MHGraph` is a multihypergraph `Graph`, and a `HEdge` is an `Edge`. An `HEdge` is therefore a
+  counter of its vertices, and no longer a `frozenset`. `mhg[hedge([1])]` works as before, but
+  `frozenset([1]) in mhg` is now false.
+- `Vertex` is now another name for `int`. `vertex()` still refuses numbers that aren't positive.
+- A `Morphism` is now a dictionary from vertices to vertices. Use `morphism[v]` instead of
+  `morphism.translation[v]`.
+- `graph_image` takes such a dictionary.
+
+### Removed
+
+- From `graphsat.morphism`: `vertexmap`, `injective_vertexmap`, `morphism`, `generate_vertexmaps`,
+  `VertexMap`, `InjectiveVertexMap` and `Translation`. Use `is_morphism`, `generate_vertexmaps`
+  and the other functions of `multihypergraph.morphisms`.
+
 ## 0.2.7 (2026-12-26)
 
 ### Changed

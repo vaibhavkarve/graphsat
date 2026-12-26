@@ -17,7 +17,7 @@ with the following properties:
 
 # Imports from standard library.
 from collections.abc import Collection
-from typing import NewType
+from typing import NewType, TypeAlias
 
 # Importing third-party modules.
 from loguru import logger
@@ -41,8 +41,8 @@ class Graph(set[Collection[int]]):
 # Classes and Types
 # =================
 
-Vertex = NewType("Vertex", int)
-Vertex.__doc__ = """`Vertex` is a subtype of `int`."""
+Vertex: TypeAlias = int
+"""A `Vertex` is a positive `int`. `vertex()` checks this."""
 
 Edge = NewType("Edge", frozenset[Vertex])
 Edge.__doc__ = """`Edge` is a subtype of `frozenset[Vertex]`."""
@@ -141,7 +141,7 @@ def vertices(graph_instance: Graph) -> frozenset[Vertex]:
         A frozenset of all Vertices that any Edge of `graph_instance` is incident on.
 
     """
-    return frozenset.union(*graph_instance)  # ty: ignore[invalid-argument-type, invalid-explicit-return]
+    return frozenset.union(*graph_instance)  # ty: ignore[invalid-argument-type]
 
 
 if __name__ == "__main__":

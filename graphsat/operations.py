@@ -241,7 +241,7 @@ def apply_rule(graph: MHGraph, rule: GraphNode) -> list[MHGraph]:
 
     for sub_morph in cast(Iterator[morph.Morphism], sub_morphs):
         mapped_free: Vertex
-        mapped_free = sub_morph.translation[rule.free]
+        mapped_free = sub_morph[rule.free]
         if degree(mapped_free, graph) != degree(rule.free, rule.graph):
             continue
 

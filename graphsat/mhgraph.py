@@ -19,17 +19,23 @@ with the following properties:
   only once.
 
 An *HGraph* is a MHGraph without HEdge-multiplicities.
+
+A `MHGraph` is a `Graph`, and a `HEdge` an `Edge`, of
+[multihypergraph](https://vaibhavkarve.github.io/multihypergraph/), with integer vertices.
 """
 
 from __future__ import annotations
 
+import itertools as it
 from collections import Counter
 from collections import Counter as counter
-from collections.abc import Collection, Iterable, Sequence
-from typing import NoReturn
+from collections.abc import Collection, Sequence
+from typing import TypeAlias
 
 import anytree as at
 from loguru import logger
+from multihypergraph.objects import Edge
+from multihypergraph.objects import Graph as MultiGraph
 
 from graphsat.graph import Graph, Vertex, graph, vertex
 
@@ -37,27 +43,50 @@ from graphsat.graph import Graph, Vertex, graph, vertex
 # =================
 
 
-class HEdge(frozenset[Vertex]):
-    """`HEdge` is a subclass of `frozenset[Vertex]`."""
+HEdge: TypeAlias = Edge[int]
+"""A multihypergraph `Edge` with integer vertices. In graphsat, each Vertex occurs once."""
+
+
+class CompactHEdge(Edge[int]):
+    """The `HEdge` that graphsat makes, with each Vertex once. It prints as `(1, 2)`.
+
+    Make one with `hedge()`. HEdges are dictionary keys in every MHGraph, so this class hashes
+    and compares faster than a `Counter` does. It relies on `hedge()` for each Vertex to occur
+    once, and on the HEdge never changing.
+    """
+
+    _hash: int | None = None
+
+    def __hash__(self) -> int:
+        """Return the hash of the equal `Edge`, computed once."""
+        if self._hash is None:
+            self._hash = super().__hash__()
+        return self._hash
+
+    def __eq__(self, other: object) -> bool:
+        """Compare with a HEdge as dictionaries, and with other objects as a `Counter`."""
+        if isinstance(other, CompactHEdge):
+            return dict.__eq__(self, other)
+        return super().__eq__(other)
 
     def __repr__(self) -> str:
         """Pretty-print the HEdge in a compact way."""
         return "(" + ", ".join(map(str, sorted(self))) + ")"
+
+    def __str__(self) -> str:
+        """Print the same as `repr` does."""
+        return repr(self)
 
 
 class HGraph(frozenset[HEdge]):
     """`HGraph` is a subclass of `frozenset[HEdge]`: a MHGraph without multiplicities."""
 
 
-class MHGraph(counter[HEdge]):
-    """`MHGraph` is a subclass of `Counter[HEdge]`, which counts HEdge-multiplicities.
+class MHGraph(MultiGraph[int]):
+    """A multihypergraph `Graph`: it counts the multiplicity of each of its HEdges.
 
     Treat it as immutable: it is hashable, and other functions cache results by MHGraph.
     """
-
-    def __hash__(self) -> int:
-        """Hash function that depends only on the keys of the Counter, ignoring values."""
-        return hash(frozenset(self))
 
     def __repr__(self) -> str:
         """Print the MHGraph in a compact way."""
@@ -86,14 +115,9 @@ class MHGraph(counter[HEdge]):
 
         return ",".join(hedge_strings)
 
-    @classmethod
-    def fromkeys(  # ty: ignore[lost-keyword-for-regular-parameter]
-        cls, _: Iterable[HEdge], __: None | int = None
-    ) -> NoReturn:
-        """Refuse, as `collections.Counter` does. Use `mhgraph()` instead."""
-        # `dict` and `Counter` have incompatible signatures for `fromkeys`, so every
-        # signature violates one or the other.
-        raise NotImplementedError
+    def __str__(self) -> str:
+        """Print the same as `repr` does."""
+        return repr(self)
 
 
 class GraphNode(at.NodeMixin):
@@ -163,9 +187,11 @@ def hedge(vertex_collection: Collection[int | Vertex] | HEdge) -> HEdge:
         ValueError: If `vertex_collection` is an empty collection.
 
     """
+    if isinstance(vertex_collection, CompactHEdge):
+        return vertex_collection
     if not vertex_collection:
         raise ValueError(f"Encountered empty input {list(vertex_collection)}")
-    return HEdge(frozenset(map(vertex, vertex_collection)))
+    return CompactHEdge(frozenset(map(vertex, vertex_collection)))
 
 
 def hgraph(hedge_collection: Collection[Collection[int]] | HGraph) -> HGraph:
@@ -230,7 +256,7 @@ def mhgraph(edge_collection: Collection[Collection[int | Vertex]]) -> MHGraph:
 
 def vertices(mhg: HGraph | MHGraph) -> frozenset[Vertex]:
     """Return a `frozenset` of all vertices of a MHGraph."""
-    return frozenset.union(*mhg)
+    return frozenset(it.chain.from_iterable(mhg))
 
 
 def degree(vertex_instance: Vertex, mhg: MHGraph) -> int:

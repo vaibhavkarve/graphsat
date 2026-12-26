@@ -1,9 +1,11 @@
+import pickle
 from collections import Counter as counter
 from random import Random
 
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
+from multihypergraph.objects import edge
 
 from graphsat.graph import Graph, Vertex, vertex
 from graphsat.mhgraph import (
@@ -57,12 +59,21 @@ def test_fromkeys_is_refused() -> None:
 def test_hedge_on_list_of_integers_input(instance: list[int]) -> None:
     pytest.raises(ValueError, hedge, [])
     pytest.raises(ValueError, hedge, [0])
-    assert hedge(instance) == frozenset(instance)
+    assert hedge(instance) == counter(set(instance))
 
 
 @given(hedge_strategy)
 def test_hedge_on_hedge_input(instance: HEdge) -> None:
-    assert hedge(instance) == frozenset(instance)
+    assert hedge(instance) == instance
+
+
+@given(hedge_strategy)
+def test_hedge_equals_the_plain_edge(instance: HEdge) -> None:
+    plain: HEdge = edge(sorted(instance))
+    assert instance == plain
+    assert plain == instance
+    assert hash(instance) == hash(plain)
+    assert pickle.loads(pickle.dumps(instance)) == instance
 
 
 @given(st.lists(hedge_strategy, min_size=1))

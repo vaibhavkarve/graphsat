@@ -1,6 +1,6 @@
 [project]
 name = "graphsat"
-version = "0.2.7"
+version = "0.3.0"
 description = "A Python package for graph satisfiability: multi-hypergraphs, their CNFs, and local graph rewriting"
 authors = [
   { name = "Vaibhav Karve", email = "vkarve@protonmail.com" },
@@ -28,6 +28,7 @@ dependencies = [
   "anytree>=2.8,<3",
   "loguru>=0.7,<0.9",
   "more-itertools>=8.14",
+  "multihypergraph>=0.2,<0.3",
   "multipledispatch>=0.6,<2",
   "normal-form>=0.7,<0.8",
   "tabulate>=0.8.10,<0.11",

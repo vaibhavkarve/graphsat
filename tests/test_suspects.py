@@ -25,7 +25,7 @@ def is_connected(g: MHGraph) -> bool:
     """Whether every vertex of g can be reached from the others."""
     reached: set[int] = set(next(iter(g)))
     for _ in g:
-        reached.update(*(edge for edge in g if reached & edge))
+        reached.update(*(edge for edge in g if not reached.isdisjoint(edge)))
     return reached == vertices(g)
 
 

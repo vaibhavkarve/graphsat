@@ -91,8 +91,8 @@ whatever makes it.
   for every new test. Use fixed examples only when a property doesn't fit:
   too slow per example, or a fixed table that reads better.
 - `tests/conftest.py` registers the `st.from_type` strategies for `Graph`, `HGraph` and
-  `MHGraph`, and the Hypothesis profiles. `Vertex` and `Edge` are `NewType`s, which
-  `st.from_type` can't take, so import `vertex_strategy` and `edge_strategy` instead.
+  `MHGraph`, and the Hypothesis profiles. `st.from_type` can't draw positive vertices or
+  simple edges, so import `vertex_strategy` and `edge_strategy` instead.
 - To test anything about satisfiability, draw from `small_mhgraphs` and compare with
   `is_satisfiable`, both in `tests/conftest.py`. It shares no code with graphsat's satcheckers
   and calls no solver.

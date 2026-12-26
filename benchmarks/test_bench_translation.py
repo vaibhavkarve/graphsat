@@ -11,7 +11,6 @@ from pytest_benchmark.fixture import BenchmarkFixture
 
 from graphsat.mhgraph import MHGraph
 from graphsat.translation import (
-    MHGraphSatResult,
     cnfs_from_mhgraph,
     mhgraph_bruteforce_satcheck,
     mhgraph_from_cnf,
@@ -20,7 +19,7 @@ from graphsat.translation import (
     simplify_at_leaves_and_loops,
 )
 
-SOLVERS: dict[str, Callable[[MHGraph], MHGraphSatResult]] = {
+SOLVERS: dict[str, Callable[[MHGraph], object]] = {
     "bruteforce": partial(mhgraph_bruteforce_satcheck, randomize=False),
     "pysat": partial(mhgraph_pysat_satcheck, randomize=False),
 }

@@ -1192,7 +1192,7 @@ example, <code>sudo apt-get install minisat</code> or <code>brew install minisat
 </tr>
 <tr>
 <td><a href="https://vaibhavkarve.github.io/graphsat/morphism/"><code>morphism.py</code></a></td>
-<td>Constructors and functions for Graph and MHGraph morphisms</td>
+<td>Searches for subgraphs and isomorphisms of MHGraphs</td>
 </tr>
 <tr>
 <td><strong>Modules concerning GraphSAT</strong></td>
@@ -1277,9 +1277,9 @@ example, <code>sudo apt-get install minisat</code> or <code>brew install minisat
 <li>For satisfiability of graphs, it contains a bruteforce algorithm, an implementation that uses
   the open-source sat-solver <a href="https://pysathq.github.io/">PySAT</a>, and an implementation using the
   <a href="http://minisat.se/">MiniSat</a> solver.</li>
-<li>Additionally, for graph theory, the library also implements vertex maps, vertex degree,
-  morphisms, subgraph search, and isomorphism search. This allows us to encode local rewriting
-  rules as well as parallelized searching for forbidden structures.</li>
+<li>The graphs, the maps between them, and the searches for subgraphs and isomorphisms come from
+  <a href="https://vaibhavkarve.github.io/multihypergraph/">multihypergraph</a>. On top of these, <code>graphsat</code>
+  encodes local rewriting rules, and searches in parallel for forbidden structures.</li>
 <li>Finally, <code>graphsat</code> has a tree-based recursive reduction algorithm that uses known local-rewrite
   rules, as well as algorithms for checking satisfiability invariance of proposed reduction rules.</li>
 </ul>

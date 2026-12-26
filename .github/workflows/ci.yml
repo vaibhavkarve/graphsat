@@ -28,8 +28,8 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
-      - name: Install minisat
-        run: sudo apt-get update && sudo apt-get install -y minisat
+      - name: Install minisat and nauty
+        run: sudo apt-get update && sudo apt-get install -y minisat nauty
       - name: Install dependencies
         run: uv sync --locked --python ${{ matrix.python-version }}
       - name: Run tests

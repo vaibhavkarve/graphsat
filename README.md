@@ -98,6 +98,8 @@ example, `sudo apt-get install minisat` or `brew install minisat`).
   to CNFs and back, check whether they are satisfiable, and rewrite them.
 - [Theory](https://vaibhavkarve.github.io/graphsat/theory/): what graph satisfiability means, which
   small graphs are unsatisfiable, and why the rewriting rules are safe.
+- [Searching](https://vaibhavkarve.github.io/graphsat/search/): find all unsatisfiable graphs of a
+  given size with the `graphsat` command.
 - [Changelog](https://vaibhavkarve.github.io/graphsat/changelog/): what changed in each version.
 
 ## Overview of modules
@@ -117,10 +119,17 @@ The package consists of the following modules.
 | **Modules for local graph rewriting** | |
 | [`graph_collapse.py`](https://vaibhavkarve.github.io/graphsat/graph_collapse/) | Functions for collapsing a set of Cnfs into a compact graph representation |
 | [`graph_rewrite.py`](https://vaibhavkarve.github.io/graphsat/graph_rewrite/) | An implementation of the local graph rewriting algorithm |
+| **Modules that search for unsatisfiable graphs** | |
+| [`suspects.py`](https://vaibhavkarve.github.io/graphsat/suspects/) | Listing the graphs that a search checks, with nauty |
+| [`criminals.py`](https://vaibhavkarve.github.io/graphsat/criminals/) | Finding the unsatisfiable graphs among them, and making those smaller |
+| [`triangulations.py`](https://vaibhavkarve.github.io/graphsat/triangulations/) | Sat-checking triangulations of surfaces |
+| [`shapes.py`](https://vaibhavkarve.github.io/graphsat/shapes/) | Naming the triangles, tetrahedra and other shapes in a graph |
+| [`dat_files.py`](https://vaibhavkarve.github.io/graphsat/dat_files/) | Reading and writing files with one graph per line |
+| [`__main__.py`](https://vaibhavkarve.github.io/graphsat/search/) | The `graphsat` command, which runs the searches |
 | **Outside the package** | |
 | `tests/` | Unit- and property-based tests for each module |
 | `benchmarks/` | Benchmarks, which compare the speed of two versions |
-| `sio2/` | Research code that searches for unsatisfiable graphs, and its results |
+| `data/` | The unsatisfiable graphs that the searches found |
 
 ## Algorithms
 
@@ -134,7 +143,7 @@ Currently, `graphsat` implements the following algorithms.
   [MiniSat](http://minisat.se/) solver.
 - Additionally, for graph theory, the library also implements vertex maps, vertex degree,
   morphisms, subgraph search, and isomorphism search. This allows us to encode local rewriting
-  rules as well as parallelized searching for forbidden structures (in the `sio2/` folder).
+  rules as well as parallelized searching for forbidden structures.
 - Finally, `graphsat` has a tree-based recursive reduction algorithm that uses known local-rewrite
   rules, as well as algorithms for checking satisfiability invariance of proposed reduction rules.
 

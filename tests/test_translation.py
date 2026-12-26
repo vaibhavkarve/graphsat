@@ -2,14 +2,18 @@ from collections import Counter as counter
 from collections.abc import Callable
 
 import pytest
-from hypothesis import given
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 from normal_form.cnf import Bool, Cnf, clause, cnf, lit, tauto_reduce
-from normal_form.sat import cnf_pysat_satcheck
+from normal_form.sat import cnf_bruteforce_satcheck, cnf_pysat_satcheck
 
 from graphsat.graph import Vertex, vertex
 from graphsat.mhgraph import HEdge, MHGraph, degree, hedge, mhgraph, vertices
 from graphsat.translation import (
+    MHGraphSatResult,
+    OversaturatedMHGraph,
+    SatMHGraph,
+    UnsatMHGraph,
     clauses_from_hedge,
     cnfs_from_hedge,
     cnfs_from_mhgraph,
@@ -115,7 +119,7 @@ def test_cnfs_from_mhgraph(
 
 
 def test_mhgraph_bruteforce_satcheck() -> None:
-    satchecker: Callable[[MHGraph], bool] = mhgraph_bruteforce_satcheck
+    satchecker: Callable[[MHGraph], MHGraphSatResult] = mhgraph_bruteforce_satcheck
     assert satchecker(mhgraph([[1]]))
     assert not satchecker(mhgraph([[1], [1]]))
     assert satchecker(mhgraph([[1, 2]]))
@@ -139,7 +143,7 @@ def test_mhgraph_bruteforce_satcheck() -> None:
 
 
 def test_mhgraph_pysat_satcheck() -> None:
-    satchecker: Callable[[MHGraph], bool] = mhgraph_pysat_satcheck
+    satchecker: Callable[[MHGraph], MHGraphSatResult] = mhgraph_pysat_satcheck
     assert satchecker(mhgraph([[1]]))
     assert not satchecker(mhgraph([[1]] * 2))
     assert not satchecker(mhgraph([[1]] * 3))
@@ -219,8 +223,49 @@ def test_is_oversaturated_returns_the_first_such_hedge() -> None:
 @given(small_mhgraphs)
 def test_satcheckers_agree_with_brute_force_over_assignments(mhg: MHGraph) -> None:
     expected: bool = is_satisfiable(mhg)
-    assert mhgraph_pysat_satcheck(mhg) == expected
-    assert mhgraph_bruteforce_satcheck(mhg) == expected
+    assert bool(mhgraph_pysat_satcheck(mhg)) == expected
+    assert bool(mhgraph_bruteforce_satcheck(mhg)) == expected
+
+
+SATCHECKERS: list[Callable[[MHGraph], MHGraphSatResult]] = [
+    mhgraph_pysat_satcheck,
+    mhgraph_bruteforce_satcheck,
+    mhgraph_minisat_satcheck,
+]
+
+
+@pytest.mark.parametrize("satchecker", SATCHECKERS)
+@settings(max_examples=max(10, settings().max_examples // 10))
+@given(mhg=small_mhgraphs)
+@example(mhg=mhgraph([[1, 2]]))
+@example(mhg=mhgraph([[1], [1]]))
+@example(mhg=mhgraph([[1], [1], [1]]))
+def test_satcheck_results_carry_evidence(
+    satchecker: Callable[[MHGraph], MHGraphSatResult], mhg: MHGraph
+) -> None:
+    result: MHGraphSatResult = satchecker(mhg)
+    assert bool(result) == is_satisfiable(mhg)
+    if isinstance(result, UnsatMHGraph):
+        # The evidence is a Cnf on this very graph, and it has no satisfying assignment.
+        assert result.unsat_cnf.cnf in set(cnfs_from_mhgraph(mhg))
+        assert not bool(cnf_bruteforce_satcheck(result.unsat_cnf.cnf))
+    if isinstance(result, OversaturatedMHGraph):
+        assert result.hedge == is_oversaturated(mhg)
+        assert not number_of_cnfs(mhg)
+
+
+@pytest.mark.parametrize("satchecker", SATCHECKERS)
+def test_satcheck_result_of_each_kind(
+    satchecker: Callable[[MHGraph], MHGraphSatResult],
+) -> None:
+    assert satchecker(mhgraph([[1, 2]])) == SatMHGraph()
+    unsat: MHGraphSatResult = satchecker(mhgraph([[1], [1]]))
+    assert isinstance(unsat, UnsatMHGraph)
+    assert not bool(unsat)
+    assert unsat.unsat_cnf.cnf == cnf([[1], [-1]])
+    oversaturated: MHGraphSatResult = satchecker(mhgraph([[1]] * 3))
+    assert oversaturated == OversaturatedMHGraph(hedge([1]))
+    assert not oversaturated
 
 
 @given(small_mhgraphs)

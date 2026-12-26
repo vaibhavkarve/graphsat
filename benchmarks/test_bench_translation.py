@@ -19,7 +19,7 @@ from graphsat.translation import (
     simplify_at_leaves_and_loops,
 )
 
-SOLVERS: dict[str, Callable[[MHGraph], bool]] = {
+SOLVERS: dict[str, Callable[[MHGraph], object]] = {
     "bruteforce": partial(mhgraph_bruteforce_satcheck, randomize=False),
     "pysat": partial(mhgraph_pysat_satcheck, randomize=False),
 }
@@ -46,7 +46,7 @@ def test_mhgraph_from_cnf(benchmark: BenchmarkFixture) -> None:
 def test_satcheck(benchmark: BenchmarkFixture, solver: str, name: str) -> None:
     def satcheck() -> bool:
         clear_caches()
-        return SOLVERS[solver](GRAPHS[name])
+        return bool(SOLVERS[solver](GRAPHS[name]))
 
     assert benchmark(satcheck) == (name == "triangle")
 

@@ -24,13 +24,41 @@ is, and the complete graph on four vertices is not:
 
 ```pycon
 >>> from graphsat.mhgraph import MHGraph, mhgraph
->>> from graphsat.translation import mhgraph_pysat_satcheck
+>>> from normal_form.sat import cnf_bruteforce_satcheck
+>>> from graphsat.translation import MHGraphSatResult, mhgraph_pysat_satcheck
 >>> triangle: MHGraph = mhgraph([[1, 2], [2, 3], [1, 3]])
 >>> mhgraph_pysat_satcheck(triangle)
-True
+SatMHGraph()
 >>> complete: MHGraph = mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
->>> mhgraph_pysat_satcheck(complete)
+>>> bool(mhgraph_pysat_satcheck(complete))
 False
+
+```
+
+## Check a result
+
+The result of a sat-check counts as true or false, so you can use it in an `if` statement. For an
+unsatisfiable graph, it also holds the proof: a CNF on the graph that no assignment satisfies.
+
+```pycon
+>>> from graphsat.translation import UnsatMHGraph, mhgraph_from_cnf
+>>> result: MHGraphSatResult = mhgraph_pysat_satcheck(complete)
+>>> isinstance(result, UnsatMHGraph)
+True
+>>> mhgraph_from_cnf(result.unsat_cnf.cnf) == complete
+True
+>>> bool(cnf_bruteforce_satcheck(result.unsat_cnf.cnf))
+False
+
+```
+
+`result.unsat_cnf.unsat_core()` gives the clauses of that CNF that clash. A graph with an edge that
+occurs more often than there are clauses on it has no CNF at all. It is unsatisfiable too, and the
+result names the edge.
+
+```pycon
+>>> mhgraph_pysat_satcheck(mhgraph([[1], [1], [1]]))
+OversaturatedMHGraph(hedge=(1))
 
 ```
 

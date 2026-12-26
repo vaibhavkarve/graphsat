@@ -15,14 +15,21 @@ MHGraph sat-solvers:
 2. mhgraph_pysat_satcheck: faster.
 3. mhgraph_minisat_satcheck: slowest.
 
+Each of these returns evidence, not a bare bool. A satisfiable MHGraph gives a `SatMHGraph`,
+which counts as true. An unsatisfiable one gives an `UnsatMHGraph`, which holds a Cnf on the
+graph that no assignment satisfies, or an `OversaturatedMHGraph`, which holds the HEdge that
+occurs too often for any Cnf to be supported on the graph. Both of these count as false, so a
+result can be used directly in an `if` statement.
+
 """
 
 import functools as ft
 import itertools as it
 import math
 from collections import Counter
-from collections.abc import Iterator
-from typing import cast
+from collections.abc import Callable, Iterable, Iterator
+from dataclasses import dataclass
+from typing import Literal, TypeAlias, cast
 
 import more_itertools as mit
 from loguru import logger
@@ -40,6 +47,8 @@ from normal_form.cnf import (
     tauto_reduce,
 )
 from normal_form.sat import (
+    SatResult,
+    UnsatCnf,
     cnf_bruteforce_satcheck,
     cnf_minisat_satcheck,
     cnf_pysat_satcheck,
@@ -327,7 +336,96 @@ def simplify_at_leaves_and_loops(mhg: MHGraph) -> bool | MHGraph:
 # =================================================
 
 
-def mhgraph_bruteforce_satcheck(mhgraph_instance: MHGraph, *, randomize: bool = True) -> bool:
+@dataclass(frozen=True, slots=True)
+class SatMHGraph:
+    """The result of sat-checking a satisfiable MHGraph. It counts as true.
+
+    It holds no evidence, since a MHGraph is satisfiable only if every Cnf on it is.
+    """
+
+    def __bool__(self) -> Literal[True]:
+        """Return `True`, since the MHGraph is satisfiable."""
+        return True
+
+
+@dataclass(frozen=True, slots=True)
+class UnsatMHGraph:
+    """The result of finding an unsatisfiable Cnf on a MHGraph. It counts as false.
+
+    Attributes:
+        unsat_cnf: a Cnf supported on the MHGraph that no assignment satisfies. Its
+            `unsat_core()` method finds the Clauses that clash.
+    """
+
+    unsat_cnf: UnsatCnf
+
+    def __bool__(self) -> Literal[False]:
+        """Return `False`, since the MHGraph is unsatisfiable."""
+        return False
+
+
+@dataclass(frozen=True, slots=True)
+class OversaturatedMHGraph:
+    """The result of sat-checking an oversaturated MHGraph. It counts as false.
+
+    No Cnf is supported on such a MHGraph (see `is_oversaturated`).
+
+    Attributes:
+        hedge: a HEdge that occurs more often than there are Clauses on it.
+    """
+
+    hedge: HEdge
+
+    def __bool__(self) -> Literal[False]:
+        """Return `False`, since the MHGraph is unsatisfiable."""
+        return False
+
+
+MHGraphSatResult: TypeAlias = SatMHGraph | UnsatMHGraph | OversaturatedMHGraph
+"""What each function that sat-checks every Cnf on a MHGraph returns."""
+
+
+def _first_unsat(results: Iterable[SatResult]) -> SatMHGraph | UnsatMHGraph:
+    """Stop at the first unsatisfiable Cnf, and keep it as evidence.
+
+    Args:
+        results: the results of sat-checking the Cnfs on a MHGraph, which is not
+            oversaturated.
+
+    Returns:
+        An `UnsatMHGraph` for the first `UnsatCnf`, or `SatMHGraph` if there is none.
+    """
+    return next(
+        (UnsatMHGraph(result) for result in results if isinstance(result, UnsatCnf)),
+        SatMHGraph(),
+    )
+
+
+def _satcheck(
+    mhgraph_instance: MHGraph,
+    cnf_satcheck: Callable[[Cnf], SatResult],
+    cnfs: Iterable[Cnf],
+) -> MHGraphSatResult:
+    """Sat-check a MHGraph, given a Cnf satchecker and the Cnfs supported on the MHGraph.
+
+    Args:
+        mhgraph_instance: a MHGraph.
+        cnf_satcheck: the function that sat-checks one Cnf.
+        cnfs: the Cnfs supported on `mhgraph_instance`. It is not read if the MHGraph
+            is oversaturated.
+
+    Returns:
+        The evidence for whether `mhgraph_instance` is satisfiable.
+    """
+    oversaturated: HEdge | None = is_oversaturated(mhgraph_instance)
+    if oversaturated is not None:
+        return OversaturatedMHGraph(oversaturated)
+    return _first_unsat(map(cnf_satcheck, cnfs))
+
+
+def mhgraph_bruteforce_satcheck(
+    mhgraph_instance: MHGraph, *, randomize: bool = True
+) -> MHGraphSatResult:
     """Use brute-force to check satisfiability of a MHGraph.
 
     Note:
@@ -338,45 +436,46 @@ def mhgraph_bruteforce_satcheck(mhgraph_instance: MHGraph, *, randomize: bool = 
     Args:
         mhgraph_instance: a MHGraph.
         randomize: if True (default) then generate all cnfs in
-            a shuffled order.
+            a shuffled order. This changes which unsatisfiable Cnf is found.
 
     Returns:
-        `True` if `mhgraph_instance` is satisfiable, else return `False`.
+        A `SatMHGraph` (true) if `mhgraph_instance` is satisfiable. Else an
+        `UnsatMHGraph` or an `OversaturatedMHGraph` (both false).
 
     """
-    if number_of_cnfs(mhgraph_instance):
-        return all(
-            map(
-                cnf_bruteforce_satcheck,
-                cnfs_from_mhgraph(mhgraph_instance, randomize=randomize),
-            )
-        )
-    return False
+    return _satcheck(
+        mhgraph_instance,
+        cnf_bruteforce_satcheck,
+        cnfs_from_mhgraph(mhgraph_instance, randomize=randomize),
+    )
 
 
 @ft.cache
-def mhgraph_pysat_satcheck(mhgraph_instance: MHGraph, *, randomize: bool = True) -> bool:
+def mhgraph_pysat_satcheck(
+    mhgraph_instance: MHGraph, *, randomize: bool = True
+) -> MHGraphSatResult:
     """Use the `pysat` library's Minisat22 solver to check satisfiability of a MHGraph.
 
     Args:
         mhgraph_instance: a MHGraph.
-        randomize: if True (default) then generate all cnfs in a shuffled order.
+        randomize: if True (default) then generate all cnfs in a shuffled order. This
+            changes which unsatisfiable Cnf is found.
 
     Returns:
-        `True` if `mhgraph_instance` is satisfiable, else return `False`.
+        A `SatMHGraph` (true) if `mhgraph_instance` is satisfiable. Else an
+        `UnsatMHGraph` or an `OversaturatedMHGraph` (both false).
 
     Edge case:
         * If `mhgraph_instance` is over-saturated, then the number of Cnfs on it is zero,
-          and this function immediately returns False.
+          and this function immediately returns an `OversaturatedMHGraph`.
     """
-    number: int = number_of_cnfs(mhgraph_instance)
     progress_bar: tqdm[Cnf] = tqdm(
         cnfs_from_mhgraph(mhgraph_instance, randomize=randomize),
         desc="pysat()",
-        total=number,
+        total=number_of_cnfs(mhgraph_instance),
         leave=False,
     )
-    return all(cnf_pysat_satcheck(cnf) for cnf in progress_bar) if number else False
+    return _satcheck(mhgraph_instance, cnf_pysat_satcheck, progress_bar)
 
 
 def is_hyperbolic(cnf_instance: Cnf) -> bool:
@@ -412,19 +511,20 @@ def mhgraph_hyperbolic_satcheck(mhgraph_instance: MHGraph) -> bool:
     return all(map(cnf_pysat_satcheck, hyperbolic_cnfs_from_mhgraph(mhgraph_instance)))
 
 
-def mhgraph_minisat_satcheck(mhgraph_instance: MHGraph) -> bool:
+def mhgraph_minisat_satcheck(mhgraph_instance: MHGraph) -> MHGraphSatResult:
     """Use the `subprocess` library to launch `minisat.c` and sat-check a MHGraph.
 
     Args:
         mhgraph_instance: a MHGraph.
 
     Returns:
-        `True` if `mhgraph_instance` is satisfiable, else return `False`.
+        A `SatMHGraph` (true) if `mhgraph_instance` is satisfiable. Else an
+        `UnsatMHGraph` or an `OversaturatedMHGraph` (both false).
 
     """
-    if number_of_cnfs(mhgraph_instance):
-        return all(map(cnf_minisat_satcheck, cnfs_from_mhgraph(mhgraph_instance)))
-    return False
+    return _satcheck(
+        mhgraph_instance, cnf_minisat_satcheck, cnfs_from_mhgraph(mhgraph_instance)
+    )
 
 
 if __name__ == "__main__":

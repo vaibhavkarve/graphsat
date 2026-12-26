@@ -461,6 +461,33 @@
   
   
     <li class="md-nav__item">
+      <a href="search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Searching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="performance/" class="md-nav__link">
         
   
@@ -525,10 +552,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -546,8 +573,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -556,6 +583,62 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="criminals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    criminals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dat_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dat_files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -732,6 +815,62 @@
   
   
     <li class="md-nav__item">
+      <a href="shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="suspects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    suspects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="sxpr/" class="md-nav__link">
         
   
@@ -768,6 +907,34 @@
     
   
     translation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="triangulations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    triangulations
   
 
     
@@ -997,6 +1164,8 @@ example, <code>sudo apt-get install minisat</code> or <code>brew install minisat
   to CNFs and back, check whether they are satisfiable, and rewrite them.</li>
 <li><a href="https://vaibhavkarve.github.io/graphsat/theory/">Theory</a>: what graph satisfiability means, which
   small graphs are unsatisfiable, and why the rewriting rules are safe.</li>
+<li><a href="https://vaibhavkarve.github.io/graphsat/search/">Searching</a>: find all unsatisfiable graphs of a
+  given size with the <code>graphsat</code> command.</li>
 <li><a href="https://vaibhavkarve.github.io/graphsat/changelog/">Changelog</a>: what changed in each version.</li>
 </ul>
 <h2 id="overview-of-modules">Overview of modules</h2>
@@ -1054,6 +1223,34 @@ example, <code>sudo apt-get install minisat</code> or <code>brew install minisat
 <td>An implementation of the local graph rewriting algorithm</td>
 </tr>
 <tr>
+<td><strong>Modules that search for unsatisfiable graphs</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://vaibhavkarve.github.io/graphsat/suspects/"><code>suspects.py</code></a></td>
+<td>Listing the graphs that a search checks, with nauty</td>
+</tr>
+<tr>
+<td><a href="https://vaibhavkarve.github.io/graphsat/criminals/"><code>criminals.py</code></a></td>
+<td>Finding the unsatisfiable graphs among them, and making those smaller</td>
+</tr>
+<tr>
+<td><a href="https://vaibhavkarve.github.io/graphsat/triangulations/"><code>triangulations.py</code></a></td>
+<td>Sat-checking triangulations of surfaces</td>
+</tr>
+<tr>
+<td><a href="https://vaibhavkarve.github.io/graphsat/shapes/"><code>shapes.py</code></a></td>
+<td>Naming the triangles, tetrahedra and other shapes in a graph</td>
+</tr>
+<tr>
+<td><a href="https://vaibhavkarve.github.io/graphsat/dat_files/"><code>dat_files.py</code></a></td>
+<td>Reading and writing files with one graph per line</td>
+</tr>
+<tr>
+<td><a href="https://vaibhavkarve.github.io/graphsat/search/"><code>__main__.py</code></a></td>
+<td>The <code>graphsat</code> command, which runs the searches</td>
+</tr>
+<tr>
 <td><strong>Outside the package</strong></td>
 <td></td>
 </tr>
@@ -1066,8 +1263,8 @@ example, <code>sudo apt-get install minisat</code> or <code>brew install minisat
 <td>Benchmarks, which compare the speed of two versions</td>
 </tr>
 <tr>
-<td><code>sio2/</code></td>
-<td>Research code that searches for unsatisfiable graphs, and its results</td>
+<td><code>data/</code></td>
+<td>The unsatisfiable graphs that the searches found</td>
 </tr>
 </tbody>
 </table>
@@ -1082,7 +1279,7 @@ example, <code>sudo apt-get install minisat</code> or <code>brew install minisat
   <a href="http://minisat.se/">MiniSat</a> solver.</li>
 <li>Additionally, for graph theory, the library also implements vertex maps, vertex degree,
   morphisms, subgraph search, and isomorphism search. This allows us to encode local rewriting
-  rules as well as parallelized searching for forbidden structures (in the <code>sio2/</code> folder).</li>
+  rules as well as parallelized searching for forbidden structures.</li>
 <li>Finally, <code>graphsat</code> has a tree-based recursive reduction algorithm that uses known local-rewrite
   rules, as well as algorithms for checking satisfiability invariance of proposed reduction rules.</li>
 </ul>

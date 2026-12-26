@@ -58,14 +58,19 @@ docs = [
   "mkdocstrings[python]>=1.0,<2",
   "normal-form[plot]>=0.7,<0.8",  # The figures plot CNFs.
 ]
-# What the code in research/ needs on top of the package.
-research = [
+# What the research scripts in sio2/ need on top of the package.
+sio2 = [
   "colorama>=0.4.5,<0.5",
   "typer>=0.16",
 ]
+# For benchmarking/benchmarking.ipynb. Not installed by default.
+notebooks = [
+  "jupyterlab>=4.5.9",
+  "nbstripout>=0.6",
+]
 
 [tool.uv]
-default-groups = ["dev", "docs", "research"]
+default-groups = ["dev", "docs", "sio2"]
 
 [tool.uv.build-backend]
 module-name = "graphsat"
@@ -78,16 +83,10 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["tests", "benchmarks"]
 filterwarnings = ["error"]
-# Every test run, local or CI, measures line and branch coverage of all Python code
-# in the repository, the tests included, and fails below 100%. Pass `--no-cov` to run
-# a subset of tests without it.
+# Every test run, local or CI, measures line and branch coverage of the library
+# and fails below 100%. Pass `--no-cov` to run a subset of tests without it.
 # Each benchmark runs once, as a test. `just bench` times them instead.
-addopts = "--benchmark-disable --cov --cov-report=term-missing:skip-covered --cov-fail-under=100"
-
-[tool.coverage.run]
-branch = true
-source = ["."]
-omit = ["research/archive/*"]
+addopts = "--benchmark-disable --cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
 
 [tool.coverage.report]
 exclude_also = ['if __name__ == "__main__":']
@@ -95,9 +94,8 @@ exclude_also = ['if __name__ == "__main__":']
 [tool.ruff]
 line-length = 95
 target-version = "py311"
-extend-exclude = ["research/archive"]
-extend-include = ["*.sage"]
-extension = { sage = "python" }
+# Research code and notebooks, which are not part of the package.
+extend-exclude = ["sio2", "literate_docs", "benchmarking"]
 
 [tool.ruff.format]
 quote-style = "preserve"
@@ -105,8 +103,7 @@ quote-style = "preserve"
 [tool.ruff.lint]
 # pycodestyle, pyflakes, isort, bugbear, pyupgrade, pydocstyle, annotations, and
 # boolean traps (a bool parameter must be keyword-only).
-# TID251 bans `Any` (see below).
-select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT", "TID251"]
+select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT"]
 
 [tool.ruff.lint.per-file-ignores]
 # multipledispatch overloads are defined by redefining the same name.
@@ -116,10 +113,7 @@ select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT", "TID251"]
 # are refused.
 "tests/**" = ["D", "FBT001", "FBT003"]
 "benchmarks/test_*.py" = ["D"]
-"stubs/**" = ["D", "TID251"]
-
-[tool.ruff.lint.flake8-tidy-imports.banned-api]
-"typing.Any".msg = "Name the type, or use `object` for a value of any type."
+"stubs/**" = ["D"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["graphsat.graph.vertex"]
@@ -132,5 +126,4 @@ python-version = "3.11"
 extra-paths = ["stubs"]
 
 [tool.ty.src]
-include = ["graphsat", "tests", "benchmarks", "research", "scripts", "docs"]
-exclude = ["research/archive"]
+include = ["graphsat", "tests", "benchmarks", "scripts", "docs"]

@@ -6,7 +6,6 @@ from normal_form.cnf import Cnf, cnf
 
 from graphsat import mhgraph
 from graphsat.graph import vertex
-from graphsat.graph_collapse import Grouping
 from graphsat.graph_rewrite import (
     compute_all_two_partitions_of_link,
     decompose,
@@ -139,7 +138,7 @@ def test_two_partitions_of_a_link_with_one_hedge() -> None:
 
 def test_local_rewrite(capsys: pytest.CaptureFixture[str]) -> None:
     # Smoothing: (1, 2) and (1, 3) rewrite to (2, 3). The vertex 999 stands for the rest.
-    rewritten: Grouping = local_rewrite(mhgraph.mhgraph([[1, 2], [1, 3]]))
+    rewritten: dict[object, object] = local_rewrite(mhgraph.mhgraph([[1, 2], [1, 3]]))
     smooth: MHGraph = mhgraph.mhgraph([[2, 3], [999]])
     assert rewritten == {smooth: "Complete"}
     assert capsys.readouterr().out == f"{{'Complete': [{smooth}]}}\n"

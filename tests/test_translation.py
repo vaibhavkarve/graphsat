@@ -3,15 +3,17 @@ from collections.abc import Callable
 
 import pytest
 from hypothesis import given
+from hypothesis import strategies as st
 from normal_form.cnf import Bool, Cnf, clause, cnf, lit, tauto_reduce
 from normal_form.sat import cnf_pysat_satcheck
 
-from graphsat.graph import vertex
+from graphsat.graph import Vertex, vertex
 from graphsat.mhgraph import HEdge, MHGraph, degree, hedge, mhgraph, vertices
 from graphsat.translation import (
     clauses_from_hedge,
     cnfs_from_hedge,
     cnfs_from_mhgraph,
+    has_double_loop,
     hyperbolic_cnfs_from_mhgraph,
     is_hyperbolic,
     is_oversaturated,
@@ -25,7 +27,7 @@ from graphsat.translation import (
     simplify_at_leaves_and_loops,
     simplify_at_loops,
 )
-from tests.conftest import is_satisfiable, small_mhgraphs
+from tests.conftest import is_satisfiable, small_mhgraphs, vertex_strategy
 
 
 def test_literals_from_vertex() -> None:
@@ -248,6 +250,34 @@ def test_simplify_at_leaves_and_loops(
     hedges: list[list[int]], expected: bool | MHGraph
 ) -> None:
     assert simplify_at_leaves_and_loops(mhgraph(hedges)) == expected
+
+
+@given(st.from_type(MHGraph))
+def test_has_double_loop(mhg: MHGraph) -> None:
+    looped: Vertex | None = has_double_loop(mhg)
+    if looped is None:
+        assert all(len(h) > 1 or multiplicity == 1 for h, multiplicity in mhg.items())
+    else:
+        assert mhg[hedge([looped])] >= 2
+
+
+@given(st.from_type(MHGraph), vertex_strategy, st.integers(min_value=2, max_value=4))
+def test_has_double_loop_finds_added_loops(mhg: MHGraph, v: Vertex, loops: int) -> None:
+    assert has_double_loop(mhgraph([*mhg.elements(), *[[v]] * loops])) is not None
+
+
+@pytest.mark.parametrize(
+    ("hedges", "expected"),
+    [
+        ([[1], [2, 3]], None),
+        ([[1], [2]], None),
+        ([[1, 2], [1, 2]], None),
+        ([[1], [2], [2], [2, 3]], 2),
+        ([[3], [3], [3]], 3),
+    ],
+)
+def test_has_double_loop_examples(hedges: list[list[int]], expected: int | None) -> None:
+    assert has_double_loop(mhgraph(hedges)) == expected
 
 
 def test_simplify_at_loops() -> None:

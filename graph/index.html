@@ -1,0 +1,1802 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.">
+      
+      
+      
+        <link rel="canonical" href="https://vaibhavkarve.github.io/graphsat/graph/">
+      
+      
+        <link rel="prev" href="../changelog/">
+      
+      
+        <link rel="next" href="../graph_collapse/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/brand/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>graph - graphsat</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/figures.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#graphsat.graph" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="graphsat" class="md-header__button md-logo" aria-label="graphsat" data-md-component="logo">
+      
+  <img src="../assets/brand/logo-white.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            graphsat
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              graph
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/vaibhavkarve/graphsat" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    vaibhavkarve/graphsat
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="graphsat" class="md-nav__button md-logo" aria-label="graphsat" data-md-component="logo">
+      
+  <img src="../assets/brand/logo-white.svg" alt="logo">
+
+    </a>
+    graphsat
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/vaibhavkarve/graphsat" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    vaibhavkarve/graphsat
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    graph
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#graphsat.graph--definition-of-a-simple-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition of a Simple Graph
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.Graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#graphsat.graph.Graph.__repr__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __repr__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.vertex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.vertices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertices
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph_collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    graph_collapse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph_rewrite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    graph_rewrite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mhgraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mhgraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../morphism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    morphism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sxpr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sxpr
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    translation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#graphsat.graph--definition-of-a-simple-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition of a Simple Graph
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.Graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#graphsat.graph.Graph.__repr__" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        __repr__
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.edge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        edge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.vertex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.graph.vertices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertices
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>graph</h1>
+
+<p><a href="../user-guide/#build-graphs">Build graphs</a> in the user guide shows how to use this module.</p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="graphsat.graph"></a>
+    <div class="doc doc-contents first">
+
+        <p>Constructors and functions for simple graphs.</p>
+<h3 id="graphsat.graph--definition-of-a-simple-graph">Definition of a Simple Graph</h3>
+<p>Throughout this module, we will take the term <em>Graph</em> to refer to mathematical objects
+with the following properties:</p>
+<ul>
+<li>A Graph is a set of edges.</li>
+<li>There are only two kinds of edges allowed:<ul>
+<li>edges incident on exactly one vertex, i.e. single-vertex-edges,
+  i.e. self loops.</li>
+<li>edges incident on exactly two vertices, i.e. vertex-pair-edges.</li>
+</ul>
+</li>
+<li>Isolated vertices are allowed. (Not to be confused with a single-vertex-edge).</li>
+<li>Edges do not have a directionality.</li>
+<li>Edges do not have a multiplicity.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="graphsat.graph.Graph" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">Graph</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="set">set</span>[<span title="collections.abc.Collection">Collection</span>[<span title="int">int</span>]]</code></p>
+
+
+
+        <p><code>Graph</code> is a subclass of <code>set[Collection[int]]</code>.</p>
+<p>It overrides the <code>__repr__</code> method.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>graphsat/graph.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph.Graph--source--__codelineno-0-26" name="graphsat.graph.Graph--source--__codelineno-0-26"></a><span class="k">class</span><span class="w"> </span><span class="nc">Graph</span><span class="p">(</span><span class="nb">set</span><span class="p">[</span><span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">]]):</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-27" name="graphsat.graph.Graph--source--__codelineno-0-27"></a><span class="w">    </span><span class="sd">"""`Graph` is a subclass of `set[Collection[int]]`.</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-28" name="graphsat.graph.Graph--source--__codelineno-0-28"></a>
+<a id="graphsat.graph.Graph--source--__codelineno-0-29" name="graphsat.graph.Graph--source--__codelineno-0-29"></a><span class="sd">    It overrides the `__repr__` method.</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-30" name="graphsat.graph.Graph--source--__codelineno-0-30"></a><span class="sd">    """</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-31" name="graphsat.graph.Graph--source--__codelineno-0-31"></a>
+<a id="graphsat.graph.Graph--source--__codelineno-0-32" name="graphsat.graph.Graph--source--__codelineno-0-32"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-33" name="graphsat.graph.Graph--source--__codelineno-0-33"></a><span class="w">        </span><span class="sd">"""Print the Graph in a compact way."""</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-34" name="graphsat.graph.Graph--source--__codelineno-0-34"></a>
+<a id="graphsat.graph.Graph--source--__codelineno-0-35" name="graphsat.graph.Graph--source--__codelineno-0-35"></a>        <span class="k">def</span><span class="w"> </span><span class="nf">edge_string</span><span class="p">(</span><span class="n">edge_instance</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-36" name="graphsat.graph.Graph--source--__codelineno-0-36"></a>            <span class="k">return</span> <span class="s2">"("</span> <span class="o">+</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">edge_instance</span><span class="p">)))</span> <span class="o">+</span> <span class="s2">")"</span>
+<a id="graphsat.graph.Graph--source--__codelineno-0-37" name="graphsat.graph.Graph--source--__codelineno-0-37"></a>
+<a id="graphsat.graph.Graph--source--__codelineno-0-38" name="graphsat.graph.Graph--source--__codelineno-0-38"></a>        <span class="k">return</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">edge_string</span><span class="p">,</span> <span class="bp">self</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="graphsat.graph.Graph.__repr__" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">__repr__</span>
+
+
+</h3>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__repr__</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Print the Graph in a compact way.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph.Graph.__repr__--source--__codelineno-0-32" name="graphsat.graph.Graph.__repr__--source--__codelineno-0-32"></a><span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="graphsat.graph.Graph.__repr__--source--__codelineno-0-33" name="graphsat.graph.Graph.__repr__--source--__codelineno-0-33"></a><span class="w">    </span><span class="sd">"""Print the Graph in a compact way."""</span>
+<a id="graphsat.graph.Graph.__repr__--source--__codelineno-0-34" name="graphsat.graph.Graph.__repr__--source--__codelineno-0-34"></a>
+<a id="graphsat.graph.Graph.__repr__--source--__codelineno-0-35" name="graphsat.graph.Graph.__repr__--source--__codelineno-0-35"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">edge_string</span><span class="p">(</span><span class="n">edge_instance</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="graphsat.graph.Graph.__repr__--source--__codelineno-0-36" name="graphsat.graph.Graph.__repr__--source--__codelineno-0-36"></a>        <span class="k">return</span> <span class="s2">"("</span> <span class="o">+</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">edge_instance</span><span class="p">)))</span> <span class="o">+</span> <span class="s2">")"</span>
+<a id="graphsat.graph.Graph.__repr__--source--__codelineno-0-37" name="graphsat.graph.Graph.__repr__--source--__codelineno-0-37"></a>
+<a id="graphsat.graph.Graph.__repr__--source--__codelineno-0-38" name="graphsat.graph.Graph.__repr__--source--__codelineno-0-38"></a>    <span class="k">return</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">edge_string</span><span class="p">,</span> <span class="bp">self</span><span class="p">)),</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="graphsat.graph.edge" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">edge</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">edge</span><span class="p">(</span><span class="n">vertex_collection</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Edge</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Constructor-function for Edge type.</p>
+<p>For definition of an Edge, refer to <a class="autorefs autorefs-internal" href="#graphsat.graph"><code>graphsat.graph</code></a>.
+This function is idempotent.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>vertex_collection</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Collection">Collection</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a collection (list, tuple, set, or
+frozenset) (of size one or two) of Vertices.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="graphsat.graph.Edge">Edge</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Check that each element satisfies the axioms for being a Vertex. If yes, then cast</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="graphsat.graph.Edge">Edge</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>to Edge.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>vertex_collection</code> is an empty collection.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>vertex_collection</code> has more than two elements.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-101">101</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph.edge--source--__codelineno-0-76" name="graphsat.graph.edge--source--__codelineno-0-76"></a><span class="k">def</span><span class="w"> </span><span class="nf">edge</span><span class="p">(</span><span class="n">vertex_collection</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Edge</span><span class="p">:</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-77" name="graphsat.graph.edge--source--__codelineno-0-77"></a><span class="w">    </span><span class="sd">"""Constructor-function for Edge type.</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-78" name="graphsat.graph.edge--source--__codelineno-0-78"></a>
+<a id="graphsat.graph.edge--source--__codelineno-0-79" name="graphsat.graph.edge--source--__codelineno-0-79"></a><span class="sd">    For definition of an Edge, refer to [`graphsat.graph`][].</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-80" name="graphsat.graph.edge--source--__codelineno-0-80"></a><span class="sd">    This function is idempotent.</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-81" name="graphsat.graph.edge--source--__codelineno-0-81"></a>
+<a id="graphsat.graph.edge--source--__codelineno-0-82" name="graphsat.graph.edge--source--__codelineno-0-82"></a><span class="sd">    Args:</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-83" name="graphsat.graph.edge--source--__codelineno-0-83"></a><span class="sd">        vertex_collection: a collection (list, tuple, set, or</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-84" name="graphsat.graph.edge--source--__codelineno-0-84"></a><span class="sd">            frozenset) (of size one or two) of Vertices.</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-85" name="graphsat.graph.edge--source--__codelineno-0-85"></a>
+<a id="graphsat.graph.edge--source--__codelineno-0-86" name="graphsat.graph.edge--source--__codelineno-0-86"></a><span class="sd">    Returns:</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-87" name="graphsat.graph.edge--source--__codelineno-0-87"></a><span class="sd">        Check that each element satisfies the axioms for being a Vertex. If yes, then cast</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-88" name="graphsat.graph.edge--source--__codelineno-0-88"></a><span class="sd">        to Edge.</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-89" name="graphsat.graph.edge--source--__codelineno-0-89"></a>
+<a id="graphsat.graph.edge--source--__codelineno-0-90" name="graphsat.graph.edge--source--__codelineno-0-90"></a><span class="sd">    Raises:</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-91" name="graphsat.graph.edge--source--__codelineno-0-91"></a><span class="sd">        ValueError: If `vertex_collection` is an empty collection.</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-92" name="graphsat.graph.edge--source--__codelineno-0-92"></a><span class="sd">        ValueError: If `vertex_collection` has more than two elements.</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-93" name="graphsat.graph.edge--source--__codelineno-0-93"></a>
+<a id="graphsat.graph.edge--source--__codelineno-0-94" name="graphsat.graph.edge--source--__codelineno-0-94"></a><span class="sd">    """</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-95" name="graphsat.graph.edge--source--__codelineno-0-95"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">vertex_collection</span><span class="p">:</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-96" name="graphsat.graph.edge--source--__codelineno-0-96"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Encountered empty input </span><span class="si">{</span><span class="n">vertex_collection</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-97" name="graphsat.graph.edge--source--__codelineno-0-97"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">vertex_collection</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-98" name="graphsat.graph.edge--source--__codelineno-0-98"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-99" name="graphsat.graph.edge--source--__codelineno-0-99"></a>            <span class="sa">f</span><span class="s2">"Encountered a hyperedge in </span><span class="si">{</span><span class="n">vertex_collection</span><span class="si">}</span><span class="s2">. Use MHGraphs instead."</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-100" name="graphsat.graph.edge--source--__codelineno-0-100"></a>        <span class="p">)</span>
+<a id="graphsat.graph.edge--source--__codelineno-0-101" name="graphsat.graph.edge--source--__codelineno-0-101"></a>    <span class="k">return</span> <span class="n">Edge</span><span class="p">(</span><span class="nb">frozenset</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">vertex</span><span class="p">,</span> <span class="n">vertex_collection</span><span class="p">)))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="graphsat.graph.graph" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">graph</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">graph</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">edge_collection</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Graph</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Constructor-function for Graph type.</p>
+<p>For definition of a Graph, refer to <a class="autorefs autorefs-internal" href="#graphsat.graph"><code>graphsat.graph</code></a>.
+This function is idempotent.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>edge_collection</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Collection">Collection</span>[<span title="collections.abc.Collection">Collection</span>[<span title="int">int</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a nonempty collection
+(counter, list, tuple, set, frozenset) of nonempty collections (of length
+one or two) of Vertices.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Graph (graphsat.graph.Graph)" href="#graphsat.graph.Graph">Graph</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If each element of the collection satisfies the axioms for being an Edge, then the</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Graph (graphsat.graph.Graph)" href="#graphsat.graph.Graph">Graph</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>input is cast as a Graph.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>edge_collection</code> is an empty collection.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-108">108</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-127">127</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph.graph--source--__codelineno-0-104" name="graphsat.graph.graph--source--__codelineno-0-104"></a><span class="k">def</span><span class="w"> </span><span class="nf">graph</span><span class="p">(</span><span class="n">edge_collection</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="n">Collection</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Graph</span><span class="p">:</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-105" name="graphsat.graph.graph--source--__codelineno-0-105"></a><span class="w">    </span><span class="sd">"""Constructor-function for Graph type.</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-106" name="graphsat.graph.graph--source--__codelineno-0-106"></a>
+<a id="graphsat.graph.graph--source--__codelineno-0-107" name="graphsat.graph.graph--source--__codelineno-0-107"></a><span class="sd">    For definition of a Graph, refer to [`graphsat.graph`][].</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-108" name="graphsat.graph.graph--source--__codelineno-0-108"></a><span class="sd">    This function is idempotent.</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-109" name="graphsat.graph.graph--source--__codelineno-0-109"></a>
+<a id="graphsat.graph.graph--source--__codelineno-0-110" name="graphsat.graph.graph--source--__codelineno-0-110"></a><span class="sd">    Args:</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-111" name="graphsat.graph.graph--source--__codelineno-0-111"></a><span class="sd">        edge_collection: a nonempty collection</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-112" name="graphsat.graph.graph--source--__codelineno-0-112"></a><span class="sd">            (counter, list, tuple, set, frozenset) of nonempty collections (of length</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-113" name="graphsat.graph.graph--source--__codelineno-0-113"></a><span class="sd">            one or two) of Vertices.</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-114" name="graphsat.graph.graph--source--__codelineno-0-114"></a>
+<a id="graphsat.graph.graph--source--__codelineno-0-115" name="graphsat.graph.graph--source--__codelineno-0-115"></a><span class="sd">    Returns:</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-116" name="graphsat.graph.graph--source--__codelineno-0-116"></a><span class="sd">        If each element of the collection satisfies the axioms for being an Edge, then the</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-117" name="graphsat.graph.graph--source--__codelineno-0-117"></a><span class="sd">        input is cast as a Graph.</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-118" name="graphsat.graph.graph--source--__codelineno-0-118"></a>
+<a id="graphsat.graph.graph--source--__codelineno-0-119" name="graphsat.graph.graph--source--__codelineno-0-119"></a><span class="sd">    Raises:</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-120" name="graphsat.graph.graph--source--__codelineno-0-120"></a><span class="sd">        ValueError: If `edge_collection` is an empty collection.</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-121" name="graphsat.graph.graph--source--__codelineno-0-121"></a>
+<a id="graphsat.graph.graph--source--__codelineno-0-122" name="graphsat.graph.graph--source--__codelineno-0-122"></a><span class="sd">    """</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-123" name="graphsat.graph.graph--source--__codelineno-0-123"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">edge_collection</span><span class="p">:</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-124" name="graphsat.graph.graph--source--__codelineno-0-124"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Encountered empty input </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">edge_collection</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-125" name="graphsat.graph.graph--source--__codelineno-0-125"></a>
+<a id="graphsat.graph.graph--source--__codelineno-0-126" name="graphsat.graph.graph--source--__codelineno-0-126"></a>    <span class="n">edges</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">Edge</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">edge</span><span class="p">,</span> <span class="n">edge_collection</span><span class="p">))</span>
+<a id="graphsat.graph.graph--source--__codelineno-0-127" name="graphsat.graph.graph--source--__codelineno-0-127"></a>    <span class="k">return</span> <span class="n">Graph</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="graphsat.graph.vertex" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">vertex</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">vertex</span><span class="p">(</span><span class="n">positive_int</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vertex</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Constructor-function for Vertex type.</p>
+<p>By definition, a <code>Vertex</code> is simply a positive integer.
+This function is idempotent.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>positive_int</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>the integer to cast to a Vertex.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="graphsat.graph.Vertex">Vertex</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If input is indeed positive, then return <code>positive_int</code> after casting to Vertex.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>positive_int &lt;= 0</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-73">73</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph.vertex--source--__codelineno-0-55" name="graphsat.graph.vertex--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">vertex</span><span class="p">(</span><span class="n">positive_int</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vertex</span><span class="p">:</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-56" name="graphsat.graph.vertex--source--__codelineno-0-56"></a><span class="w">    </span><span class="sd">"""Constructor-function for Vertex type.</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-57" name="graphsat.graph.vertex--source--__codelineno-0-57"></a>
+<a id="graphsat.graph.vertex--source--__codelineno-0-58" name="graphsat.graph.vertex--source--__codelineno-0-58"></a><span class="sd">    By definition, a `Vertex` is simply a positive integer.</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-59" name="graphsat.graph.vertex--source--__codelineno-0-59"></a><span class="sd">    This function is idempotent.</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-60" name="graphsat.graph.vertex--source--__codelineno-0-60"></a>
+<a id="graphsat.graph.vertex--source--__codelineno-0-61" name="graphsat.graph.vertex--source--__codelineno-0-61"></a><span class="sd">    Args:</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-62" name="graphsat.graph.vertex--source--__codelineno-0-62"></a><span class="sd">        positive_int: the integer to cast to a Vertex.</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-63" name="graphsat.graph.vertex--source--__codelineno-0-63"></a>
+<a id="graphsat.graph.vertex--source--__codelineno-0-64" name="graphsat.graph.vertex--source--__codelineno-0-64"></a><span class="sd">    Returns:</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-65" name="graphsat.graph.vertex--source--__codelineno-0-65"></a><span class="sd">        If input is indeed positive, then return `positive_int` after casting to Vertex.</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-66" name="graphsat.graph.vertex--source--__codelineno-0-66"></a>
+<a id="graphsat.graph.vertex--source--__codelineno-0-67" name="graphsat.graph.vertex--source--__codelineno-0-67"></a><span class="sd">    Raises:</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-68" name="graphsat.graph.vertex--source--__codelineno-0-68"></a><span class="sd">        ValueError: If `positive_int &lt;= 0`.</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-69" name="graphsat.graph.vertex--source--__codelineno-0-69"></a>
+<a id="graphsat.graph.vertex--source--__codelineno-0-70" name="graphsat.graph.vertex--source--__codelineno-0-70"></a><span class="sd">    """</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-71" name="graphsat.graph.vertex--source--__codelineno-0-71"></a>    <span class="k">if</span> <span class="n">positive_int</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-72" name="graphsat.graph.vertex--source--__codelineno-0-72"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Vertices should be positive integers."</span><span class="p">)</span>
+<a id="graphsat.graph.vertex--source--__codelineno-0-73" name="graphsat.graph.vertex--source--__codelineno-0-73"></a>    <span class="k">return</span> <span class="n">Vertex</span><span class="p">(</span><span class="n">positive_int</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="graphsat.graph.vertices" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">vertices</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">vertices</span><span class="p">(</span><span class="n">graph_instance</span><span class="p">:</span> <span class="n">Graph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">Vertex</span><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return a <code>frozenset</code> of all vertices of a Graph.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>graph_instance</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Graph (graphsat.graph.Graph)" href="#graphsat.graph.Graph">Graph</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>a Graph.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="frozenset">frozenset</span>[<span title="graphsat.graph.Vertex">Vertex</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A frozenset of all Vertices that any Edge of <code>graph_instance</code> is incident on.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-134">134</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-135">135</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-136">136</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-137">137</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-138">138</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-139">139</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-140">140</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-141">141</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-142">142</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-143">143</a></span>
+<span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-144">144</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph.vertices--source--__codelineno-0-134" name="graphsat.graph.vertices--source--__codelineno-0-134"></a><span class="k">def</span><span class="w"> </span><span class="nf">vertices</span><span class="p">(</span><span class="n">graph_instance</span><span class="p">:</span> <span class="n">Graph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">Vertex</span><span class="p">]:</span>
+<a id="graphsat.graph.vertices--source--__codelineno-0-135" name="graphsat.graph.vertices--source--__codelineno-0-135"></a><span class="w">    </span><span class="sd">"""Return a `frozenset` of all vertices of a Graph.</span>
+<a id="graphsat.graph.vertices--source--__codelineno-0-136" name="graphsat.graph.vertices--source--__codelineno-0-136"></a>
+<a id="graphsat.graph.vertices--source--__codelineno-0-137" name="graphsat.graph.vertices--source--__codelineno-0-137"></a><span class="sd">    Args:</span>
+<a id="graphsat.graph.vertices--source--__codelineno-0-138" name="graphsat.graph.vertices--source--__codelineno-0-138"></a><span class="sd">        graph_instance: a Graph.</span>
+<a id="graphsat.graph.vertices--source--__codelineno-0-139" name="graphsat.graph.vertices--source--__codelineno-0-139"></a>
+<a id="graphsat.graph.vertices--source--__codelineno-0-140" name="graphsat.graph.vertices--source--__codelineno-0-140"></a><span class="sd">    Returns:</span>
+<a id="graphsat.graph.vertices--source--__codelineno-0-141" name="graphsat.graph.vertices--source--__codelineno-0-141"></a><span class="sd">        A frozenset of all Vertices that any Edge of `graph_instance` is incident on.</span>
+<a id="graphsat.graph.vertices--source--__codelineno-0-142" name="graphsat.graph.vertices--source--__codelineno-0-142"></a>
+<a id="graphsat.graph.vertices--source--__codelineno-0-143" name="graphsat.graph.vertices--source--__codelineno-0-143"></a><span class="sd">    """</span>
+<a id="graphsat.graph.vertices--source--__codelineno-0-144" name="graphsat.graph.vertices--source--__codelineno-0-144"></a>    <span class="k">return</span> <span class="nb">frozenset</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="n">graph_instance</span><span class="p">)</span>  <span class="c1"># ty: ignore[invalid-argument-type, invalid-explicit-return]</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 00:52:21 UTC">December 26, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2022 Vaibhav Karve
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://vaibhavkarve.github.io/" target="_blank" rel="noopener" title="Vaibhav&#39;s Website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/vaibhavkarve" target="_blank" rel="noopener" title="Vaibhav&#39;s GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/in/vaibhav-karve/" target="_blank" rel="noopener" title="Vaibhav&#39;s LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.expand", "navigation.top", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

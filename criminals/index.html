@@ -551,6 +551,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#graphsat.criminals.UnsatSubgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnsatSubgraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#graphsat.criminals.criminal_status" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1026,6 +1037,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#graphsat.criminals.UnsatSubgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UnsatSubgraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#graphsat.criminals.criminal_status" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1190,6 +1212,77 @@
 
 
 
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="graphsat.criminals.UnsatSubgraph" class="doc doc-heading">
+            <span class="doc doc-object-name doc-class-name">UnsatSubgraph</span>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="typing.NamedTuple">NamedTuple</span></code></p>
+
+
+
+        <p>A known criminal that is a subgraph of a suspect, and where it is.</p>
+<p>The <code>translation</code> of the <code>morphism</code> maps the vertices of the <code>criminal</code> to vertices of the
+suspect.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>graphsat/criminals.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#graphsat.criminals.UnsatSubgraph--source--__codelineno-0-46">46</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-38" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-38"></a><span class="k">class</span><span class="w"> </span><span class="nc">UnsatSubgraph</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-39" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-39"></a><span class="w">    </span><span class="sd">"""A known criminal that is a subgraph of a suspect, and where it is.</span>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-40" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-40"></a>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-41" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-41"></a><span class="sd">    The `translation` of the `morphism` maps the vertices of the `criminal` to vertices of the</span>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-42" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-42"></a><span class="sd">    suspect.</span>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-43" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-43"></a><span class="sd">    """</span>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-44" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-44"></a>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-45" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-45"></a>    <span class="n">criminal</span><span class="p">:</span> <span class="n">MHGraph</span>
+<a id="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-46" name="graphsat.criminals.UnsatSubgraph--source--__codelineno-0-46"></a>    <span class="n">morphism</span><span class="p">:</span> <span class="n">Morphism</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
 
 <div class="doc doc-object doc-function">
 
@@ -1258,27 +1351,27 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/criminals.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-55">55</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-56">56</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-57">57</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-58">58</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-59">59</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-60">60</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-61">61</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-62">62</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-63">63</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-64">64</a></span>
-<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-65">65</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.criminal_status--source--__codelineno-0-55" name="graphsat.criminals.criminal_status--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">criminal_status</span><span class="p">(</span><span class="n">suspect</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Status</span><span class="p">:</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-56" name="graphsat.criminals.criminal_status--source--__codelineno-0-56"></a><span class="w">    </span><span class="sd">"""Check whether a suspect is a new criminal.</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-57" name="graphsat.criminals.criminal_status--source--__codelineno-0-57"></a>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-58" name="graphsat.criminals.criminal_status--source--__codelineno-0-58"></a><span class="sd">    Returns:</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-59" name="graphsat.criminals.criminal_status--source--__codelineno-0-59"></a><span class="sd">        - `"unsat-subgraph"` if one of the `KNOWN_CRIMINALS` is a subgraph of it,</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-60" name="graphsat.criminals.criminal_status--source--__codelineno-0-60"></a><span class="sd">        - `"sat"` if it is satisfiable,</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-61" name="graphsat.criminals.criminal_status--source--__codelineno-0-61"></a><span class="sd">        - `"criminal"` otherwise.</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-62" name="graphsat.criminals.criminal_status--source--__codelineno-0-62"></a><span class="sd">    """</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-63" name="graphsat.criminals.criminal_status--source--__codelineno-0-63"></a>    <span class="k">if</span> <span class="n">has_unsat_subgraph</span><span class="p">(</span><span class="n">suspect</span><span class="p">,</span> <span class="n">KNOWN_CRIMINALS</span><span class="p">):</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-64" name="graphsat.criminals.criminal_status--source--__codelineno-0-64"></a>        <span class="k">return</span> <span class="s2">"unsat-subgraph"</span>
-<a id="graphsat.criminals.criminal_status--source--__codelineno-0-65" name="graphsat.criminals.criminal_status--source--__codelineno-0-65"></a>    <span class="k">return</span> <span class="s2">"sat"</span> <span class="k">if</span> <span class="n">decompose</span><span class="p">(</span><span class="n">suspect</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"criminal"</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-84">84</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-85">85</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-86">86</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-87">87</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-88">88</a></span>
+<span class="normal"><a href="#graphsat.criminals.criminal_status--source--__codelineno-0-89">89</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.criminal_status--source--__codelineno-0-79" name="graphsat.criminals.criminal_status--source--__codelineno-0-79"></a><span class="k">def</span><span class="w"> </span><span class="nf">criminal_status</span><span class="p">(</span><span class="n">suspect</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Status</span><span class="p">:</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-80" name="graphsat.criminals.criminal_status--source--__codelineno-0-80"></a><span class="w">    </span><span class="sd">"""Check whether a suspect is a new criminal.</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-81" name="graphsat.criminals.criminal_status--source--__codelineno-0-81"></a>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-82" name="graphsat.criminals.criminal_status--source--__codelineno-0-82"></a><span class="sd">    Returns:</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-83" name="graphsat.criminals.criminal_status--source--__codelineno-0-83"></a><span class="sd">        - `"unsat-subgraph"` if one of the `KNOWN_CRIMINALS` is a subgraph of it,</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-84" name="graphsat.criminals.criminal_status--source--__codelineno-0-84"></a><span class="sd">        - `"sat"` if it is satisfiable,</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-85" name="graphsat.criminals.criminal_status--source--__codelineno-0-85"></a><span class="sd">        - `"criminal"` otherwise.</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-86" name="graphsat.criminals.criminal_status--source--__codelineno-0-86"></a><span class="sd">    """</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-87" name="graphsat.criminals.criminal_status--source--__codelineno-0-87"></a>    <span class="k">if</span> <span class="n">has_unsat_subgraph</span><span class="p">(</span><span class="n">suspect</span><span class="p">,</span> <span class="n">KNOWN_CRIMINALS</span><span class="p">):</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-88" name="graphsat.criminals.criminal_status--source--__codelineno-0-88"></a>        <span class="k">return</span> <span class="s2">"unsat-subgraph"</span>
+<a id="graphsat.criminals.criminal_status--source--__codelineno-0-89" name="graphsat.criminals.criminal_status--source--__codelineno-0-89"></a>    <span class="k">return</span> <span class="s2">"sat"</span> <span class="k">if</span> <span class="n">decompose</span><span class="p">(</span><span class="n">suspect</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"criminal"</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1306,39 +1399,39 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/criminals.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-68">68</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-69">69</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-70">70</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-71">71</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-72">72</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-73">73</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-74">74</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-75">75</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-76">76</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-77">77</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-78">78</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-79">79</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-80">80</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-81">81</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-82">82</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-83">83</a></span>
-<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-84">84</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.find_criminals--source--__codelineno-0-68" name="graphsat.criminals.find_criminals--source--__codelineno-0-68"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_criminals</span><span class="p">(</span><span class="n">suspects</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-69" name="graphsat.criminals.find_criminals--source--__codelineno-0-69"></a><span class="w">    </span><span class="sd">"""Yield the suspects that are new criminals, in order, and log the status of each suspect.</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-70" name="graphsat.criminals.find_criminals--source--__codelineno-0-70"></a>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-71" name="graphsat.criminals.find_criminals--source--__codelineno-0-71"></a><span class="sd">    The suspects are checked in parallel, with a progress bar.</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-72" name="graphsat.criminals.find_criminals--source--__codelineno-0-72"></a><span class="sd">    """</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-73" name="graphsat.criminals.find_criminals--source--__codelineno-0-73"></a>    <span class="k">with</span> <span class="n">worker_pool</span><span class="p">()</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-74" name="graphsat.criminals.find_criminals--source--__codelineno-0-74"></a>        <span class="n">statuses</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Status</span><span class="p">]</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">imap</span><span class="p">(</span><span class="n">criminal_status</span><span class="p">,</span> <span class="n">suspects</span><span class="p">,</span> <span class="n">chunksize</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-75" name="graphsat.criminals.find_criminals--source--__codelineno-0-75"></a>        <span class="n">progress</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">,</span> <span class="n">Status</span><span class="p">]]</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-76" name="graphsat.criminals.find_criminals--source--__codelineno-0-76"></a>            <span class="nb">zip</span><span class="p">(</span><span class="n">suspects</span><span class="p">,</span> <span class="n">statuses</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-77" name="graphsat.criminals.find_criminals--source--__codelineno-0-77"></a>            <span class="n">desc</span><span class="o">=</span><span class="s2">"find_criminals()"</span><span class="p">,</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-78" name="graphsat.criminals.find_criminals--source--__codelineno-0-78"></a>            <span class="n">total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">suspects</span><span class="p">),</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-79" name="graphsat.criminals.find_criminals--source--__codelineno-0-79"></a>            <span class="n">leave</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-80" name="graphsat.criminals.find_criminals--source--__codelineno-0-80"></a>        <span class="p">)</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-81" name="graphsat.criminals.find_criminals--source--__codelineno-0-81"></a>        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">suspect</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">progress</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-82" name="graphsat.criminals.find_criminals--source--__codelineno-0-82"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="sa">f</span><span class="s2">"#</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-83" name="graphsat.criminals.find_criminals--source--__codelineno-0-83"></a>            <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"criminal"</span><span class="p">:</span>
-<a id="graphsat.criminals.find_criminals--source--__codelineno-0-84" name="graphsat.criminals.find_criminals--source--__codelineno-0-84"></a>                <span class="k">yield</span> <span class="n">suspect</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-105">105</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-106">106</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-107">107</a></span>
+<span class="normal"><a href="#graphsat.criminals.find_criminals--source--__codelineno-0-108">108</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.find_criminals--source--__codelineno-0-92" name="graphsat.criminals.find_criminals--source--__codelineno-0-92"></a><span class="k">def</span><span class="w"> </span><span class="nf">find_criminals</span><span class="p">(</span><span class="n">suspects</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-93" name="graphsat.criminals.find_criminals--source--__codelineno-0-93"></a><span class="w">    </span><span class="sd">"""Yield the suspects that are new criminals, in order, and log the status of each suspect.</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-94" name="graphsat.criminals.find_criminals--source--__codelineno-0-94"></a>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-95" name="graphsat.criminals.find_criminals--source--__codelineno-0-95"></a><span class="sd">    The suspects are checked in parallel, with a progress bar.</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-96" name="graphsat.criminals.find_criminals--source--__codelineno-0-96"></a><span class="sd">    """</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-97" name="graphsat.criminals.find_criminals--source--__codelineno-0-97"></a>    <span class="k">with</span> <span class="n">worker_pool</span><span class="p">()</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-98" name="graphsat.criminals.find_criminals--source--__codelineno-0-98"></a>        <span class="n">statuses</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Status</span><span class="p">]</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">imap</span><span class="p">(</span><span class="n">criminal_status</span><span class="p">,</span> <span class="n">suspects</span><span class="p">,</span> <span class="n">chunksize</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-99" name="graphsat.criminals.find_criminals--source--__codelineno-0-99"></a>        <span class="n">progress</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">,</span> <span class="n">Status</span><span class="p">]]</span> <span class="o">=</span> <span class="n">tqdm</span><span class="p">(</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-100" name="graphsat.criminals.find_criminals--source--__codelineno-0-100"></a>            <span class="nb">zip</span><span class="p">(</span><span class="n">suspects</span><span class="p">,</span> <span class="n">statuses</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-101" name="graphsat.criminals.find_criminals--source--__codelineno-0-101"></a>            <span class="n">desc</span><span class="o">=</span><span class="s2">"find_criminals()"</span><span class="p">,</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-102" name="graphsat.criminals.find_criminals--source--__codelineno-0-102"></a>            <span class="n">total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">suspects</span><span class="p">),</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-103" name="graphsat.criminals.find_criminals--source--__codelineno-0-103"></a>            <span class="n">leave</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-104" name="graphsat.criminals.find_criminals--source--__codelineno-0-104"></a>        <span class="p">)</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-105" name="graphsat.criminals.find_criminals--source--__codelineno-0-105"></a>        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">suspect</span><span class="p">,</span> <span class="n">status</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">progress</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-106" name="graphsat.criminals.find_criminals--source--__codelineno-0-106"></a>            <span class="n">logger</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="sa">f</span><span class="s2">"#</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-107" name="graphsat.criminals.find_criminals--source--__codelineno-0-107"></a>            <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="s2">"criminal"</span><span class="p">:</span>
+<a id="graphsat.criminals.find_criminals--source--__codelineno-0-108" name="graphsat.criminals.find_criminals--source--__codelineno-0-108"></a>                <span class="k">yield</span> <span class="n">suspect</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1355,21 +1448,90 @@
 </h2>
 <div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">has_unsat_subgraph</span><span class="p">(</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">suspect</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">criminals</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnsatSubgraph</span> <span class="o">|</span> <span class="kc">None</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Return True if one of the criminals is a subgraph of the suspect.</p>
+        <p>Find a criminal that is a subgraph of the suspect.</p>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="UnsatSubgraph (graphsat.criminals.UnsatSubgraph)" href="#graphsat.criminals.UnsatSubgraph">UnsatSubgraph</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The first such criminal, with a Morphism that shows where it is in the suspect. Return</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="UnsatSubgraph (graphsat.criminals.UnsatSubgraph)" href="#graphsat.criminals.UnsatSubgraph">UnsatSubgraph</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>None</code> if none of the criminals is a subgraph. Only <code>None</code> is falsy, so the result also</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="UnsatSubgraph (graphsat.criminals.UnsatSubgraph)" href="#graphsat.criminals.UnsatSubgraph">UnsatSubgraph</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>works as a condition.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/criminals.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-50">50</a></span>
-<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-51">51</a></span>
-<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-52">52</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-50" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-50"></a><span class="k">def</span><span class="w"> </span><span class="nf">has_unsat_subgraph</span><span class="p">(</span><span class="n">suspect</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">criminals</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-51" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-51"></a><span class="w">    </span><span class="sd">"""Return True if one of the criminals is a subgraph of the suspect."""</span>
-<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-52" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-52"></a>    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">subgraph_search</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">suspect</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">criminals</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-76">76</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-61" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-61"></a><span class="k">def</span><span class="w"> </span><span class="nf">has_unsat_subgraph</span><span class="p">(</span><span class="n">suspect</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">criminals</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">UnsatSubgraph</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-62" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-62"></a><span class="w">    </span><span class="sd">"""Find a criminal that is a subgraph of the suspect.</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-63" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-63"></a>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-64" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-64"></a><span class="sd">    Returns:</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-65" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-65"></a><span class="sd">        The first such criminal, with a Morphism that shows where it is in the suspect. Return</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-66" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-66"></a><span class="sd">        `None` if none of the criminals is a subgraph. Only `None` is falsy, so the result also</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-67" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-67"></a><span class="sd">        works as a condition.</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-68" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-68"></a><span class="sd">    """</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-69" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-69"></a>    <span class="k">for</span> <span class="n">criminal</span> <span class="ow">in</span> <span class="n">criminals</span><span class="p">:</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-70" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-70"></a>        <span class="c1"># With return_all=False, a subgraph comes with a single Morphism.</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-71" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-71"></a>        <span class="n">morphism</span><span class="p">:</span> <span class="n">Morphism</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-72" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-72"></a>            <span class="n">Morphism</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">subgraph_search</span><span class="p">(</span><span class="n">criminal</span><span class="p">,</span> <span class="n">suspect</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-73" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-73"></a>        <span class="p">)</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-74" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-74"></a>        <span class="k">if</span> <span class="n">morphism</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-75" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-75"></a>            <span class="k">return</span> <span class="n">UnsatSubgraph</span><span class="p">(</span><span class="n">criminal</span><span class="p">,</span> <span class="n">morphism</span><span class="p">)</span>
+<a id="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-76" name="graphsat.criminals.has_unsat_subgraph--source--__codelineno-0-76"></a>    <span class="k">return</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1396,19 +1558,19 @@ are not criminals, so they are left out.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/criminals.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-87">87</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-88">88</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-89">89</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-90">90</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-91">91</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-92">92</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-93">93</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-87" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-87"></a><span class="k">def</span><span class="w"> </span><span class="nf">reduce_criminal</span><span class="p">(</span><span class="n">criminal</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
-<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-88" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-88"></a><span class="w">    </span><span class="sd">"""Apply the known rules to a graph until none fits. Return the unsatisfiable results.</span>
-<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-89" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-89"></a>
-<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-90" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-90"></a><span class="sd">    A rule can split a graph into several smaller graphs, some of which are satisfiable. Those</span>
-<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-91" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-91"></a><span class="sd">    are not criminals, so they are left out.</span>
-<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-92" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-92"></a><span class="sd">    """</span>
-<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-93" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-93"></a>    <span class="k">return</span> <span class="p">[</span><span class="n">leaf</span><span class="o">.</span><span class="n">graph</span> <span class="k">for</span> <span class="n">leaf</span> <span class="ow">in</span> <span class="n">make_tree</span><span class="p">(</span><span class="n">criminal</span><span class="p">)</span><span class="o">.</span><span class="n">leaves</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">decompose</span><span class="p">(</span><span class="n">leaf</span><span class="o">.</span><span class="n">graph</span><span class="p">)]</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminal--source--__codelineno-0-117">117</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-111" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-111"></a><span class="k">def</span><span class="w"> </span><span class="nf">reduce_criminal</span><span class="p">(</span><span class="n">criminal</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
+<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-112" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-112"></a><span class="w">    </span><span class="sd">"""Apply the known rules to a graph until none fits. Return the unsatisfiable results.</span>
+<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-113" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-113"></a>
+<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-114" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-114"></a><span class="sd">    A rule can split a graph into several smaller graphs, some of which are satisfiable. Those</span>
+<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-115" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-115"></a><span class="sd">    are not criminals, so they are left out.</span>
+<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-116" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-116"></a><span class="sd">    """</span>
+<a id="graphsat.criminals.reduce_criminal--source--__codelineno-0-117" name="graphsat.criminals.reduce_criminal--source--__codelineno-0-117"></a>    <span class="k">return</span> <span class="p">[</span><span class="n">leaf</span><span class="o">.</span><span class="n">graph</span> <span class="k">for</span> <span class="n">leaf</span> <span class="ow">in</span> <span class="n">make_tree</span><span class="p">(</span><span class="n">criminal</span><span class="p">)</span><span class="o">.</span><span class="n">leaves</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">decompose</span><span class="p">(</span><span class="n">leaf</span><span class="o">.</span><span class="n">graph</span><span class="p">)]</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1435,15 +1597,15 @@ are not criminals, so they are left out.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/criminals.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-96"> 96</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-97"> 97</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-98"> 98</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-100">100</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-96" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-96"></a><span class="k">def</span><span class="w"> </span><span class="nf">reduce_criminals</span><span class="p">(</span><span class="n">criminals</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
-<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-97" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-97"></a><span class="w">    </span><span class="sd">"""Reduce all criminals in parallel, and leave out isomorphic copies of the results."""</span>
-<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-98" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-98"></a>    <span class="k">with</span> <span class="n">worker_pool</span><span class="p">()</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
-<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-99" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-99"></a>        <span class="n">reductions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]]</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">reduce_criminal</span><span class="p">,</span> <span class="n">criminals</span><span class="p">)</span>
-<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-100" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-100"></a>    <span class="k">return</span> <span class="n">unique_upto_isom</span><span class="p">(</span><span class="n">mit</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">reductions</span><span class="p">))</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#graphsat.criminals.reduce_criminals--source--__codelineno-0-124">124</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-120" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-120"></a><span class="k">def</span><span class="w"> </span><span class="nf">reduce_criminals</span><span class="p">(</span><span class="n">criminals</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
+<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-121" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-121"></a><span class="w">    </span><span class="sd">"""Reduce all criminals in parallel, and leave out isomorphic copies of the results."""</span>
+<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-122" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-122"></a>    <span class="k">with</span> <span class="n">worker_pool</span><span class="p">()</span> <span class="k">as</span> <span class="n">pool</span><span class="p">:</span>
+<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-123" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-123"></a>        <span class="n">reductions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]]</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">reduce_criminal</span><span class="p">,</span> <span class="n">criminals</span><span class="p">)</span>
+<a id="graphsat.criminals.reduce_criminals--source--__codelineno-0-124" name="graphsat.criminals.reduce_criminals--source--__codelineno-0-124"></a>    <span class="k">return</span> <span class="n">unique_upto_isom</span><span class="p">(</span><span class="n">mit</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">reductions</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1468,13 +1630,13 @@ are not criminals, so they are left out.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/criminals.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-38">38</a></span>
-<span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-39">39</a></span>
-<span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-40">40</a></span>
-<span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-41">41</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-38" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-38"></a><span class="k">def</span><span class="w"> </span><span class="nf">silence_rewrites</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-39" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-39"></a><span class="w">    </span><span class="sd">"""Stop logging every step of a rewrite."""</span>
-<a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-40" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-40"></a>    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"graph_rewrite"</span><span class="p">,</span> <span class="s2">"morphism"</span><span class="p">,</span> <span class="s2">"translation"</span><span class="p">):</span>
-<a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-41" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-41"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">disable</span><span class="p">(</span><span class="sa">f</span><span class="s2">"graphsat.</span><span class="si">{</span><span class="n">module</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#graphsat.criminals.silence_rewrites--source--__codelineno-0-52">52</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-49" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-49"></a><span class="k">def</span><span class="w"> </span><span class="nf">silence_rewrites</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-50" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-50"></a><span class="w">    </span><span class="sd">"""Stop logging every step of a rewrite."""</span>
+<a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-51" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-51"></a>    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"graph_rewrite"</span><span class="p">,</span> <span class="s2">"morphism"</span><span class="p">,</span> <span class="s2">"translation"</span><span class="p">):</span>
+<a id="graphsat.criminals.silence_rewrites--source--__codelineno-0-52" name="graphsat.criminals.silence_rewrites--source--__codelineno-0-52"></a>        <span class="n">logger</span><span class="o">.</span><span class="n">disable</span><span class="p">(</span><span class="sa">f</span><span class="s2">"graphsat.</span><span class="si">{</span><span class="n">module</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1499,13 +1661,13 @@ are not criminals, so they are left out.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>graphsat/criminals.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-44">44</a></span>
-<span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-45">45</a></span>
-<span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-46">46</a></span>
-<span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-47">47</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.worker_pool--source--__codelineno-0-44" name="graphsat.criminals.worker_pool--source--__codelineno-0-44"></a><span class="k">def</span><span class="w"> </span><span class="nf">worker_pool</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Pool</span><span class="p">:</span>
-<a id="graphsat.criminals.worker_pool--source--__codelineno-0-45" name="graphsat.criminals.worker_pool--source--__codelineno-0-45"></a><span class="w">    </span><span class="sd">"""Return a pool of processes that don't log every step of a rewrite."""</span>
-<a id="graphsat.criminals.worker_pool--source--__codelineno-0-46" name="graphsat.criminals.worker_pool--source--__codelineno-0-46"></a>    <span class="c1"># A new process may get its arguments by pickling, which the logger itself does not allow.</span>
-<a id="graphsat.criminals.worker_pool--source--__codelineno-0-47" name="graphsat.criminals.worker_pool--source--__codelineno-0-47"></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">initializer</span><span class="o">=</span><span class="n">silence_rewrites</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#graphsat.criminals.worker_pool--source--__codelineno-0-58">58</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.criminals.worker_pool--source--__codelineno-0-55" name="graphsat.criminals.worker_pool--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">worker_pool</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Pool</span><span class="p">:</span>
+<a id="graphsat.criminals.worker_pool--source--__codelineno-0-56" name="graphsat.criminals.worker_pool--source--__codelineno-0-56"></a><span class="w">    </span><span class="sd">"""Return a pool of processes that don't log every step of a rewrite."""</span>
+<a id="graphsat.criminals.worker_pool--source--__codelineno-0-57" name="graphsat.criminals.worker_pool--source--__codelineno-0-57"></a>    <span class="c1"># A new process may get its arguments by pickling, which the logger itself does not allow.</span>
+<a id="graphsat.criminals.worker_pool--source--__codelineno-0-58" name="graphsat.criminals.worker_pool--source--__codelineno-0-58"></a>    <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">Pool</span><span class="p">(</span><span class="n">initializer</span><span class="o">=</span><span class="n">silence_rewrites</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

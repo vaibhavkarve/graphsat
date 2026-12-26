@@ -5,17 +5,18 @@ A Criminal is a HGraph G such that:
 * G is subgraph-minimal.
 
 """
+
 # Imports from standard library.
 import multiprocessing as mp
+from collections.abc import Iterator, Sequence
 from pathlib import Path
-from typing import Any, Iterator, NewType, Sequence
+from typing import Literal, NewType, TypeAlias
 
 import more_itertools as mit
-import tqdm
-import typer
 
 # Imports from third-party packages.
 from loguru import logger
+from tqdm import tqdm
 
 # Local imports.
 import graphsat.graph_rewrite as grw
@@ -24,23 +25,21 @@ import graphsat.morphism as morph
 from research import config
 from research import dat_management as datm
 
-# Initializing
-# ------------
-PROGRESS_BAR: Any = 0
-app: typer.Typer = typer.Typer(add_completion=False)
-Criminal = NewType('Criminal', mhg.MHGraph)
+Criminal = NewType("Criminal", mhg.MHGraph)
+Status: TypeAlias = Literal["unsat-subgraph", "sat", "criminal"]
 
 
 # Constants
 # ---------
 CRIMINALS_DEFAULT: list[Criminal]
-CRIMINALS_DEFAULT = list(map(Criminal, datm.read_dat(config.DATA_DIR / config.CRIMINALS_DEFAULT_DAT)))
+CRIMINALS_DEFAULT = list(
+    map(Criminal, datm.read_dat(config.DATA_DIR / config.CRIMINALS_DEFAULT_DAT))
+)
 
 
 def has_unsat_subgraph(suspect: mhg.MHGraph, criminals_known: Sequence[Criminal]) -> bool:
     """Return True if one of the Criminals in criminals_known is a subgraph of suspect."""
-    return any(morph.subgraph_search(c, suspect, return_all=False)[0]
-               for c in criminals_known)
+    return any(morph.subgraph_search(c, suspect, return_all=False)[0] for c in criminals_known)
 
 
 def write_criminals(criminals: Iterator[Criminal], cli_args: config.ArgsType) -> None:
@@ -48,14 +47,15 @@ def write_criminals(criminals: Iterator[Criminal], cli_args: config.ArgsType) ->
     criminals = mit.unique_everseen(criminals)
     criminals = filter(lambda c: c not in CRIMINALS_DEFAULT, criminals)
 
-    criminals_dat: Path = config.files('criminals', cli_args)
+    criminals_dat: Path = config.files("criminals", cli_args)
     datm.write_dat(criminals_dat, criminals)
 
 
-def criminal_status(index_suspect: tuple[int, mhg.MHGraph]) -> tuple[str, mhg.MHGraph]:
+def criminal_status(index_suspect: tuple[int, mhg.MHGraph]) -> tuple[Status, mhg.MHGraph]:
     """Check if suspect is unsatisfiable and subgraph minimal. Return status.
 
     Possible statuses:
+
     - 'unsat-subgraph' if it is not subgraph-minimal,
     - 'sat' if it is satisfiable,
     - 'criminal' otherwise.
@@ -63,84 +63,57 @@ def criminal_status(index_suspect: tuple[int, mhg.MHGraph]) -> tuple[str, mhg.MH
     index: int
     suspect: mhg.MHGraph
     index, suspect = index_suspect
-    PROGRESS_BAR.update()
 
     if has_unsat_subgraph(suspect, CRIMINALS_DEFAULT):
-        logger.info(f'#{index + 1}: unsat-subgraph')
-        return 'unsat-subgraph', suspect
+        logger.info(f"#{index + 1}: unsat-subgraph")
+        return "unsat-subgraph", suspect
     if grw.decompose(suspect):
-        logger.info(f'#{index + 1}: sat')
-        return 'sat', suspect
-    logger.success(f'#{index + 1}: criminal')
-    return 'criminal', suspect
+        logger.info(f"#{index + 1}: sat")
+        return "sat", suspect
+    logger.success(f"#{index + 1}: criminal")
+    return "criminal", suspect
 
 
 def check_suspects(suspects: Iterator[mhg.MHGraph]) -> Iterator[Criminal]:
     """Run through SUSPECTS and report on status."""
     with mp.Pool() as pool:
-        criminal_statuses = pool.imap_unordered(criminal_status,
-                                                enumerate(suspects),
-                                                chunksize=50)
-        for status in criminal_statuses:
-            if status[0] == 'criminal':
-                yield Criminal(status[1])
+        statuses: Iterator[tuple[Status, mhg.MHGraph]]
+        statuses = pool.imap_unordered(criminal_status, enumerate(suspects), chunksize=50)
+        for status, suspect in tqdm(statuses, desc="criminals.py", leave=False):
+            if status == "criminal":
+                yield Criminal(suspect)
 
 
-def check_criminals(v: int = config.ARGDOCS['v'],
-                    emin: int = config.ARGDOCS['emin'],
-                    emax: int = config.ARGDOCS['emax'],
-                    mixed: str = config.ARGDOCS['mixed'],
-                    multi: str = config.ARGDOCS['multi']) -> None:
-    """Check the criminal database.
+def check_criminals(
+    v: config.NumVertices,
+    emin: config.MinEdges,
+    emax: config.MaxEdges,
+    mixed: config.Mixed,
+    multi: config.Multi,
+) -> None:
+    """Check that every criminal of a search is one. Not implemented yet.
 
-    Desired output is a status of 'mhg-criminal' for all of them.
-    This is supposed to run independent of check_suspects.
-    """
-    # We re-read criminals because they might have been over-written
-    # by check_suspects()
-    """criminals_dat: Path = config.files('criminals', (v, emin, emax, mixed, multi))
-    criminals = list(map(Criminal, datm.read_dat(criminals_dat)))  # pylint: disable=redefined-outer-name, invalid-name
-    counts: Dict[str, int] = {'criminal': 0, 'unsat-sub': 0}
+    This should read criminals.dat again, because `check_suspects` might have changed it.
+    Then, for each criminal:
 
-    progress = tqdm(enumerate(criminals),
-                    total=len(criminals),
-                    desc='check_criminals()',
-                    disable=not config.PROGRESS_BAR,
-                    miniters=1,
-                    postfix=counts)
-    for index, criminal in progress:
-        # First step is to check if criminal is subgraph_minimal.
-        if not subgraph_minimal(criminal, criminals[:index]):
-            logger.info(f'Criminal #{index + 1} should be removed.')
-            counts['unsat-sub'] += 1
-            progress.set_postfix(counts)
-            continue
-        # Second step is to check if criminal is unsat.
-        logger.trace(f'Satchecking criminal #{index + 1}.')
-        if grw.decompose(criminal):
-            logger.error(f'Criminal #{index + 1} is satisfiable.')
-            break
-        logger.trace(f'Criminal #{index + 1} is unsat and subgraph-minimal.')
-        counts['criminal'] += 1
-        progress.set_postfix(counts)
+    1. Check that no earlier criminal is a subgraph of it. Otherwise it should be removed.
+    2. Check that it is unsatisfiable.
     """
     raise NotImplementedError
 
 
-@app.command()
-def check_suspects_and_write_results(v: int = config.ARGDOCS['v'],
-                                     emin: int = config.ARGDOCS['emin'],
-                                     emax: int = config.ARGDOCS['emax'],
-                                     mixed: str = config.ARGDOCS['mixed'],
-                                     multi: str = config.ARGDOCS['multi']) -> None:
+def check_suspects_and_write_results(
+    v: config.NumVertices,
+    emin: config.MinEdges,
+    emax: config.MaxEdges,
+    mixed: config.Mixed,
+    multi: config.Multi,
+) -> None:
     """Check suspects.dat and write results to criminals.dat."""
     cli_args: config.ArgsType = (v, emin, emax, mixed, multi)
     init_logs(cli_args)
 
-    global PROGRESS_BAR
-    PROGRESS_BAR = tqdm.tqdm(desc='criminals.py', leave=False)
-
-    suspects_dat: Path = config.files('suspects', cli_args)
+    suspects_dat: Path = config.files("suspects", cli_args)
     suspects: Iterator[mhg.MHGraph] = datm.read_dat(suspects_dat)
 
     criminals_new: Iterator[Criminal] = check_suspects(suspects)
@@ -150,11 +123,7 @@ def check_suspects_and_write_results(v: int = config.ARGDOCS['v'],
 
 def init_logs(cli_args: config.ArgsType) -> None:
     """Initialize appropriate logs."""
-    criminals_log: Path = config.files('criminals_log', cli_args)
+    criminals_log: Path = config.files("criminals_log", cli_args)
     logger.remove()
     logger.add(criminals_log, colorize=True, level=0, retention=1)
-    logger.disable('graphsat')
-
-
-if __name__ == '__main__':
-    app()
+    logger.disable("graphsat")

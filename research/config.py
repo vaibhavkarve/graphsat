@@ -1,77 +1,67 @@
-"""Global configurations for running all the files that compute criminals."""
+"""Settings that every step of a search shares: its parameters, files and logs."""
 
-# stdlib imports
-import socket
 import time
 from pathlib import Path
-from typing import Any
+from typing import Annotated, TypeAlias
 
-import tqdm
 import typer
 from loguru import logger
 
-# Constants
-# =========
-
-TESTING: bool = False  # If we are testing, then ignore the database file.
 START_TIME: float = time.time()
 
 
-# CLI setup
-# =========
+# Parameters
+# ==========
 
-def argdoc(doc: str) -> Any:
-    """Add documentation to a typer CLI argument."""
-    return typer.Argument(..., help=doc)
+NumVertices: TypeAlias = Annotated[int, typer.Argument(help="Number of vertices.")]
+MinEdges: TypeAlias = Annotated[int, typer.Argument(help="Lower end of the edge range.")]
+MaxEdges: TypeAlias = Annotated[int, typer.Argument(help="Upper end of the edge range.")]
+Mixed: TypeAlias = Annotated[
+    str, typer.Argument(help='"Mixed" for edges of size 2 and 3, or "Pure" for size 3.')
+]
+Multi: TypeAlias = Annotated[
+    str, typer.Argument(help='"Multi" to allow repeated edges, or "Uni".')
+]
 
-ArgsType = tuple[int, int, int, str, str]
-
-ARGDOCS = {'v': argdoc('(int) number of vertices'),
-           'emin': argdoc('(int) lower end of edge range'),
-           'emax': argdoc('(int) higher end of edge range'),
-           'mixed': argdoc('(str) allow edges of all sizes "Mixed" or "Pure"'),
-           'multi': argdoc('(str) allow multiplicities in edge "Multi" or "Uni"')}
+ArgsType: TypeAlias = tuple[int, int, int, str, str]
+"""The parameters of a search: `v`, `emin`, `emax`, `mixed` and `multi`."""
 
 
 # Folder and file names
 # =====================
 
-DATA_DIR: Path = Path(__file__).resolve().parent / 'data'
+DATA_DIR: Path = Path(__file__).resolve().parent / "data"
 
-CRIMINALS_COMBINED: str = 'criminals_combined.dat'
-CRIMINALS_COMBINED_HUMAN: str = 'criminals_combined_human.dat'
-CRIMINALS_DEFAULT_DAT: str = 'criminals_default.dat'
+CRIMINALS_COMBINED: str = "criminals_combined.dat"
+CRIMINALS_COMBINED_HUMAN: str = "criminals_combined_human.dat"
+CRIMINALS_DEFAULT_DAT: str = "criminals_default.dat"
 
 
 def logfolder(cli_args: ArgsType) -> Path:
-    """Name of folder in which all files for a particular run are to be added."""
+    """Return the folder that holds all files of a search."""
+    v: int
+    emin: int
+    emax: int
+    mixed: str
+    multi: str
     v, emin, emax, mixed, multi = cli_args
 
-    assert mixed in ['Mixed', 'Pure']
-    assert multi in ['Multi', 'Uni']
+    assert mixed in ["Mixed", "Pure"]
+    assert multi in ["Multi", "Uni"]
 
-    return DATA_DIR / f'{v}_{emin}_{emax}_{mixed}_{multi}'
+    return DATA_DIR / f"{v}_{emin}_{emax}_{mixed}_{multi}"
 
 
 def files(name: str, cli_args: ArgsType) -> Path:
-    """Return filenames for a particular run."""
-    return logfolder(cli_args) / f'{name}.dat'
+    """Return the path of a data file of a search, given its name without `.dat`."""
+    return logfolder(cli_args) / f"{name}.dat"
 
 
-# Progress and Logs
-# =================
+# Logs
+# ====
 
 
 def print_end_message() -> None:
-    """Print helpful messages at the end of running this script."""
+    """Log how long the program has run."""
     time_elapsed: float = time.time() - START_TIME
     logger.success(f"Total time taken = {round(time_elapsed, 2)}s")
-
-
-def progress_bar() -> Any:
-    """Initialize a progress bar.
-
-    If not running this on my personal computer, then turn off tqdm
-    progress bars.
-    """
-    return tqdm.tqdm(disable=socket.gethostname() != 'vk76')

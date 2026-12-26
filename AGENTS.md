@@ -36,7 +36,8 @@ whatever makes it.
   - `docs/` is the website.
   - `research/` is code that uses the package to search for unsatisfiable graphs. It is not
     published. Its data files are in `research/data/`, and its
-    [README](research/README.md) lists the commands. ruff and ty skip it.
+    [README](research/README.md) lists the commands. `research/archive/` holds old
+    files that nothing uses, and no check covers them.
   - `scripts/` helps with releases, and `stubs/` has types for packages that lack them.
 
 ## Code
@@ -57,9 +58,11 @@ whatever makes it.
   - Where the bool is the data itself, such as a known sat status passed to
     `operations.satg`, silence `FBT001` on that line with a `noqa` that says why.
 - Annotate every variable, parameter and return type, everywhere: the library,
-  tests and scripts. This is enforced, and ty checks the types:
+  tests, scripts, docs and research code. This is enforced, and ty checks the types:
   - ruff's `ANN` rules require annotated parameters and return types (tests
-    return `-> None`), and forbid `Any` in them; use `object` for "anything".
+    return `-> None`).
+  - `Any` is banned outside `stubs/`, also inside types such as `list[Any]` (ruff's
+    `TID251`). Name the type, or use `object` for "anything".
   - `tests/test_variable_annotations.py` (run by `just lint` and
     `just test`) requires every name bound by `=` to be annotated where it is
     first assigned in its scope: `x: int = 1`. For tuple unpacking, declare the

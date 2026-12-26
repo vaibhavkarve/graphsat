@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.0 (2026-12-26)
+
 ### Changed
 
 - The sat-checks `mhgraph_pysat_satcheck`, `mhgraph_minisat_satcheck` and

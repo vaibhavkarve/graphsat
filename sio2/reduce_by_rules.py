@@ -1,8 +1,7 @@
 #!/usr/bin/env python3.9
 """Module for reducing graphs according to known reduction rules.
 
-All known rules are in this file and are read in the variable
-KNOWN_RULES.
+The rules are in graphsat.operations.KNOWN_RULES.
 """
 import functools as ft
 import itertools as it
@@ -15,6 +14,7 @@ import more_itertools as mit
 import typer
 from loguru import logger
 
+import graphsat.graph_rewrite as grw
 import graphsat.mhgraph as mhg
 import graphsat.morphism as morph
 import graphsat.operations as op
@@ -22,6 +22,15 @@ import graphsat.operations as op
 # pylint: disable=invalid-name
 app = typer.Typer(add_completion=False)
 
+
+def reduce_using_all_rules(mhgraph: mhg.MHGraph) -> list[mhg.MHGraph]:
+    """Reduce mhgraph until no known rule applies. Return the unsatisfiable results.
+
+    A rule can split a graph into several smaller graphs, some of which are
+    satisfiable. Those are not criminals, so they are left out.
+    """
+    leaves = (leaf.graph for leaf in op.make_tree(mhgraph).leaves)
+    return [leaf for leaf in leaves if not grw.decompose(leaf)]
 
 
 def reduce_all_mhgraph(mhg_list: list[mhg.MHGraph]) -> list[mhg.MHGraph]:

@@ -2,7 +2,7 @@ from collections import Counter as counter
 from collections.abc import Callable
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 from normal_form.cnf import Bool, Cnf, clause, cnf, lit, tauto_reduce
 from normal_form.sat import cnf_bruteforce_satcheck, cnf_pysat_satcheck
@@ -237,21 +237,21 @@ SATCHECKERS: list[Callable[[MHGraph], MHGraphSatResult]] = [
 @pytest.mark.parametrize("satchecker", SATCHECKERS)
 @settings(max_examples=max(10, settings().max_examples // 10))
 @given(mhg=small_mhgraphs)
+@example(mhg=mhgraph([[1, 2]]))
+@example(mhg=mhgraph([[1], [1]]))
+@example(mhg=mhgraph([[1], [1], [1]]))
 def test_satcheck_results_carry_evidence(
     satchecker: Callable[[MHGraph], MHGraphSatResult], mhg: MHGraph
 ) -> None:
     result: MHGraphSatResult = satchecker(mhg)
     assert bool(result) == is_satisfiable(mhg)
-    match result:
-        case SatMHGraph():
-            assert bool(result)
-        case UnsatMHGraph(unsat_cnf):
-            # The evidence is a Cnf on this very graph, and it has no satisfying assignment.
-            assert unsat_cnf.cnf in set(cnfs_from_mhgraph(mhg))
-            assert not cnf_bruteforce_satcheck(unsat_cnf.cnf)
-        case OversaturatedMHGraph(offender):
-            assert offender == is_oversaturated(mhg)
-            assert not number_of_cnfs(mhg)
+    if isinstance(result, UnsatMHGraph):
+        # The evidence is a Cnf on this very graph, and it has no satisfying assignment.
+        assert result.unsat_cnf.cnf in set(cnfs_from_mhgraph(mhg))
+        assert not bool(cnf_bruteforce_satcheck(result.unsat_cnf.cnf))
+    if isinstance(result, OversaturatedMHGraph):
+        assert result.hedge == is_oversaturated(mhg)
+        assert not number_of_cnfs(mhg)
 
 
 @pytest.mark.parametrize("satchecker", SATCHECKERS)

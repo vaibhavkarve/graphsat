@@ -103,7 +103,8 @@ quote-style = "preserve"
 [tool.ruff.lint]
 # pycodestyle, pyflakes, isort, bugbear, pyupgrade, pydocstyle, annotations, and
 # boolean traps (a bool parameter must be keyword-only).
-select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT"]
+# TID251 bans `Any` (see below).
+select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT", "TID251"]
 
 [tool.ruff.lint.per-file-ignores]
 # multipledispatch overloads are defined by redefining the same name.
@@ -113,7 +114,10 @@ select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT"]
 # are refused.
 "tests/**" = ["D", "FBT001", "FBT003"]
 "benchmarks/test_*.py" = ["D"]
-"stubs/**" = ["D"]
+"stubs/**" = ["D", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any".msg = "Name the type, or use `object` for a value of any type."
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["graphsat.graph.vertex"]

@@ -36,7 +36,8 @@ def python_files() -> list[Path]:
     """Every Python file outside virtualenvs, build output and research code."""
     return sorted(
         path
-        for path in REPO_ROOT.rglob("*.py")
+        for pattern in ("*.py", "*.sage")
+        for path in REPO_ROOT.rglob(pattern)
         if not SKIPPED_DIRS.intersection(path.relative_to(REPO_ROOT).parts)
     )
 

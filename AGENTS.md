@@ -3,6 +3,9 @@
 How to work on `graphsat`. These rules apply to every change, whoever or
 whatever makes it.
 
+`graphsat` is an application: people run the `graphsat` command more often than they import
+it. Lead with the command in the README and the docs.
+
 ## Workflow
 
 - One pull request per change.
@@ -32,8 +35,8 @@ whatever makes it.
   not even for a short time. If a change needs an unreleased version, wait for the release.
 - Each kind of file has one place. All code follows the same rules, so don't add a folder for
   experiments or old code, and don't exclude a file from a check.
-  - `graphsat/` is the package, with all code that works on graphs. That includes the searches
-    for unsatisfiable graphs, which `graphsat/__main__.py` runs.
+  - `src/graphsat/` is the package, with all code that works on graphs. That includes the searches
+    for unsatisfiable graphs, which `src/graphsat/__main__.py` runs.
   - `data/` holds the results of the searches. It has no code, and is not published on PyPI.
   - `tests/` has one test file per module.
   - `benchmarks/` times the package.

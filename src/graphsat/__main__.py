@@ -11,6 +11,7 @@ from typing import NamedTuple, get_args
 import more_itertools as mit
 from loguru import logger
 
+from graphsat import __version__
 from graphsat.criminals import KNOWN_CRIMINALS, find_criminals, reduce_criminals
 from graphsat.dat_files import read_dat, read_nonempty_dat, write_dat
 from graphsat.mhgraph import MHGraph
@@ -132,6 +133,7 @@ def argument_parser() -> argparse.ArgumentParser:
     parser: argparse.ArgumentParser = argparse.ArgumentParser(
         prog="graphsat", description="Search for unsatisfiable graphs."
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument(
         "--data",
         type=Path,

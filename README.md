@@ -15,7 +15,6 @@
   <a href="https://github.com/vaibhavkarve/graphsat/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-6c5ce7" alt="License: GPL-3.0-or-later"></a>
   <a href="https://zenodo.org/record/4662169"><img src="https://zenodo.org/badge/doi/10.5281/zenodo.4662169.svg" alt="DOI: 10.5281/zenodo.4662169"></a>
   <br>
-  <a href="https://peps.python.org/pep-0561/"><img src="https://img.shields.io/badge/types-typed-2a9d8f" alt="Typed (PEP 561)"></a>
   <a href="https://github.com/astral-sh/ty"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json" alt="Checked with ty"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Linted with Ruff"></a>
   <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json" alt="Managed with uv"></a>
@@ -41,9 +40,9 @@ This Python package is brought to you by [Vaibhav Karve](https://vaibhavkarve.gi
 [Anil N. Hirani](https://faculty.math.illinois.edu/~hirani/), Department of Mathematics,
 University of Illinois at Urbana-Champaign.
 
-`graphsat` recognizes graphs, hypergraphs, and multi-hypergraphs. The package implements local
-graph-rewriting, graph-satchecking, calculation of graph disjunctions, as well as checking of
-new reduction rules.
+`graphsat` is a command-line program that searches for unsatisfiable graphs. It lists all
+graphs of a given size, finds the ones that are unsatisfiable, and makes them smaller with local
+graph-rewriting rules.
 
 **What is graph satisfiability?** Take a Boolean formula in conjunctive normal form (a CNF).
 Make a vertex of each variable and an edge of each clause, and ignore the negations. The result
@@ -59,52 +58,46 @@ graph next to it is the bowtie, one of the four minimal unsatisfiable simple gra
 The CNFs themselves come from [normal-form](https://vaibhavkarve.github.io/normal-form/), which
 `graphsat` depends on. If you only need Boolean formulas, you only need `normal-form`.
 
-This package supports Python 3.11 and newer, and is publicly available under the
+`graphsat` needs Python 3.11 or newer, and is publicly available under the
 [GNU General Public License, version 3 or (at your option) any later version](https://github.com/vaibhavkarve/graphsat/blob/main/LICENSE)
 (GPL-3.0-or-later). We wrote it in a functional style with docstrings and property-based tests,
 with the goal of reproducible computational research.
 
-## Installation and usage
+## Run it
 
-To get started on using this package,
+With [uv](https://docs.astral.sh/uv/) you can run `graphsat` without installing it:
 
-1. Install Python 3.11 or higher.
-2. `python3 -m pip install graphsat`
-3. Use it in a Python script (or interactive REPL) as follows.
+```shell
+uvx graphsat --help
+```
 
-   ```python
-   from normal_form.cnf import cnf
-   from graphsat.mhgraph import MHGraph, mhgraph
-   from graphsat.translation import mhgraph_from_cnf, mhgraph_pysat_satcheck
+To install the command, run `uv tool install graphsat` (or `pipx install graphsat`).
 
-   # The graph of the CNF (a ∨ b) ∧ (¬b ∨ c).
-   print(mhgraph_from_cnf(cnf([[1, 2], [-2, 3]])))  # prints: (1, 2)¹,(2, 3)¹
+A search also needs [nauty](https://pallini.di.uniroma1.it/), a program that lists graphs
+(`sudo apt-get install nauty` or `brew install nauty`). This searches the graphs with 5 vertices
+and 3 to 7 edges, where an edge has 2 or 3 vertices and occurs once:
 
-   # A graph is satisfiable if every CNF on it is satisfiable.
-   triangle: MHGraph = mhgraph([[1, 2], [1, 3], [2, 3]])
-   k4: MHGraph = mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
-   print(mhgraph_pysat_satcheck(triangle))  # prints: True
-   print(mhgraph_pysat_satcheck(k4))  # prints: False
-   ```
+```shell
+graphsat all 5 3 8 Mixed Uni
+```
 
-The small raised numbers are multiplicities: how many times each edge occurs.
-
-`translation.mhgraph_minisat_satcheck` also needs the `minisat` executable on your `PATH` (for
-example, `sudo apt-get install minisat` or `brew install minisat`).
+The results go to `data/5_3_8_Mixed_Uni/`, inside the folder where you run the command. The
+[searching page](https://vaibhavkarve.github.io/graphsat/search/) explains the arguments, the
+other commands and the files.
 
 ## Documentation
 
-- [User guide](https://vaibhavkarve.github.io/graphsat/user-guide/): build graphs, translate them
-  to CNFs and back, check whether they are satisfiable, and rewrite them.
-- [Theory](https://vaibhavkarve.github.io/graphsat/theory/): what graph satisfiability means, which
-  small graphs are unsatisfiable, and why the rewriting rules are safe.
 - [Searching](https://vaibhavkarve.github.io/graphsat/search/): find all unsatisfiable graphs of a
   given size with the `graphsat` command.
+- [Theory](https://vaibhavkarve.github.io/graphsat/theory/): what graph satisfiability means, which
+  small graphs are unsatisfiable, and why the rewriting rules are safe.
+- [Python guide](https://vaibhavkarve.github.io/graphsat/user-guide/): the functions behind the
+  command, for scripts and the REPL.
 - [Changelog](https://vaibhavkarve.github.io/graphsat/changelog/): what changed in each version.
 
 ## Overview of modules
 
-The package consists of the following modules.
+The program consists of the following modules.
 
 | Module | Contents |
 | --- | --- |

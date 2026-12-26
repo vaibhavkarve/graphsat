@@ -11,6 +11,17 @@ unsatisfiable means here, see [Theory](theory.md#satisfiable-graphs).
 - A **criminal** is a graph that is unsatisfiable, and that has none of the
   [known criminals][graphsat.criminals.KNOWN_CRIMINALS] as a subgraph.
 
+## Install
+
+graphsat needs Python 3.11 or newer. Install the command with [uv](https://docs.astral.sh/uv/):
+
+```shell
+uv tool install graphsat
+```
+
+`pipx install graphsat` works too. To run it once without installing it, write `uvx graphsat` in
+place of `graphsat`.
+
 ## Run a search
 
 The first step needs [nauty](https://pallini.di.uniroma1.it/), a program that lists graphs. Install it
@@ -42,7 +53,9 @@ with the same arguments:
 
 A step reads the file of the step before it, and stops if that file is empty.
 
-Two more commands work on the whole `data/` folder:
+Two more commands work on the whole `data/` folder. `triangulations` reads a file that is in the
+repository and not in the installed program, so run it in a copy of the repository, or point `--data`
+at its `data/` folder.
 
 - `graphsat combine-criminals` merges the results of all searches into `criminals_combined.dat`.
 - `graphsat triangulations` checks the triangulations of surfaces in `triangulations.dat`. One of them

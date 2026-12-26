@@ -5,6 +5,15 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- `decompose` now says why a graph is unsatisfiable. A satisfiable graph gives a `SatMHGraph`. An
+  unsatisfiable one gives a proof: a `DoubleLoop`, an `OversaturatedSphere`, or an `UnsatPartition`
+  that names the vertex, the split of its edges that fails, and the reason. `decompose_at_vertex`,
+  `decompose_pair`, `satcheck_partition`, `satcheck_independent` and `satcheck_entangled` also
+  return such results. They count as true and false as before, but no longer compare equal to
+  `True` or `False`. Use `bool(result)` for that.
+
 ## 0.4.0 (2026-12-26)
 
 ### Changed

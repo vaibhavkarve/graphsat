@@ -14,11 +14,12 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from normal_form.cnf import TRUE_CNF, Cnf
 
 from tests.test_variable_annotations import unannotated_variables
 
 DOCS: Path = Path(__file__).resolve().parents[1] / "docs"
-PAGES: list[str] = ["../README.md", "theory.md", "user-guide.md"]
+PAGES: list[str] = ["../README.md", "search.md", "theory.md", "user-guide.md"]
 CODE_BLOCK: re.Pattern[str] = re.compile(
     r"^( *)```(python|pycon)\n(.*?)^\1```$", re.DOTALL | re.MULTILINE
 )
@@ -128,6 +129,13 @@ def test_figure_colours_have_enough_contrast(selector: str) -> None:
     for pairs, minimum in ((text_pairs, 4.5), (shape_pairs, 3.0)):
         for front, back in pairs:
             assert contrast(colour[front], colour[back]) >= minimum, (front, back)
+
+
+def test_constant_literals_in_words() -> None:
+    in_words: Callable[[Cnf], str] = runpy.run_path(
+        str(DOCS / "assets" / "figures" / "generate.py")
+    )["in_words"]
+    assert in_words(TRUE_CNF) == "true"
 
 
 def test_plots_have_the_colours_of_the_figures() -> None:

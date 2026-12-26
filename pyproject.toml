@@ -1,6 +1,6 @@
 [project]
 name = "graphsat"
-version = "0.2.3"
+version = "0.2.5"
 description = "A Python package for graph satisfiability: multi-hypergraphs, their CNFs, and local graph rewriting"
 authors = [
   { name = "Vaibhav Karve", email = "vkarve@protonmail.com" },
@@ -34,6 +34,9 @@ dependencies = [
   "tqdm>=4.66.3,<5",
 ]
 
+[project.scripts]
+graphsat = "graphsat.__main__:main"
+
 [project.urls]
 Homepage = "https://vaibhavkarve.github.io/graphsat/"
 Repository = "https://github.com/vaibhavkarve/graphsat"
@@ -58,19 +61,9 @@ docs = [
   "mkdocstrings[python]>=1.0,<2",
   "normal-form[plot]>=0.7,<0.8",  # The figures plot CNFs.
 ]
-# What the research scripts in sio2/ need on top of the package.
-sio2 = [
-  "colorama>=0.4.5,<0.5",
-  "typer>=0.16",
-]
-# For benchmarking/benchmarking.ipynb. Not installed by default.
-notebooks = [
-  "jupyterlab>=4.5.9",
-  "nbstripout>=0.6",
-]
 
 [tool.uv]
-default-groups = ["dev", "docs", "sio2"]
+default-groups = ["dev", "docs"]
 
 [tool.uv.build-backend]
 module-name = "graphsat"
@@ -83,10 +76,15 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["tests", "benchmarks"]
 filterwarnings = ["error"]
-# Every test run, local or CI, measures line and branch coverage of the library
-# and fails below 100%. Pass `--no-cov` to run a subset of tests without it.
+# Every test run, local or CI, measures line and branch coverage of all Python code
+# in the repository, the tests included, and fails below 100%. Pass `--no-cov` to run
+# a subset of tests without it.
 # Each benchmark runs once, as a test. `just bench` times them instead.
-addopts = "--benchmark-disable --cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
+addopts = "--benchmark-disable --cov --cov-report=term-missing:skip-covered --cov-fail-under=100"
+
+[tool.coverage.run]
+branch = true
+source = ["."]
 
 [tool.coverage.report]
 exclude_also = ['if __name__ == "__main__":']
@@ -94,8 +92,6 @@ exclude_also = ['if __name__ == "__main__":']
 [tool.ruff]
 line-length = 95
 target-version = "py311"
-# Research code and notebooks, which are not part of the package.
-extend-exclude = ["sio2", "literate_docs", "benchmarking"]
 
 [tool.ruff.format]
 quote-style = "preserve"

@@ -22,11 +22,9 @@ name: Release
 on:
   push:
     branches: [main]
-    # The research code and its data are not part of the package.
+    # The results of the searches are not part of the package.
     paths-ignore:
-      - "sio2/**"
-      - "literate_docs/**"
-      - "benchmarking/**"
+      - "data/**"
   workflow_dispatch:
 
 permissions:
@@ -86,8 +84,8 @@ jobs:
           ref: ${{ needs.bump.outputs.sha }}
           persist-credentials: false
       - uses: astral-sh/setup-uv@v7
-      - name: Install minisat
-        run: sudo apt-get update && sudo apt-get install -y minisat
+      - name: Install minisat and nauty
+        run: sudo apt-get update && sudo apt-get install -y minisat nauty
       - name: Run tests
         run: uv run --locked pytest -n auto
       - name: Build sdist and wheel

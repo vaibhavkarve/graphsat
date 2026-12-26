@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.3.0 (2026-12-26)
+
 ### Changed
 
 - graphsat is now built on [multihypergraph](https://pypi.org/project/multihypergraph/).

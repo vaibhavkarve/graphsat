@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.1 (2026-12-26)
+
 ### Changed
 
 - `decompose` now says why a graph is unsatisfiable. A satisfiable graph gives a `SatMHGraph`. An

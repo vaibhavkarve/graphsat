@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.">
+        <meta name="description" content="A command-line program that searches for unsatisfiable graphs.">
       
       
       
@@ -14,7 +14,7 @@
       
       
       
-        <link rel="next" href="user-guide/">
+        <link rel="next" href="search/">
       
       
         
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#installation-and-usage" class="md-skip">
+        <a href="#run-it" class="md-skip">
           Skip to content
         </a>
       
@@ -316,10 +316,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation-and-usage" class="md-nav__link">
+  <a href="#run-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation and usage
+        Run it
       
     </span>
   </a>
@@ -407,14 +407,14 @@
   
   
     <li class="md-nav__item">
-      <a href="user-guide/" class="md-nav__link">
+      <a href="search/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    User guide
+    Searching
   
 
     
@@ -461,14 +461,14 @@
   
   
     <li class="md-nav__item">
-      <a href="search/" class="md-nav__link">
+      <a href="user-guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Searching
+    Python guide
   
 
     
@@ -980,10 +980,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation-and-usage" class="md-nav__link">
+  <a href="#run-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation and usage
+        Run it
       
     </span>
   </a>
@@ -1092,7 +1092,6 @@ README.md can't do. So this page replaces that part of README.md. -->
   <a href="https://github.com/vaibhavkarve/graphsat/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-6c5ce7" alt="License: GPL-3.0-or-later"></a>
   <a href="https://zenodo.org/record/4662169"><img src="https://zenodo.org/badge/doi/10.5281/zenodo.4662169.svg" alt="DOI: 10.5281/zenodo.4662169"></a>
   <br>
-  <a href="https://peps.python.org/pep-0561/"><img src="https://img.shields.io/badge/types-typed-2a9d8f" alt="Typed (PEP 561)"></a>
   <a href="https://github.com/astral-sh/ty"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json" alt="Checked with ty"></a>
   <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Linted with Ruff"></a>
   <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json" alt="Managed with uv"></a>
@@ -1117,9 +1116,9 @@ README.md can't do. So this page replaces that part of README.md. -->
 <p>This Python package is brought to you by <a href="https://vaibhavkarve.github.io">Vaibhav Karve</a> and
 <a href="https://faculty.math.illinois.edu/~hirani/">Anil N. Hirani</a>, Department of Mathematics,
 University of Illinois at Urbana-Champaign.</p>
-<p><code>graphsat</code> recognizes graphs, hypergraphs, and multi-hypergraphs. The package implements local
-graph-rewriting, graph-satchecking, calculation of graph disjunctions, as well as checking of
-new reduction rules.</p>
+<p><code>graphsat</code> is a command-line program that searches for unsatisfiable graphs. It lists all
+graphs of a given size, finds the ones that are unsatisfiable, and makes them smaller with local
+graph-rewriting rules.</p>
 <p><strong>What is graph satisfiability?</strong> Take a Boolean formula in conjunctive normal form (a CNF).
 Make a vertex of each variable and an edge of each clause, and ignore the negations. The result
 is a graph, and many CNFs share the same graph. The graph is satisfiable if <em>every</em> CNF on it is
@@ -1131,45 +1130,35 @@ It removes a vertex <em>v</em> from a graph <em>g</em>, and what is left is sati
 graph next to it is the bowtie, one of the four minimal unsatisfiable simple graphs.</p>
 <p>The CNFs themselves come from <a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a>, which
 <code>graphsat</code> depends on. If you only need Boolean formulas, you only need <code>normal-form</code>.</p>
-<p>This package supports Python 3.11 and newer, and is publicly available under the
+<p><code>graphsat</code> needs Python 3.11 or newer, and is publicly available under the
 <a href="https://github.com/vaibhavkarve/graphsat/blob/main/LICENSE">GNU General Public License, version 3 or (at your option) any later version</a>
 (GPL-3.0-or-later). We wrote it in a functional style with docstrings and property-based tests,
 with the goal of reproducible computational research.</p>
-<h2 id="installation-and-usage">Installation and usage</h2>
-<p>To get started on using this package,</p>
-<ol>
-<li>Install Python 3.11 or higher.</li>
-<li><code>python3 -m pip install graphsat</code></li>
-<li>Use it in a Python script (or interactive REPL) as follows.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">normal_form.cnf</span><span class="w"> </span><span class="kn">import</span> <span class="n">cnf</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.mhgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhgraph</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">mhgraph_from_cnf</span><span class="p">,</span> <span class="n">mhgraph_pysat_satcheck</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># The graph of the CNF (a ∨ b) ∧ (¬b ∨ c).</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">mhgraph_from_cnf</span><span class="p">(</span><span class="n">cnf</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])))</span>  <span class="c1"># prints: (1, 2)¹,(2, 3)¹</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># A graph is satisfiable if every CNF on it is satisfiable.</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">triangle</span><span class="p">:</span> <span class="n">MHGraph</span> <span class="o">=</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">k4</span><span class="p">:</span> <span class="n">MHGraph</span> <span class="o">=</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">mhgraph_pysat_satcheck</span><span class="p">(</span><span class="n">triangle</span><span class="p">))</span>  <span class="c1"># prints: True</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">mhgraph_pysat_satcheck</span><span class="p">(</span><span class="n">k4</span><span class="p">))</span>  <span class="c1"># prints: False</span>
+<h2 id="run-it">Run it</h2>
+<p>With <a href="https://docs.astral.sh/uv/">uv</a> you can run <code>graphsat</code> without installing it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uvx<span class="w"> </span>graphsat<span class="w"> </span>--help
 </code></pre></div>
-<p>The small raised numbers are multiplicities: how many times each edge occurs.</p>
-<p><code>translation.mhgraph_minisat_satcheck</code> also needs the <code>minisat</code> executable on your <code>PATH</code> (for
-example, <code>sudo apt-get install minisat</code> or <code>brew install minisat</code>).</p>
+<p>To install the command, run <code>uv tool install graphsat</code> (or <code>pipx install graphsat</code>).</p>
+<p>A search also needs <a href="https://pallini.di.uniroma1.it/">nauty</a>, a program that lists graphs
+(<code>sudo apt-get install nauty</code> or <code>brew install nauty</code>). This searches the graphs with 5 vertices
+and 3 to 7 edges, where an edge has 2 or 3 vertices and occurs once:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>graphsat<span class="w"> </span>all<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">8</span><span class="w"> </span>Mixed<span class="w"> </span>Uni
+</code></pre></div>
+<p>The results go to <code>data/5_3_8_Mixed_Uni/</code>, inside the folder where you run the command. The
+<a href="https://vaibhavkarve.github.io/graphsat/search/">searching page</a> explains the arguments, the
+other commands and the files.</p>
 <h2 id="documentation">Documentation</h2>
 <ul>
-<li><a href="https://vaibhavkarve.github.io/graphsat/user-guide/">User guide</a>: build graphs, translate them
-  to CNFs and back, check whether they are satisfiable, and rewrite them.</li>
-<li><a href="https://vaibhavkarve.github.io/graphsat/theory/">Theory</a>: what graph satisfiability means, which
-  small graphs are unsatisfiable, and why the rewriting rules are safe.</li>
 <li><a href="https://vaibhavkarve.github.io/graphsat/search/">Searching</a>: find all unsatisfiable graphs of a
   given size with the <code>graphsat</code> command.</li>
+<li><a href="https://vaibhavkarve.github.io/graphsat/theory/">Theory</a>: what graph satisfiability means, which
+  small graphs are unsatisfiable, and why the rewriting rules are safe.</li>
+<li><a href="https://vaibhavkarve.github.io/graphsat/user-guide/">Python guide</a>: the functions behind the
+  command, for scripts and the REPL.</li>
 <li><a href="https://vaibhavkarve.github.io/graphsat/changelog/">Changelog</a>: what changed in each version.</li>
 </ul>
 <h2 id="overview-of-modules">Overview of modules</h2>
-<p>The package consists of the following modules.</p>
+<p>The program consists of the following modules.</p>
 <table>
 <thead>
 <tr>

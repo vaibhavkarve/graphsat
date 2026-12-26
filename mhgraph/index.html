@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.">
+        <meta name="description" content="A command-line program that searches for unsatisfiable graphs.">
       
       
       
@@ -289,14 +289,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../user-guide/" class="md-nav__link">
+      <a href="../search/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    User guide
+    Searching
   
 
     
@@ -343,14 +343,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../search/" class="md-nav__link">
+      <a href="../user-guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Searching
+    Python guide
   
 
     
@@ -1634,7 +1634,7 @@
 
   <h1>mhgraph</h1>
 
-<p><a href="../user-guide/#build-graphs">Build graphs</a> in the user guide shows how to use this module, and
+<p><a href="../user-guide/#build-graphs">Build graphs</a> in the Python guide shows how to use this module, and
 <a href="../theory/#multi-hypergraphs">Theory</a> explains the terms.</p>
 
 
@@ -1742,7 +1742,7 @@ once, and on the HEdge never changing.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+                <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.CompactHEdge--source--__codelineno-0-50">50</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge--source--__codelineno-0-51">51</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge--source--__codelineno-0-52">52</a></span>
@@ -1833,7 +1833,7 @@ once, and on the HEdge never changing.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__eq__--source--__codelineno-0-66">66</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__eq__--source--__codelineno-0-67">67</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__eq__--source--__codelineno-0-68">68</a></span>
@@ -1866,7 +1866,7 @@ once, and on the HEdge never changing.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__hash__--source--__codelineno-0-60">60</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__hash__--source--__codelineno-0-61">61</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__hash__--source--__codelineno-0-62">62</a></span>
@@ -1899,7 +1899,7 @@ once, and on the HEdge never changing.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__repr__--source--__codelineno-0-72">72</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__repr__--source--__codelineno-0-73">73</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__repr__--source--__codelineno-0-74">74</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.mhgraph.CompactHEdge.__repr__--source--__codelineno-0-72" name="graphsat.mhgraph.CompactHEdge.__repr__--source--__codelineno-0-72"></a><span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -1928,7 +1928,7 @@ once, and on the HEdge never changing.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__str__--source--__codelineno-0-76">76</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__str__--source--__codelineno-0-77">77</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.CompactHEdge.__str__--source--__codelineno-0-78">78</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.mhgraph.CompactHEdge.__str__--source--__codelineno-0-76" name="graphsat.mhgraph.CompactHEdge.__str__--source--__codelineno-0-76"></a><span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -1982,7 +1982,7 @@ rewrite tree.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+                <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.GraphNode--source--__codelineno-0-123">123</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode--source--__codelineno-0-124">124</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode--source--__codelineno-0-125">125</a></span>
@@ -2106,7 +2106,7 @@ rewrite tree.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.GraphNode.__init__--source--__codelineno-0-138">138</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode.__init__--source--__codelineno-0-139">139</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode.__init__--source--__codelineno-0-140">140</a></span>
@@ -2155,7 +2155,7 @@ rewrite tree.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.GraphNode.__repr__--source--__codelineno-0-163">163</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode.__repr__--source--__codelineno-0-164">164</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode.__repr__--source--__codelineno-0-165">165</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.mhgraph.GraphNode.__repr__--source--__codelineno-0-163" name="graphsat.mhgraph.GraphNode.__repr__--source--__codelineno-0-163"></a><span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -2184,7 +2184,7 @@ rewrite tree.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.GraphNode.__str__--source--__codelineno-0-152">152</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode.__str__--source--__codelineno-0-153">153</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.GraphNode.__str__--source--__codelineno-0-154">154</a></span>
@@ -2250,7 +2250,7 @@ rewrite tree.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+                <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.HGraph--source--__codelineno-0-81">81</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.HGraph--source--__codelineno-0-82">82</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.mhgraph.HGraph--source--__codelineno-0-81" name="graphsat.mhgraph.HGraph--source--__codelineno-0-81"></a><span class="k">class</span><span class="w"> </span><span class="nc">HGraph</span><span class="p">(</span><span class="nb">frozenset</span><span class="p">[</span><span class="n">HEdge</span><span class="p">]):</span>
 <a id="graphsat.mhgraph.HGraph--source--__codelineno-0-82" name="graphsat.mhgraph.HGraph--source--__codelineno-0-82"></a><span class="w">    </span><span class="sd">"""`HGraph` is a subclass of `frozenset[HEdge]`: a MHGraph without multiplicities."""</span>
@@ -2289,7 +2289,7 @@ rewrite tree.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+                <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.MHGraph--source--__codelineno-0-85"> 85</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.MHGraph--source--__codelineno-0-86"> 86</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.MHGraph--source--__codelineno-0-87"> 87</a></span>
@@ -2394,7 +2394,7 @@ rewrite tree.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.MHGraph.__repr__--source--__codelineno-0-91"> 91</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.MHGraph.__repr__--source--__codelineno-0-92"> 92</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.MHGraph.__repr__--source--__codelineno-0-93"> 93</a></span>
@@ -2469,7 +2469,7 @@ rewrite tree.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.MHGraph.__str__--source--__codelineno-0-118">118</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.MHGraph.__str__--source--__codelineno-0-119">119</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.MHGraph.__str__--source--__codelineno-0-120">120</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.mhgraph.MHGraph.__str__--source--__codelineno-0-118" name="graphsat.mhgraph.MHGraph.__str__--source--__codelineno-0-118"></a><span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -2508,7 +2508,7 @@ rewrite tree.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.degree--source--__codelineno-0-262">262</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.degree--source--__codelineno-0-263">263</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.degree--source--__codelineno-0-264">264</a></span>
@@ -2634,7 +2634,7 @@ simple graph.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.graph_from_mhgraph--source--__codelineno-0-332">332</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.graph_from_mhgraph--source--__codelineno-0-333">333</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.graph_from_mhgraph--source--__codelineno-0-334">334</a></span>
@@ -2786,7 +2786,7 @@ simple graph.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.graph_union--source--__codelineno-0-312">312</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.graph_union--source--__codelineno-0-313">313</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.graph_union--source--__codelineno-0-314">314</a></span>
@@ -2949,7 +2949,7 @@ set, or frozenset) of Vertices.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.hedge--source--__codelineno-0-172">172</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.hedge--source--__codelineno-0-173">173</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.hedge--source--__codelineno-0-174">174</a></span>
@@ -3110,7 +3110,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.hgraph--source--__codelineno-0-197">197</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.hgraph--source--__codelineno-0-198">198</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.hgraph--source--__codelineno-0-199">199</a></span>
@@ -3239,7 +3239,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.hgraph_from_mhgraph--source--__codelineno-0-357">357</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.hgraph_from_mhgraph--source--__codelineno-0-358">358</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.hgraph_from_mhgraph--source--__codelineno-0-359">359</a></span>
@@ -3289,7 +3289,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.link--source--__codelineno-0-294">294</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.link--source--__codelineno-0-295">295</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.link--source--__codelineno-0-296">296</a></span>
@@ -3451,7 +3451,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.mhgraph--source--__codelineno-0-220">220</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.mhgraph--source--__codelineno-0-221">221</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.mhgraph--source--__codelineno-0-222">222</a></span>
@@ -3601,7 +3601,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.mhgraph_from_graph--source--__codelineno-0-371">371</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.mhgraph_from_graph--source--__codelineno-0-372">372</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.mhgraph_from_graph--source--__codelineno-0-373">373</a></span>
@@ -3652,7 +3652,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.pick_max_degree_vertex--source--__codelineno-0-270">270</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.pick_max_degree_vertex--source--__codelineno-0-271">271</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.pick_max_degree_vertex--source--__codelineno-0-272">272</a></span>
@@ -3687,7 +3687,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.pick_min_degree_vertex--source--__codelineno-0-278">278</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.pick_min_degree_vertex--source--__codelineno-0-279">279</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.pick_min_degree_vertex--source--__codelineno-0-280">280</a></span>
@@ -3724,7 +3724,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.sphr--source--__codelineno-0-307">307</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.sphr--source--__codelineno-0-308">308</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.sphr--source--__codelineno-0-309">309</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.mhgraph.sphr--source--__codelineno-0-307" name="graphsat.mhgraph.sphr--source--__codelineno-0-307"></a><span class="k">def</span><span class="w"> </span><span class="nf">sphr</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">vertex_instance</span><span class="p">:</span> <span class="n">Vertex</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">HEdge</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
@@ -3755,7 +3755,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.star--source--__codelineno-0-286">286</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.star--source--__codelineno-0-287">287</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.star--source--__codelineno-0-288">288</a></span>
@@ -3790,7 +3790,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/mhgraph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/mhgraph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.mhgraph.vertices--source--__codelineno-0-257">257</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.vertices--source--__codelineno-0-258">258</a></span>
 <span class="normal"><a href="#graphsat.mhgraph.vertices--source--__codelineno-0-259">259</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.mhgraph.vertices--source--__codelineno-0-257" name="graphsat.mhgraph.vertices--source--__codelineno-0-257"></a><span class="k">def</span><span class="w"> </span><span class="nf">vertices</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">HGraph</span> <span class="o">|</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">frozenset</span><span class="p">[</span><span class="n">Vertex</span><span class="p">]:</span>
@@ -3829,7 +3829,7 @@ This function is idempotent.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 00:52:21 UTC">December 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 14:27:17 UTC">December 26, 2026</span>
   </span>
 
     

@@ -6,17 +6,17 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.">
+        <meta name="description" content="A command-line program that searches for unsatisfiable graphs.">
       
       
       
         <link rel="canonical" href="https://vaibhavkarve.github.io/graphsat/user-guide/">
       
       
-        <link rel="prev" href="..">
+        <link rel="prev" href="../theory/">
       
       
-        <link rel="next" href="../theory/">
+        <link rel="next" href="../performance/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>User guide - graphsat</title>
+        <title>Python guide - graphsat</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#user-guide" class="md-skip">
+        <a href="#python-guide" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              User guide
+              Python guide
             
           </span>
         </div>
@@ -286,6 +286,60 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Searching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -305,7 +359,7 @@
   <span class="md-ellipsis">
     
   
-    User guide
+    Python guide
   
 
     
@@ -323,7 +377,7 @@
   <span class="md-ellipsis">
     
   
-    User guide
+    Python guide
   
 
     
@@ -429,60 +483,6 @@
   
 </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../theory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Theory
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Searching
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1084,13 +1084,13 @@
   
 
 
-<h1 id="user-guide">User guide</h1>
-<p>This guide shows how to install graphsat, and how to build graphs, translate them to CNFs and back,
-check whether they are satisfiable, and rewrite them. For the ideas behind it, see
-<a href="../theory/">Theory</a>.</p>
+<h1 id="python-guide">Python guide</h1>
+<p>graphsat is mostly run as a <a href="../search/">command</a>. Its functions also work from Python. This guide
+shows how to build graphs, translate them to CNFs and back, check whether they are satisfiable, and
+rewrite them. For the ideas behind it, see <a href="../theory/">Theory</a>.</p>
 <h2 id="install">Install</h2>
 <p>graphsat needs Python 3.11 or newer.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>graphsat
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>graphsat<span class="w">  </span><span class="c1"># or, in a uv project: uv add graphsat</span>
 </code></pre></div>
 <p>This also installs <a href="https://vaibhavkarve.github.io/normal-form/">normal-form</a>, which provides the CNFs.
 <a class="autorefs autorefs-internal" title="mhgraph_minisat_satcheck" href="../translation/#graphsat.translation.mhgraph_minisat_satcheck"><code>mhgraph_minisat_satcheck</code></a> also needs the <code>minisat</code>
@@ -1282,7 +1282,7 @@ for one graph inside another. Both return a pair: the answer, and the renaming o
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 03:18:03 UTC">December 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 14:27:17 UTC">December 26, 2026</span>
   </span>
 
     

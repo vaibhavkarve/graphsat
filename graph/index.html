@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.">
+        <meta name="description" content="A command-line program that searches for unsatisfiable graphs.">
       
       
       
@@ -289,14 +289,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../user-guide/" class="md-nav__link">
+      <a href="../search/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    User guide
+    Searching
   
 
     
@@ -343,14 +343,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../search/" class="md-nav__link">
+      <a href="../user-guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Searching
+    Python guide
   
 
     
@@ -1148,7 +1148,7 @@
 
   <h1>graph</h1>
 
-<p><a href="../user-guide/#build-graphs">Build graphs</a> in the user guide shows how to use this module.</p>
+<p><a href="../user-guide/#build-graphs">Build graphs</a> in the Python guide shows how to use this module.</p>
 
 
 <div class="doc doc-object doc-module">
@@ -1246,7 +1246,7 @@ with the following properties:</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>graphsat/graph.py</code></summary>
+                <summary>Source code in <code>src/graphsat/graph.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-26">26</a></span>
 <span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-27">27</a></span>
 <span class="normal"><a href="#graphsat.graph.Graph--source--__codelineno-0-28">28</a></span>
@@ -1305,7 +1305,7 @@ with the following properties:</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-32">32</a></span>
 <span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-33">33</a></span>
 <span class="normal"><a href="#graphsat.graph.Graph.__repr__--source--__codelineno-0-34">34</a></span>
@@ -1451,7 +1451,7 @@ frozenset) (of size one or two) of Vertices.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-76"> 76</a></span>
 <span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-77"> 77</a></span>
 <span class="normal"><a href="#graphsat.graph.edge--source--__codelineno-0-78"> 78</a></span>
@@ -1619,7 +1619,7 @@ one or two) of Vertices.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-104">104</a></span>
 <span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-105">105</a></span>
 <span class="normal"><a href="#graphsat.graph.graph--source--__codelineno-0-106">106</a></span>
@@ -1774,7 +1774,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-55">55</a></span>
 <span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-56">56</a></span>
 <span class="normal"><a href="#graphsat.graph.vertex--source--__codelineno-0-57">57</a></span>
@@ -1894,7 +1894,7 @@ This function is idempotent.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-134">134</a></span>
 <span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-135">135</a></span>
 <span class="normal"><a href="#graphsat.graph.vertices--source--__codelineno-0-136">136</a></span>
@@ -1949,7 +1949,7 @@ This function is idempotent.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 00:52:21 UTC">December 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 14:27:17 UTC">December 26, 2026</span>
   </span>
 
     

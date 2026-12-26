@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.">
+        <meta name="description" content="A command-line program that searches for unsatisfiable graphs.">
       
       
       
@@ -289,14 +289,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../user-guide/" class="md-nav__link">
+      <a href="../search/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    User guide
+    Searching
   
 
     
@@ -343,14 +343,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../search/" class="md-nav__link">
+      <a href="../user-guide/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Searching
+    Python guide
   
 
     
@@ -1227,7 +1227,7 @@
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph_collapse.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-74">74</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-75">75</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.create_grouping--source--__codelineno-0-76">76</a></span>
@@ -1328,7 +1328,7 @@
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph_collapse.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-56">56</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-57">57</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.group_set_cnf_by_mhgraph--source--__codelineno-0-58">58</a></span>
@@ -1385,7 +1385,7 @@
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph_collapse.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-47">47</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-48">48</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.group_trivial_cnf--source--__codelineno-0-49">49</a></span>
@@ -1425,7 +1425,7 @@
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph_collapse.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-102">102</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-103">103</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.grouping_table--source--__codelineno-0-104">104</a></span>
@@ -1567,7 +1567,7 @@
 </details>
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph_collapse.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-27">27</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-28">28</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.missing_cnf--source--__codelineno-0-29">29</a></span>
@@ -1626,7 +1626,7 @@
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>graphsat/graph_collapse.py</code></summary>
+              <summary>Source code in <code>src/graphsat/graph_collapse.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-115">115</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-116">116</a></span>
 <span class="normal"><a href="#graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-117">117</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-115" name="graphsat.graph_collapse.print_grouping_table--source--__codelineno-0-115"></a><span class="k">def</span><span class="w"> </span><span class="nf">print_grouping_table</span><span class="p">(</span><span class="n">cnf_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="n">cnf</span><span class="o">.</span><span class="n">Cnf</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

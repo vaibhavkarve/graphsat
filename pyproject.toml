@@ -76,10 +76,15 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["tests", "benchmarks"]
 filterwarnings = ["error"]
-# Every test run, local or CI, measures line and branch coverage of the library
-# and fails below 100%. Pass `--no-cov` to run a subset of tests without it.
+# Every test run, local or CI, measures line and branch coverage of all Python code
+# in the repository, the tests included, and fails below 100%. Pass `--no-cov` to run
+# a subset of tests without it.
 # Each benchmark runs once, as a test. `just bench` times them instead.
-addopts = "--benchmark-disable --cov=graphsat --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under=100"
+addopts = "--benchmark-disable --cov --cov-report=term-missing:skip-covered --cov-fail-under=100"
+
+[tool.coverage.run]
+branch = true
+source = ["."]
 
 [tool.coverage.report]
 exclude_also = ['if __name__ == "__main__":']

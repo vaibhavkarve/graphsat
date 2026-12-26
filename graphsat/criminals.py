@@ -11,7 +11,7 @@ A search starts from a list of [suspects][graphsat.suspects].
 import multiprocessing as mp
 from collections.abc import Collection, Iterable, Iterator
 from multiprocessing.pool import Pool
-from typing import Literal, TypeAlias
+from typing import Literal, NamedTuple, TypeAlias, cast
 
 import more_itertools as mit
 from loguru import logger
@@ -19,7 +19,7 @@ from tqdm import tqdm
 
 from graphsat.graph_rewrite import decompose
 from graphsat.mhgraph import MHGraph, mhgraph
-from graphsat.morphism import subgraph_search, unique_upto_isom
+from graphsat.morphism import Morphism, subgraph_search, unique_upto_isom
 from graphsat.operations import make_tree
 
 Status: TypeAlias = Literal["unsat-subgraph", "sat", "criminal"]
@@ -35,6 +35,17 @@ A graph that contains one of them is not a new criminal.
 """
 
 
+class UnsatSubgraph(NamedTuple):
+    """A known criminal that is a subgraph of a suspect, and where it is.
+
+    The `translation` of the `morphism` maps the vertices of the `criminal` to vertices of the
+    suspect.
+    """
+
+    criminal: MHGraph
+    morphism: Morphism
+
+
 def silence_rewrites() -> None:
     """Stop logging every step of a rewrite."""
     for module in ("graph_rewrite", "morphism", "translation"):
@@ -47,9 +58,22 @@ def worker_pool() -> Pool:
     return mp.Pool(initializer=silence_rewrites)
 
 
-def has_unsat_subgraph(suspect: MHGraph, criminals: Iterable[MHGraph]) -> bool:
-    """Return True if one of the criminals is a subgraph of the suspect."""
-    return any(subgraph_search(c, suspect, return_all=False)[0] for c in criminals)
+def has_unsat_subgraph(suspect: MHGraph, criminals: Iterable[MHGraph]) -> UnsatSubgraph | None:
+    """Find a criminal that is a subgraph of the suspect.
+
+    Returns:
+        The first such criminal, with a Morphism that shows where it is in the suspect. Return
+        `None` if none of the criminals is a subgraph. Only `None` is falsy, so the result also
+        works as a condition.
+    """
+    for criminal in criminals:
+        # With return_all=False, a subgraph comes with a single Morphism.
+        morphism: Morphism | None = cast(
+            Morphism | None, subgraph_search(criminal, suspect, return_all=False)[1]
+        )
+        if morphism is not None:
+            return UnsatSubgraph(criminal, morphism)
+    return None
 
 
 def criminal_status(suspect: MHGraph) -> Status:

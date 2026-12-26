@@ -47,9 +47,14 @@ new reduction rules.
 
 **What is graph satisfiability?** Take a Boolean formula in conjunctive normal form (a CNF).
 Make a vertex of each variable and an edge of each clause, and ignore the negations. The result
-is a graph, and many CNFs share the same graph. The banner calls this map π, so π⁻¹(G) is the set
-of all CNFs on a graph G. The graph is satisfiable if *every* CNF on it is satisfiable.
-The [theory page](https://vaibhavkarve.github.io/graphsat/theory/) explains this with pictures.
+is a graph, and many CNFs share the same graph. The graph is satisfiable if *every* CNF on it is
+satisfiable. The [theory page](https://vaibhavkarve.github.io/graphsat/theory/) explains this with
+pictures.
+
+**What is the equation in the banner?** It is the
+[local rewriting theorem](https://vaibhavkarve.github.io/graphsat/theory/#splitting-at-a-vertex).
+It removes a vertex *v* from a graph *g*, and what is left is satisfiable exactly if *g* is. The
+graph next to it is the bowtie, one of the smallest unsatisfiable graphs.
 
 The CNFs themselves come from [normal-form](https://vaibhavkarve.github.io/normal-form/), which
 `graphsat` depends on. If you only need Boolean formulas, you only need `normal-form`.

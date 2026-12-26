@@ -21,7 +21,7 @@ def satg(arg: bool | MHGraph | SatSxpr[bool | MHGraph]) -> bool:  # noqa: FBT001
         case bool():
             return arg
         case MHGraph():
-            return translation.mhgraph_pysat_satcheck(arg)
+            return bool(translation.mhgraph_pysat_satcheck(arg))
         case SatSxpr():
             return satg(arg.reduce())
         case _ as unreachable:

@@ -5,6 +5,15 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- The sat-checks `mhgraph_pysat_satcheck`, `mhgraph_minisat_satcheck` and
+  `mhgraph_bruteforce_satcheck` now return evidence instead of `True` or `False`. A satisfiable
+  graph gives a `SatMHGraph`. An unsatisfiable one gives an `UnsatMHGraph`, which holds a CNF on
+  the graph that no assignment satisfies, or an `OversaturatedMHGraph`, which names the edge that
+  occurs too often. They count as true and false as before, but no longer compare equal to `True`
+  or `False`. Use `bool(result)` for that.
+
 ## 0.3.1 (2026-12-26)
 
 ### Added

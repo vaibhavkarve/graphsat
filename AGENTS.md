@@ -81,8 +81,10 @@ whatever makes it.
 ## Tests
 
 - Test public behaviour and invariants.
-- 100% line and branch coverage of `graphsat/` is enforced on every run. New code needs a
-  test for every branch. The tests also run each benchmark once, without timing it.
+- 100% line and branch coverage is enforced on every run, for all Python code in the
+  repository: the package, the scripts, the benchmarks, the docs' figures and the tests
+  themselves. New code needs a test for every branch. The tests also run each benchmark once,
+  without timing it.
 - Tests never write to `data/`. Pass a temporary folder instead: `main(["--data", str(tmp_path), ...])`.
   The `threads` fixture lets coverage see what a process pool runs.
 - Consider a [Hypothesis](https://hypothesis.readthedocs.io/) property first

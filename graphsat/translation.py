@@ -52,6 +52,7 @@ from graphsat.mhgraph import (
     MHGraph,
     degree,
     graph_union,
+    hedge,
     link,
     mhgraph,
     pick_min_degree_vertex,
@@ -254,7 +255,7 @@ def has_double_loop(mhg: MHGraph) -> graph.Vertex | None:
     is truthy exactly when mhg has a double loop.
 
     """
-    return next((v for v in vertices(mhg) if mhg.get(frozenset([v]), 0) >= 2), None)
+    return next((v for v in vertices(mhg) if mhg.get(hedge([v]), 0) >= 2), None)
 
 
 def supports_single_loop(mhg: MHGraph) -> bool | graph.Vertex:
@@ -264,7 +265,7 @@ def supports_single_loop(mhg: MHGraph) -> bool | graph.Vertex:
 
     """
     loops: list[graph.Vertex]
-    loops = [vertex for vertex in vertices(mhg) if frozenset([vertex]) in mhg]
+    loops = [vertex for vertex in vertices(mhg) if hedge([vertex]) in mhg]
     logger.trace(f"{loops = }")
     return loops[0] if loops else False
 

@@ -111,7 +111,7 @@ The package consists of the following modules.
 | **Modules that act only on graphs** | |
 | [`graph.py`](https://vaibhavkarve.github.io/graphsat/graph/) | Constructors and functions for simple graphs |
 | [`mhgraph.py`](https://vaibhavkarve.github.io/graphsat/mhgraph/) | Constructors and functions for Loopless-Multi-Hyper-Graphs |
-| [`morphism.py`](https://vaibhavkarve.github.io/graphsat/morphism/) | Constructors and functions for Graph and MHGraph morphisms |
+| [`morphism.py`](https://vaibhavkarve.github.io/graphsat/morphism/) | Searches for subgraphs and isomorphisms of MHGraphs |
 | **Modules concerning GraphSAT** | |
 | [`translation.py`](https://vaibhavkarve.github.io/graphsat/translation/) | Functions for translating between Cnfs and MHGraphs, and for sat-checking MHGraphs |
 | [`sxpr.py`](https://vaibhavkarve.github.io/graphsat/sxpr/) | Functions for working with s-expressions |
@@ -141,9 +141,9 @@ Currently, `graphsat` implements the following algorithms.
 - For satisfiability of graphs, it contains a bruteforce algorithm, an implementation that uses
   the open-source sat-solver [PySAT](https://pysathq.github.io/), and an implementation using the
   [MiniSat](http://minisat.se/) solver.
-- Additionally, for graph theory, the library also implements vertex maps, vertex degree,
-  morphisms, subgraph search, and isomorphism search. This allows us to encode local rewriting
-  rules as well as parallelized searching for forbidden structures.
+- The graphs, the maps between them, and the searches for subgraphs and isomorphisms come from
+  [multihypergraph](https://vaibhavkarve.github.io/multihypergraph/). On top of these, `graphsat`
+  encodes local rewriting rules, and searches in parallel for forbidden structures.
 - Finally, `graphsat` has a tree-based recursive reduction algorithm that uses known local-rewrite
   rules, as well as algorithms for checking satisfiability invariance of proposed reduction rules.
 

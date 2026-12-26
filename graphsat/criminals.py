@@ -38,8 +38,7 @@ A graph that contains one of them is not a new criminal.
 class UnsatSubgraph(NamedTuple):
     """A known criminal that is a subgraph of a suspect, and where it is.
 
-    The `translation` of the `morphism` maps the vertices of the `criminal` to vertices of the
-    suspect.
+    The `morphism` maps the vertices of the `criminal` to vertices of the suspect.
     """
 
     criminal: MHGraph
@@ -68,8 +67,9 @@ def has_unsat_subgraph(suspect: MHGraph, criminals: Iterable[MHGraph]) -> UnsatS
     """
     for criminal in criminals:
         # With return_all=False, a subgraph comes with a single Morphism.
-        morphism: Morphism | None = cast(
-            Morphism | None, subgraph_search(criminal, suspect, return_all=False)[1]
+        morphism: Morphism[int] | None = cast(
+            "Morphism[int] | None",
+            subgraph_search(criminal, suspect, return_all=False)[1],
         )
         if morphism is not None:
             return UnsatSubgraph(criminal, morphism)

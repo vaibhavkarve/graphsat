@@ -688,13 +688,14 @@ wheels = [
 
 [[package]]
 name = "graphsat"
-version = "0.2.9"
+version = "0.3.0"
 source = { editable = "." }
 default-groups = ["dev", "docs"]
 dependencies = [
     { name = "anytree" },
     { name = "loguru" },
     { name = "more-itertools" },
+    { name = "multihypergraph" },
     { name = "multipledispatch" },
     { name = "normal-form" },
     { name = "tabulate" },
@@ -725,6 +726,7 @@ requires-dist = [
     { name = "anytree", specifier = ">=2.8,<3" },
     { name = "loguru", specifier = ">=0.7,<0.9" },
     { name = "more-itertools", specifier = ">=8.14" },
+    { name = "multihypergraph", specifier = ">=0.2,<0.3" },
     { name = "multipledispatch", specifier = ">=0.6,<2" },
     { name = "normal-form", specifier = ">=0.7,<0.8" },
     { name = "tabulate", specifier = ">=0.8.10,<0.11" },
@@ -1411,6 +1413,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/52/b8/c63995bebbb9ac9c059350e0fb8c82c2420c85aeca7d34e40aecf3df9281/more_itertools-11.2.1.tar.gz", hash = "sha256:cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63", size = 154133, upload-time = "2026-10-14T18:50:30.407Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/5d/57/3c4b1c6f2e0cc29ba023802458ea3d2a996f87085559e4a5f2192d549532/more_itertools-11.2.1-py3-none-any.whl", hash = "sha256:35a7377edd1dd6608dcb2cdf534ded55ea32d49448875ad042cd3f879fb1ded0", size = 74405, upload-time = "2026-10-14T18:50:29.116Z" },
+]
+
+[[package]]
+name = "multihypergraph"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/e2/2ac7ef956d40965d6ec397aee752d5f7532f28de38b9a354231af83fbb54/multihypergraph-0.2.0.tar.gz", hash = "sha256:b3bcfa2e30de64faf6e0dddab1b518804037b42f6ad1a0ed023b64ad85d10a64", size = 23924, upload-time = "2026-12-26T03:36:11.144Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/14/d2/3c6a0151adca1a14ae9fb5f997bf36be9c8e89db737f70946ff0cb2417da/multihypergraph-0.2.0-py3-none-any.whl", hash = "sha256:f460f0cf245d78d202bb6e4161ff2d5b9d6236ad5b0913504890cd483eb82d30", size = 22342, upload-time = "2026-12-26T03:36:10.08Z" },
 ]
 
 [[package]]

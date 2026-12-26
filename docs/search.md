@@ -86,7 +86,7 @@ graph:
 >>> from graphsat.criminals import KNOWN_CRIMINALS, UnsatSubgraph, has_unsat_subgraph
 >>> two_loops: MHGraph = mhgraph([[2], [2], [2, 3]])
 >>> found: UnsatSubgraph | None = has_unsat_subgraph(two_loops, KNOWN_CRIMINALS)
->>> print(found.criminal, found.morphism.translation)
+>>> print(found.criminal, found.morphism)
 (1)² {1: 2}
 
 ```

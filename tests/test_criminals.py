@@ -57,7 +57,7 @@ def test_has_unsat_subgraph_returns_the_first_match() -> None:
     found: UnsatSubgraph | None = has_unsat_subgraph(suspect, KNOWN_CRIMINALS)
     assert found is not None
     assert found.criminal == KNOWN_CRIMINALS[0]
-    assert found.morphism.translation == {1: 5}
+    assert found.morphism == {1: 5}
     assert has_unsat_subgraph(TRIANGLE, KNOWN_CRIMINALS) is None
 
 

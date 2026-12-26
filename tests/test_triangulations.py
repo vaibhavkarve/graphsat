@@ -11,7 +11,7 @@ from tests.conftest import is_satisfiable, small_mhgraphs
 def test_surfaces_have_no_boundary(name: str) -> None:
     # Each side of a triangle belongs to exactly two triangles.
     surface: MHGraph = SURFACES[name]
-    sides: MHGraph = mhgraph([triangle - {v} for triangle in surface for v in triangle])
+    sides: MHGraph = mhgraph([set(triangle) - {v} for triangle in surface for v in triangle])
     assert all(len(triangle) == 3 for triangle in surface)
     assert set(sides.values()) == {2}
 
@@ -22,7 +22,9 @@ def test_surfaces_have_no_boundary(name: str) -> None:
 )
 def test_euler_characteristic(name: str, characteristic: int) -> None:
     surface: MHGraph = SURFACES[name]
-    sides: set[frozenset[Vertex]] = {triangle - {v} for triangle in surface for v in triangle}
+    sides: set[frozenset[Vertex]] = {
+        frozenset(triangle) - {v} for triangle in surface for v in triangle
+    }
     assert len(vertices(surface)) - len(sides) + len(surface) == characteristic
 
 

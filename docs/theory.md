@@ -58,7 +58,9 @@ different negations. So the graphs of CNFs are more general than simple graphs. 
 </figure>
 
 graphsat calls a multi-hypergraph a [`MHGraph`][graphsat.mhgraph.MHGraph], and each of its edges a
-[`HEdge`][graphsat.mhgraph.HEdge]. It prints an edge with its multiplicity as a small raised number:
+`HEdge`. These are the `Graph` and `Edge` of
+[multihypergraph](https://vaibhavkarve.github.io/multihypergraph/) with integer vertices. graphsat
+prints an edge with its multiplicity as a small raised number:
 
 ```pycon
 >>> from graphsat.mhgraph import mhgraph

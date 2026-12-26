@@ -65,7 +65,7 @@ def take_out_shape(shape: Shape, mhg: MHGraph, *, colour: bool = False) -> Term 
         return None
     # With return_all=False, a subgraph comes with a single Morphism.
     copy: Morphism = cast(Morphism, found)
-    names: str = ", ".join(str(copy.translation[v]) for v in vertices(shape.mhg))
+    names: str = ", ".join(str(copy[v]) for v in vertices(shape.mhg))
     text: str = f"{shape.name}({names})"
     rest: Counter[HEdge] = mhg - graph_image(copy, shape.mhg)
     return Term(

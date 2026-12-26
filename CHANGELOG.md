@@ -16,6 +16,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 ### Changed
 
 - `graph_rewrite.decompose` no longer prints what it finds. It still logs it, at the level `TRACE`.
+- `criminals.has_unsat_subgraph` returns the known criminal it finds, and a morphism that shows where
+  it is in the graph, instead of `True`. It returns `None` instead of `False`.
 
 ## 0.2.3 (2026-12-26)
 

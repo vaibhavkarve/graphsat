@@ -22,7 +22,9 @@ def test_surfaces_have_no_boundary(name: str) -> None:
 )
 def test_euler_characteristic(name: str, characteristic: int) -> None:
     surface: MHGraph = SURFACES[name]
-    sides: set[frozenset[Vertex]] = {frozenset(triangle) - {v} for triangle in surface for v in triangle}
+    sides: set[frozenset[Vertex]] = {
+        frozenset(triangle) - {v} for triangle in surface for v in triangle
+    }
     assert len(vertices(surface)) - len(sides) + len(surface) == characteristic
 
 

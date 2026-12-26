@@ -20,6 +20,7 @@ MHGraph sat-solvers:
 import functools as ft
 import itertools as it
 import math
+from collections import Counter
 from collections.abc import Iterator
 from typing import cast
 
@@ -373,6 +374,39 @@ def mhgraph_pysat_satcheck(mhgraph_instance: MHGraph, *, randomize: bool = True)
         leave=False,
     )
     return all(cnf_pysat_satcheck(cnf) for cnf in progress_bar) if number else False
+
+
+def is_hyperbolic(cnf_instance: Cnf) -> bool:
+    """Return True if every Variable occurs positively about as often as negatively.
+
+    The two numbers may differ by at most one.
+    """
+    signs: Counter[Lit] = Counter()
+    for literal in it.chain.from_iterable(cnf_instance):
+        signs[absolute_value(literal)] += 1 if literal > 0 else -1
+    return all(abs(difference) <= 1 for difference in signs.values())
+
+
+def hyperbolic_cnfs_from_mhgraph(mhgraph_instance: MHGraph) -> Iterator[Cnf]:
+    """Return the Cnfs supported on a MHGraph that are hyperbolic (see `is_hyperbolic`).
+
+    These are the Cnfs that are most likely to be unsatisfiable.
+    """
+    return filter(is_hyperbolic, cnfs_from_mhgraph(mhgraph_instance))
+
+
+def mhgraph_hyperbolic_satcheck(mhgraph_instance: MHGraph) -> bool:
+    """Use the `pysat` library to check only the hyperbolic Cnfs of a MHGraph.
+
+    Args:
+        mhgraph_instance: a MHGraph.
+
+    Returns:
+        `False` if some hyperbolic Cnf is unsatisfiable. Then the MHGraph is unsatisfiable. If
+        this returns `True`, then the MHGraph may still have another unsatisfiable Cnf.
+
+    """
+    return all(map(cnf_pysat_satcheck, hyperbolic_cnfs_from_mhgraph(mhgraph_instance)))
 
 
 def mhgraph_minisat_satcheck(mhgraph_instance: MHGraph) -> bool:

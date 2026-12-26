@@ -182,7 +182,6 @@ def satcheck_partition(
 
     if not satcheck_entangled(cnfs_sphr, cnfs_hyp1, list(cnfs_hyp2)):
         logger.trace(f"{mhg_} is UNSAT, determined by satcheck_entangled()")
-        print(f"{mhg_} is UNSAT, determined by satcheck_entangled()")
         return False
     return True
 
@@ -223,7 +222,6 @@ def decompose_at_vertex(
         return False
 
     logger.trace(f"{mhg_} is SAT")
-    print(f"{mhg_} is SAT")
     return True
 
 

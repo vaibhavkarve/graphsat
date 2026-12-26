@@ -109,11 +109,6 @@ def layout(symbols: str, css: str = "") -> tuple[float, float, list[tuple[float,
     return size, x * size / 1000, placed
 
 
-def formula_width(symbols: str, css: str = "") -> float:
-    """Return the width of a formula, as `formula` draws it."""
-    return layout(symbols, css)[1]
-
-
 def formula(x: float, y: float, symbols: str, css: str = "", anchor: str = "middle") -> str:
     """Draw a formula that is centred vertically on ``y``, in TeX's font and spacing.
 
@@ -137,9 +132,8 @@ def formula(x: float, y: float, symbols: str, css: str = "", anchor: str = "midd
     )
 
 
-def chip(x: float, y: float, symbols: str, width: float = 0, css: str = "node") -> str:
+def chip(x: float, y: float, symbols: str, width: float, css: str = "node") -> str:
     """Draw a clause in a box centred on ``(x, y)``."""
-    width = width or formula_width(symbols) + 24
     return rect(x - width / 2, y - 16, width, 32, css) + formula(x, y, symbols)
 
 

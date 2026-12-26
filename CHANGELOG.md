@@ -11,6 +11,31 @@ This page lists the changes that matter to people who use graphsat. The format i
   is none, instead of `True` or `False`. Truth tests such as `if is_oversaturated(g):` work as
   before, but comparisons such as `is_oversaturated(g) == True` don't.
 
+## 0.2.6 (2026-12-26)
+
+### Changed
+
+- `criminals.has_unsat_subgraph` returns the known criminal it finds, and a morphism that shows where
+  it is in the graph, instead of `True`. It returns `None` instead of `False`.
+
+## 0.2.5 (2026-12-26)
+
+No changes to how the package behaves.
+
+## 0.2.4 (2026-12-26)
+
+### Added
+
+- The `graphsat` command, which finds all unsatisfiable graphs of a given size. See
+  [Searching](https://vaibhavkarve.github.io/graphsat/search/).
+- The modules behind it: `suspects`, `criminals`, `triangulations`, `shapes` and `dat_files`.
+- `translation.mhgraph_hyperbolic_satcheck`, which checks only the CNFs that are most likely to be
+  unsatisfiable.
+
+### Changed
+
+- `graph_rewrite.decompose` no longer prints what it finds. It still logs it, at the level `TRACE`.
+
 ## 0.2.3 (2026-12-26)
 
 No changes to how the package behaves.

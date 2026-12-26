@@ -34,7 +34,7 @@ typecheck:
 
 # Run tests on the oldest and newest supported Python versions, as CI does. Each
 # version gets its own throwaway environment, so the project's .venv is untouched.
-# Needs the `minisat` executable. Debug with: just test "-x --ff -v -s --pdb --no-cov"
+# Needs `minisat` and `nauty`. Debug with: just test "-x --ff -v -s --pdb --no-cov"
 test flags="-n auto":
     uv run --isolated --python 3.11 pytest {{ flags }}
     uv run --isolated --python 3.14 pytest {{ flags }}
@@ -104,7 +104,7 @@ _write_md:
       module=${file#graphsat/}
       module=${module%.py}
       page="docs/${module//\//_}.md"
-      if [ "$(basename -- "$module")" = "__init__" ] || [ -e "$page" ]; then
+      if [ "$(basename -- "$module")" = "__init__" ] || [ "$module" = "__main__" ] || [ -e "$page" ]; then
         continue
       fi
       echo "::: graphsat.${module//\//.}" > "$page"

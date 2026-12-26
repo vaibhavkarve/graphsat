@@ -72,17 +72,23 @@ nav:
     - Home: index.md
     - User guide: user-guide.md
     - Theory: theory.md
+    - Searching: search.md
     - Performance: performance.md
     - Changelog: changelog.md
     - API Reference:
+        - criminals: criminals.md
+        - dat_files: dat_files.md
         - graph: graph.md
         - graph_collapse: graph_collapse.md
         - graph_rewrite: graph_rewrite.md
         - mhgraph: mhgraph.md
         - morphism: morphism.md
         - operations: operations.md
+        - shapes: shapes.md
+        - suspects: suspects.md
         - sxpr: sxpr.md
         - translation: translation.md
+        - triangulations: triangulations.md
 
 # The script that draws the figures is not part of the site.
 exclude_docs: |

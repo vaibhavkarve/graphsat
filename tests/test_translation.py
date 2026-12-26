@@ -1,12 +1,12 @@
-#! /usr/bin/env python3.8
-
 from collections import Counter as counter
+from collections.abc import Callable
 
 import pytest
-from normal_form.cnf import Bool, clause, cnf, lit
+from hypothesis import given
+from normal_form.cnf import Bool, Cnf, clause, cnf, lit, tauto_reduce
 
 from graphsat.graph import vertex
-from graphsat.mhgraph import HEdge, MHGraph, hedge, mhgraph
+from graphsat.mhgraph import HEdge, MHGraph, degree, hedge, mhgraph, vertices
 from graphsat.translation import (
     clauses_from_hedge,
     cnfs_from_hedge,
@@ -17,7 +17,11 @@ from graphsat.translation import (
     mhgraph_from_cnf,
     mhgraph_minisat_satcheck,
     mhgraph_pysat_satcheck,
+    number_of_cnfs,
+    simplify_at_leaves_and_loops,
+    simplify_at_loops,
 )
+from tests.conftest import is_satisfiable, small_mhgraphs
 
 
 def test_literals_from_vertex() -> None:
@@ -77,9 +81,7 @@ def test_cnfs_from_hedge() -> None:
         cnf([[1, 2], [1, -2], [-1, 2], [-1, -2]])
     ]
 
-    with pytest.raises(
-        ValueError
-    ):  # zero multplicity. Raises ValueError when making CNFs.
+    with pytest.raises(ValueError):  # zero multplicity. Raises ValueError when making CNFs.
         list(cnfs_from_hedge(hedge({1, 2}), 0))
     assert not list(cnfs_from_hedge(hedge({1, 2}), 5))  # exceeds allowed multiplicity.
 
@@ -99,7 +101,7 @@ def test_cnfs_from_hedge() -> None:
     ],
 )
 def test_cnfs_from_mhgraph(
-    mhgraph_instance: MHGraph, hedge: HEdge, multiplicity: int
+    mhgraph_instance: list[list[int]], hedge: HEdge, multiplicity: int
 ) -> None:
     assert set(cnfs_from_mhgraph(mhgraph(mhgraph_instance))) == set(
         cnfs_from_hedge(hedge, multiplicity)
@@ -107,7 +109,7 @@ def test_cnfs_from_mhgraph(
 
 
 def test_mhgraph_bruteforce_satcheck() -> None:
-    satchecker = mhgraph_bruteforce_satcheck
+    satchecker: Callable[[MHGraph], bool] = mhgraph_bruteforce_satcheck
     assert satchecker(mhgraph([[1]]))
     assert not satchecker(mhgraph([[1], [1]]))
     assert satchecker(mhgraph([[1, 2]]))
@@ -118,15 +120,8 @@ def test_mhgraph_bruteforce_satcheck() -> None:
     # K4 is unsat.
     assert not satchecker(mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]))
 
-    # The following tests take longer and can be uncommented if we still wish to check them.
     # Butterfly is unsat
     assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [2, 4], [2, 5], [4, 5]]))
-    # Bowtie is unsat
-    # assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [2, 4], [4, 5], [4, 6],
-    #                                       [5, 6]]))
-    # 3-Book is unsat
-    # assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [1, 4], [2, 4], [1, 5],
-    #                                       [2, 5]]))
 
     assert not satchecker(mhgraph([[1, 2], [1, 2], [1, 2], [1, 3], [2, 3]]))
     assert not satchecker(mhgraph([[1, 2], [1, 2], [2, 3], [2, 3]]))
@@ -138,7 +133,7 @@ def test_mhgraph_bruteforce_satcheck() -> None:
 
 
 def test_mhgraph_pysat_satcheck() -> None:
-    satchecker = mhgraph_pysat_satcheck
+    satchecker: Callable[[MHGraph], bool] = mhgraph_pysat_satcheck
     assert satchecker(mhgraph([[1]]))
     assert not satchecker(mhgraph([[1]] * 2))
     assert not satchecker(mhgraph([[1]] * 3))
@@ -157,13 +152,9 @@ def test_mhgraph_pysat_satcheck() -> None:
     # Butterfly is unsat
     assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [2, 4], [2, 5], [4, 5]]))
     # Bowtie is unsat
-    assert not satchecker(
-        mhgraph([[1, 2], [1, 3], [2, 3], [2, 4], [4, 5], [4, 6], [5, 6]])
-    )
+    assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [2, 4], [4, 5], [4, 6], [5, 6]]))
     # 3-Book is unsat
-    assert not satchecker(
-        mhgraph([[1, 2], [1, 3], [2, 3], [1, 4], [2, 4], [1, 5], [2, 5]])
-    )
+    assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [1, 4], [2, 4], [1, 5], [2, 5]]))
 
     assert not satchecker(mhgraph([[1, 2], [1, 2], [1, 2], [1, 3], [2, 3]]))
     assert not satchecker(mhgraph([[1, 2], [1, 2], [2, 3], [2, 3]]))
@@ -174,36 +165,14 @@ def test_mhgraph_pysat_satcheck() -> None:
     assert not satchecker(mhgraph(counter({frozenset({1, 2, 3}): 8})))
 
 
-@pytest.mark.xfail(reason="This spawns subprocesses which eat up memory.")
 def test_mhgraph_minisat_satcheck() -> None:
-    satchecker = mhgraph_minisat_satcheck
+    # Each Cnf starts a process, so these are small graphs.
     assert mhgraph_minisat_satcheck(mhgraph([[1]]))
-    assert not satchecker(mhgraph([[1], [1]]))
-    assert satchecker(mhgraph([[1, 2]]))
-    assert satchecker(mhgraph([[1, 2], [1, 2]]))
-    assert satchecker(mhgraph([[1, 2], [1, 2], [1, 2]]))
-    assert not satchecker(mhgraph([[1, 2], [1, 2], [1, 2], [1, 2]]))
-
-    # K4 is unsat.
-    assert not satchecker(mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]))
-
-    # The following tests take longer and can be uncommented if we still wish to check them.
-    # Butterfly is unsat
-    assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [2, 4], [2, 5], [4, 5]]))
-    # Bowtie is unsat
-    # assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [2, 4], [4, 5], [4, 6],
-    #                                       [5, 6]]))
-    # 3-Book is unsat
-    # assert not satchecker(mhgraph([[1, 2], [1, 3], [2, 3], [1, 4], [2, 4], [1, 5],
-    #                                       [2, 5]]))
-
-    assert not satchecker(mhgraph([[1, 2], [1, 2], [1, 2], [1, 3], [2, 3]]))
-    assert not satchecker(mhgraph([[1, 2], [1, 2], [2, 3], [2, 3]]))
-    assert not satchecker(mhgraph([[1, 2], [1, 2], [2, 3], [2, 4], [3, 4]]))
-    assert not satchecker(mhgraph([[1, 2], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4]]))
-
-    assert satchecker(mhgraph([[1, 2, 3]]))
-    assert not satchecker(mhgraph(counter({frozenset({1, 2, 3}): 8})))
+    assert not mhgraph_minisat_satcheck(mhgraph([[1], [1]]))
+    assert not mhgraph_minisat_satcheck(mhgraph([[1], [1], [1]]))
+    assert mhgraph_minisat_satcheck(mhgraph([[1, 2], [1, 2], [1, 2]]))
+    assert not mhgraph_minisat_satcheck(mhgraph([[1, 2], [1, 2], [1, 2], [1, 2]]))
+    assert not mhgraph_minisat_satcheck(mhgraph([[1, 2], [1, 2], [2, 3], [2, 3]]))
 
 
 def test_mhgraph_from_cnf() -> None:
@@ -240,3 +209,66 @@ def test_is_oversaturated() -> None:
     assert not is_oversaturated(mhgraph([[1, 2, 3]] * 7))
     assert not is_oversaturated(mhgraph([[1, 2, 3]] * 8))
     assert is_oversaturated(mhgraph([[1, 2, 3]] * 9))
+
+
+@given(small_mhgraphs)
+def test_satcheckers_agree_with_brute_force_over_assignments(mhg: MHGraph) -> None:
+    expected: bool = is_satisfiable(mhg)
+    assert mhgraph_pysat_satcheck(mhg) == expected
+    assert mhgraph_bruteforce_satcheck(mhg) == expected
+
+
+@given(small_mhgraphs)
+def test_simplifying_keeps_satisfiability(mhg: MHGraph) -> None:
+    simplified: bool | MHGraph = simplify_at_leaves_and_loops(mhg)
+    if isinstance(simplified, bool):
+        assert simplified == is_satisfiable(mhg)
+    else:
+        assert is_satisfiable(simplified) == is_satisfiable(mhg)
+        # No leaves or loops remain.
+        assert min(degree(v, simplified) for v in vertices(simplified)) >= 2
+        assert min(map(len, simplified)) >= 2
+
+
+@pytest.mark.parametrize(
+    ("hedges", "expected"),
+    [
+        ([[1]], True),
+        ([[1], [1]], False),
+        ([[1, 2], [2, 3]], True),
+        ([[1], [1, 2], [1, 3]], True),
+        ([[1], [1, 2], [2, 3], [1, 3]], False),
+        ([[1, 2]] * 2, mhgraph([[1, 2]] * 2)),
+    ],
+)
+def test_simplify_at_leaves_and_loops(
+    hedges: list[list[int]], expected: bool | MHGraph
+) -> None:
+    assert simplify_at_leaves_and_loops(mhgraph(hedges)) == expected
+
+
+def test_simplify_at_loops() -> None:
+    assert simplify_at_loops(mhgraph([[1]])) is True
+    assert simplify_at_loops(mhgraph([[1], [1], [1, 2]])) is False
+    # The loop fixes vertex 1, which leaves a loop at 2.
+    assert simplify_at_loops(mhgraph([[1], [1, 2], [2, 3]])) == mhgraph([[2], [2, 3]])
+
+
+@given(small_mhgraphs)
+def test_cnfs_from_mhgraph_are_counted_and_supported(mhg: MHGraph) -> None:
+    cnfs: list[Cnf] = list(cnfs_from_mhgraph(mhg, randomize=False))
+    assert len(cnfs) == len(set(cnfs)) == number_of_cnfs(mhg)
+    assert (not cnfs) == is_oversaturated(mhg)
+    assert set(cnfs_from_mhgraph(mhg)) == set(cnfs)
+    # Translating back gives the same MHGraph, unless the Cnf can be reduced.
+    assert all(mhgraph_from_cnf(x) == mhg for x in cnfs if tauto_reduce(x) == x)
+
+
+def test_randomize_is_keyword_only() -> None:
+    triangle: MHGraph = mhgraph([[1, 2], [2, 3], [1, 3]])
+    with pytest.raises(TypeError, match="positional argument"):
+        cnfs_from_mhgraph(triangle, False)  # ty: ignore[too-many-positional-arguments]
+    with pytest.raises(TypeError, match="positional argument"):
+        mhgraph_bruteforce_satcheck(triangle, False)  # ty: ignore[too-many-positional-arguments]
+    with pytest.raises(TypeError, match="positional argument"):
+        mhgraph_pysat_satcheck(triangle, False)

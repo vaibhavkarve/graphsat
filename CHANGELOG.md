@@ -1,0 +1,41 @@
+# Changelog
+
+This page lists the changes that matter to people who use graphsat. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+The first version on the Python Package Index: `python3 -m pip install graphsat`.
+
+### Added
+
+- A documentation site with a user guide, a theory page and an API reference.
+- `graph_collapse.grouping_table`, which formats a grouping of Cnfs by MHGraph as a table.
+- `graphsat.__version__`.
+- Type information (`py.typed`), which type checkers use.
+
+### Changed
+
+- The modules `cnf`, `cnf_simplify`, `prop` and `sat` now live in
+  [normal-form](https://vaibhavkarve.github.io/normal-form/), which graphsat depends on. Replace
+  `graphsat.cnf` with `normal_form.cnf`, and so on.
+- The functions that translate between Cnfs and MHGraphs, and that satcheck MHGraphs, are in the
+  new module `graphsat.translation`.
+- Python 3.11 or newer is required.
+- Every `bool` parameter is keyword-only, such as `decompose(mhg, hyperbolic_only=True)`.
+
+### Fixed
+
+- `graph_rewrite.local_rewrite` reports complete groups of Cnfs as complete. It used to list every
+  group as incomplete.
+- The tables of `local_rewrite` and `print_grouping_table` show "Complete" as one word. They used
+  to spread its letters over several rows.
+- A MHGraph always prints its HEdges in the same order.
+
+## 0.1.1 (2021-10-31)
+
+Available from [GitHub](https://github.com/vaibhavkarve/graphsat/tree/v0.1.1) only.
+
+## 0.1.0 (2021-04-04)
+
+The first release, archived as [doi:10.5281/zenodo.4662169](https://zenodo.org/record/4662169).

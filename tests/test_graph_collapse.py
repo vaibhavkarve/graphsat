@@ -1,12 +1,12 @@
-#!/usr/bin/env python3.8
-
-
+import pytest
 from normal_form.cnf import FALSE_CNF, TRUE_CNF, Cnf, cnf
 
 from graphsat.graph_collapse import (
+    create_grouping,
     group_set_cnf_by_mhgraph,
     group_trivial_cnf,
     is_complete_cnf_set,
+    print_grouping_table,
 )
 from graphsat.mhgraph import MHGraph, mhgraph
 
@@ -43,3 +43,23 @@ def test_group_set_cnf_by_mhgraph() -> None:
     assert group_set_cnf_by_mhgraph(s1) == {g1: s1}
     assert group_set_cnf_by_mhgraph(s2) == {g2: s2}
     assert group_set_cnf_by_mhgraph(s1 | s2) == {g1: s1, g2: s2}
+
+
+def test_create_grouping() -> None:
+    loop: MHGraph = mhgraph([[1]])
+    edge: MHGraph = mhgraph([[1, 2]])
+    cnfs: set[Cnf] = {cnf([[1]]), cnf([[-1]]), cnf([[1, 2]]), TRUE_CNF, FALSE_CNF}
+    assert create_grouping(cnfs) == {
+        loop: "Complete",
+        edge: {cnf([[1, 2]])},
+        "TRUE_Graph": {TRUE_CNF},
+        "FALSE_Graph": {FALSE_CNF},
+    }
+
+
+def test_print_grouping_table(capsys: pytest.CaptureFixture[str]) -> None:
+    print_grouping_table({cnf([[1, 2]]), cnf([[1]]), cnf([[-1]])})
+    output: str = capsys.readouterr().out
+    assert "(1, 2)¹" in output
+    assert str(cnf([[1, 2]])) in output
+    assert "Complete" in output

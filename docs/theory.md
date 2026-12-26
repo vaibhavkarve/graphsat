@@ -1,0 +1,202 @@
+# Theory
+
+This page explains the ideas behind graphsat: which graphs it works with, what it means for a graph
+to be satisfiable, and how rewriting a graph helps to find out.
+
+## From CNFs to graphs
+
+A formula in [conjunctive normal form](https://mathworld.wolfram.com/ConjunctiveNormalForm.html),
+or a **CNF**, is an "and" of clauses. Each clause is an "or" of variables and negated variables. The
+[theory page of normal-form](https://vaibhavkarve.github.io/normal-form/theory/) explains these
+terms.
+
+To get the graph of a CNF, make a vertex of each variable and an edge of each clause. The edge joins
+the variables of the clause, and ignores which of them were negated. So many CNFs share the same
+graph.
+
+We write $\pi$ for this map, so $\pi(x)$ is the graph of the CNF $x$. In the other direction,
+$\pi^{-1}(G)$ is the set of all CNFs on a graph $G$:
+
+$$\pi^{-1}(G) = \{x : \text{CNF} \mid \pi(x) = G\}$$
+
+<figure class="fig">
+--8<-- "docs/assets/figures/cnf-to-graph.svg"
+<figcaption><strong>Figure 1. Two CNFs, one graph.</strong> The negations are ignored, so both CNFs give the same triangle.</figcaption>
+</figure>
+
+Here are [plots](https://vaibhavkarve.github.io/normal-form/plots/) of the two CNFs, with variables 1
+to 3 as the letters a to c:
+
+<figure class="fig">
+<div class="plots">
+<div>
+<p>First CNF</p>
+--8<-- "docs/assets/figures/plot-triangle-1.svg"
+</div>
+<div>
+<p>Second CNF</p>
+--8<-- "docs/assets/figures/plot-triangle-2.svg"
+</div>
+</div>
+<figcaption><strong>Figure 2. Same places, different signs.</strong> Each row has tiles in the columns of the two vertices that its edge joins.</figcaption>
+</figure>
+
+## Multi-hypergraphs
+
+A clause can have one variable, or more than two. Two clauses can have the same variables with
+different negations. So the graphs of CNFs are more general than simple graphs. They are
+**multi-hypergraphs**:
+
+- An edge can join any number of vertices. It is then called a **hyperedge**. An edge on one vertex
+  is a **loop**.
+- An edge can occur more than once. The number of times is its **multiplicity**.
+- An edge can't contain the same vertex twice.
+
+<figure class="fig">
+--8<-- "docs/assets/figures/multi-hypergraph.svg"
+<figcaption><strong>Figure 3. A multi-hypergraph.</strong> It has a loop, an edge of multiplicity two, and a hyperedge on the vertices 2, 3 and 4.</figcaption>
+</figure>
+
+graphsat calls a multi-hypergraph a [`MHGraph`][graphsat.mhgraph.MHGraph], and each of its edges a
+[`HEdge`][graphsat.mhgraph.HEdge]. It prints an edge with its multiplicity as a small raised number:
+
+```pycon
+>>> from graphsat.mhgraph import mhgraph
+>>> mhgraph([[1], [1, 2], [1, 2], [2, 3, 4]])
+(1)¹,(1, 2)²,(2, 3, 4)¹
+
+```
+
+## Satisfiable graphs
+
+A CNF is **satisfiable** if some choice of true and false for its variables makes it true. A graph $G$
+is **satisfiable** if
+
+- there is at least one CNF on it, so $\pi^{-1}(G)$ is not empty, and
+- *every* CNF in $\pi^{-1}(G)$ is satisfiable.
+
+So one unsatisfiable CNF is enough to make a graph unsatisfiable. Deciding whether a graph is
+satisfiable is the **GraphSAT** problem.
+
+An edge on $n$ vertices has $2^n$ choices of negations, and so $2^n$ possible clauses. An edge of
+multiplicity $m$ stands for $m$ different clauses. If $m$ is more than $2^n$, there is no CNF on the
+graph. Such a graph is called **over-saturated**, and it is unsatisfiable. In total, a graph has
+
+$$\prod_{\text{edges}} \binom{2^n}{m}$$
+
+CNFs. This number grows fast, so trying them all is only possible for small graphs.
+
+### The smallest unsatisfiable graphs
+
+The triangle is satisfiable, but the complete graph on four vertices is not. Here is an
+unsatisfiable CNF on it:
+
+<figure class="fig">
+--8<-- "docs/assets/figures/plot-k4.svg"
+<figcaption><strong>Figure 4. An unsatisfiable CNF on the complete graph.</strong> One of a and b must be true, and one of c and d must be true. But the other four clauses forbid every such pair.</figcaption>
+</figure>
+
+The complete graph has 4096 CNFs, and only 48 of them are unsatisfiable:
+
+```pycon
+>>> from normal_form.sat import cnf_pysat_satcheck
+>>> from graphsat.mhgraph import MHGraph
+>>> from graphsat.translation import cnfs_from_mhgraph
+>>> complete: MHGraph = mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
+>>> answers: list[bool] = [bool(cnf_pysat_satcheck(x)) for x in cnfs_from_mhgraph(complete)]
+>>> len(answers), answers.count(False)
+(4096, 48)
+
+```
+
+Four small graphs decide the matter for all simple graphs. A simple graph is unsatisfiable exactly
+if it contains one of them as a
+[topological minor](https://en.wikipedia.org/wiki/Graph_minor#Topological_minors), which means that
+some edges may be replaced with longer paths. This is the main result of our
+[paper on 2-CNFs](https://doi.org/10.1016/j.dam.2019.12.017).
+
+<figure class="fig">
+--8<-- "docs/assets/figures/unsat-graphs.svg"
+<figcaption><strong>Figure 5. The four minimal unsatisfiable simple graphs.</strong> In the book, three triangles share the edge between 1 and 2.</figcaption>
+</figure>
+
+This result is about simple graphs only. The `sio2/` folder of the
+[repository](https://github.com/vaibhavkarve/graphsat) searches for unsatisfiable graphs with
+hyperedges on three vertices.
+
+## Rewriting a graph
+
+Some parts of a graph can be made smaller without changing whether it is satisfiable. For example,
+take a vertex 1 that is only in the edges (1, 2) and (1, 3). Its two clauses contain 1 or its
+negation:
+
+- If both clauses have the same sign for 1, then one value of 1 makes both true.
+- If the signs differ, the clauses are $(1 \vee x) \wedge (\neg 1 \vee y)$. Some value of 1 makes
+  both true exactly if $x \vee y$ is true.
+
+So vertex 1 is not needed. An edge between 2 and 3 can replace it. This is called **smoothing**.
+
+<figure class="fig">
+--8<-- "docs/assets/figures/smoothing.svg"
+<figcaption><strong>Figure 6. Smoothing.</strong> The rest of the graph, which may touch vertices 2 and 3 but not 1, stays the same.</figcaption>
+</figure>
+
+graphsat knows a list of such [reduction rules][graphsat.operations.KNOWN_RULES]. A rule can give more
+than one graph. Then the original is satisfiable exactly if all of them are. Each rule removes vertex
+1, and applies if no other edge contains it:
+
+```pycon
+>>> from graphsat.operations import KNOWN_RULES
+>>> for rule in KNOWN_RULES:
+...     print(rule.graph, "becomes", " and ".join(str(child.graph) for child in rule.children))
+(1, 2)¹,(1, 3)¹ becomes (2, 3)¹
+(1, 2, 3)¹,(1, 2, 4)¹ becomes (2, 3, 4)¹
+(1, 2)¹,(1, 2, 3)¹ becomes (2, 3)¹
+(1, 2)¹,(1, 3)¹,(1, 2, 3)¹ becomes (2)¹ and (3)¹
+(1, 2, 3)¹,(1, 2, 4)¹,(1, 3, 4)¹ becomes (2, 3)¹ and (2, 4)¹ and (3, 4)¹
+(1, 4)¹,(1, 2, 3)¹ becomes (2, 3, 4)¹
+(1, 2)¹,(1, 3)¹,(1, 2, 3)² becomes (2, 3)³
+(1, 2)² becomes (2)¹
+(1, 2)³ becomes (2)¹
+(1, 2)⁴ becomes (2)²
+(1, 2, 3)² becomes (2, 3)¹
+(1, 2, 3)³ becomes (2, 3)¹
+(1, 2, 3)⁴ becomes (2, 3)²
+(1, 2, 3)⁵ becomes (2, 3)²
+(1, 2, 3)⁶ becomes (2, 3)³
+(1, 2, 3)⁷ becomes (2, 3)³
+(1, 2, 3)⁸ becomes (2, 3)⁴
+
+```
+
+The tests of graphsat check each rule: they add random edges around it, and compare the graphs before
+and after by brute force.
+
+### The butterfly, step by step
+
+The rules are enough to show that the butterfly is unsatisfiable. They turn it into two loops at one
+vertex. Two loops stand for the clauses $3$ and $\neg 3$, which can't both be true.
+
+<figure class="fig">
+--8<-- "docs/assets/figures/butterfly-reduction.svg"
+<figcaption><strong>Figure 7. Reducing the butterfly.</strong> Two smoothing steps each leave a double edge. Then each double edge becomes a loop.</figcaption>
+</figure>
+
+[`make_tree`][graphsat.operations.make_tree] does this, and shows every step:
+
+```pycon
+>>> from graphsat.operations import make_tree
+>>> print(make_tree(mhgraph([[1, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 5]])).leaves[0].graph)
+(3)²
+
+```
+
+The rules don't reduce every graph. None of them applies to the complete graph on four vertices,
+because each of its vertices is in three edges.
+
+### Splitting at a vertex
+
+[`decompose`][graphsat.graph_rewrite.decompose] works on every graph. It picks a vertex $v$ and
+splits the other ends of its edges into two parts in every possible way: those where $v$ occurs
+as it is, and those where it is negated. For $v$ to have a value that works, all clauses of at least one part must be
+true without it. So the question about the graph becomes questions about smaller graphs, without $v$.

@@ -1,9 +1,27 @@
-#! /usr/bin/env python3.8
+from collections.abc import Callable
+from typing import Any
 
+import pytest
+from hypothesis import given, settings
+from normal_form.cnf import FALSE_CNF, TRUE_CNF, Cnf, cnf
 
-from graphsat.mhgraph import mhgraph
-from graphsat.operations import sat_and, satg
+from graphsat.mhgraph import GraphNode, MHGraph, mhgraph
+from graphsat.operations import (
+    KNOWN_RULES,
+    apply_rule,
+    graph_and,
+    graph_equisat_mod_sphr,
+    graph_or,
+    make_tree,
+    pop2,
+    pop3,
+    sat_and,
+    sat_or,
+    satg,
+)
 from graphsat.sxpr import AtomicSxpr, SatSxpr
+from graphsat.translation import cnfs_from_mhgraph
+from tests.conftest import is_satisfiable, small_mhgraphs
 
 
 def test_satg() -> None:
@@ -20,3 +38,93 @@ def test_satg() -> None:
     assert satg(SatSxpr(sat_and, (mhgraph([[1]]),)))
     assert not satg(SatSxpr(sat_and, (mhgraph([[1]]), mhgraph([[1]] * 2))))
     assert satg(SatSxpr(sat_and, (True,)))
+    assert satg(SatSxpr(sat_or, (mhgraph([[1]] * 2), mhgraph([[1]]))))
+    assert not satg(SatSxpr(sat_or, (False, mhgraph([[1]] * 2))))
+
+
+def test_satg_refuses_other_types() -> None:
+    wrong: Any = "(1, 2)"
+    with pytest.raises(AssertionError):
+        satg(wrong)
+
+
+def test_graph_or() -> None:
+    loop: MHGraph = mhgraph([[1]])
+    other: MHGraph = mhgraph([[2]])
+    edge: set[Cnf] = set(cnfs_from_mhgraph(mhgraph([[1, 2]])))
+    assert graph_or(loop, other) == edge
+    assert graph_or(set(cnfs_from_mhgraph(loop)), set(cnfs_from_mhgraph(other))) == edge
+    # The loop with itself gives a, not a, and "a or not a".
+    assert graph_or(loop, loop) == {cnf([[1]]), cnf([[-1]]), TRUE_CNF}
+
+
+def test_graph_and() -> None:
+    edge1: MHGraph = mhgraph([[1, 2]])
+    edge2: MHGraph = mhgraph([[2, 3]])
+    both: MHGraph = mhgraph([[1, 2], [2, 3]])
+    cnfs1: set[Cnf] = set(cnfs_from_mhgraph(edge1))
+    cnfs2: set[Cnf] = set(cnfs_from_mhgraph(edge2))
+    expected: set[Cnf] = set(cnfs_from_mhgraph(both))
+    assert graph_and(edge1, edge2) == both
+    assert graph_and(edge1, cnfs2) == expected
+    assert graph_and(cnfs1, edge2) == expected
+    assert graph_and(cnfs1, cnfs2) == expected
+    assert graph_and({FALSE_CNF}, cnfs1) == {FALSE_CNF}
+
+
+def test_graph_equisat_mod_sphr() -> None:
+    edge: MHGraph = mhgraph([[1, 2]])
+    double: MHGraph = mhgraph([[1, 2]] * 2)
+    assert graph_equisat_mod_sphr(edge, edge)
+    assert graph_equisat_mod_sphr(edge, set(cnfs_from_mhgraph(edge)))
+    assert graph_equisat_mod_sphr(set(cnfs_from_mhgraph(edge)), edge)
+    assert not graph_equisat_mod_sphr(edge, double)
+
+
+def children(rule: GraphNode) -> list[MHGraph]:
+    return [child.graph for child in rule.children]
+
+
+@pytest.mark.parametrize("rule", KNOWN_RULES, ids=lambda rule: str(rule.graph))
+def test_known_rules_rewrite_their_own_graph(rule: GraphNode) -> None:
+    assert apply_rule(rule.graph, rule) == children(rule)
+
+
+@pytest.mark.parametrize("pop", [pop2, pop3])
+def test_pop_needs_a_multi_edge(pop: Callable[[int], GraphNode]) -> None:
+    with pytest.raises(AssertionError):
+        pop(1)
+
+
+@pytest.mark.parametrize("rule", KNOWN_RULES, ids=lambda rule: str(rule.graph))
+@given(rest=small_mhgraphs)
+@settings(max_examples=max(10, settings().max_examples // 4))
+def test_known_rules_keep_satisfiability(rule: GraphNode, rest: MHGraph) -> None:
+    # Glue the rule to the rest of a graph, away from its free vertex.
+    around: MHGraph = mhgraph([[v + 1 for v in h] for h in rest.elements()])
+    whole: MHGraph = mhgraph(rule.graph + around)
+    rewritten: list[MHGraph] = [mhgraph(child + around) for child in children(rule)]
+    assert is_satisfiable(whole) == all(map(is_satisfiable, rewritten))
+
+
+def test_apply_rule_that_does_not_fit() -> None:
+    smooth: GraphNode = KNOWN_RULES[0]
+    # The rule needs a path of two edges.
+    edge: MHGraph = mhgraph([[1, 2]])
+    assert apply_rule(edge, smooth) == [edge]
+    # K4 has such paths, but all their middle vertices have degree 3.
+    k4: MHGraph = mhgraph([[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]])
+    assert apply_rule(k4, smooth) == [k4]
+
+
+@given(small_mhgraphs)
+def test_leaves_of_a_tree_decide_satisfiability(mhg: MHGraph) -> None:
+    leaves: list[MHGraph] = [leaf.graph for leaf in make_tree(mhg).leaves]
+    assert is_satisfiable(mhg) == all(map(is_satisfiable, leaves))
+
+
+def test_make_tree() -> None:
+    # Smoothing a triangle leaves a double edge, which pops to a loop.
+    tree: GraphNode = make_tree(mhgraph([[1, 2], [2, 3], [1, 3]]))
+    assert [leaf.graph.total() for leaf in tree.leaves] == [1]
+    assert [leaf.depth for leaf in tree.leaves] == [3]

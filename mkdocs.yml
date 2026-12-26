@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
+
+site_name: graphsat
+site_description: A Python package for graph satisfiability, multi-hypergraphs and local graph rewriting.
+site_url: https://vaibhavkarve.github.io/graphsat/
+
+repo_url: https://github.com/vaibhavkarve/graphsat
+repo_name: vaibhavkarve/graphsat
+
+theme:
+  name: material
+  logo: assets/brand/logo-white.svg
+  favicon: assets/brand/favicon.svg
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+- search
+- mkdocstrings:
+    handlers:
+      python:
+        paths: [.]
+        options:
+          show_signature_annotations: true
+          separate_signature: true
+- git-revision-date-localized:
+    enable_creation_date: false
+
+# Together with `mkdocs build --strict`, fail on a link to a heading that doesn't exist.
+validation:
+  anchors: warn
+
+watch:
+- graphsat
+- README.md
+- CHANGELOG.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      check_paths: true
+  - pymdownx.superfences
+
+nav:
+    - Home: index.md
+    - User guide: user-guide.md
+    - Theory: theory.md
+    - Changelog: changelog.md
+    - API Reference:
+        - graph: graph.md
+        - graph_collapse: graph_collapse.md
+        - graph_rewrite: graph_rewrite.md
+        - mhgraph: mhgraph.md
+        - morphism: morphism.md
+        - operations: operations.md
+        - sxpr: sxpr.md
+        - translation: translation.md
+
+# The script that draws the figures is not part of the site.
+exclude_docs: |
+  *.py
+  tex-glyphs.json
+
+extra_css:
+  - stylesheets/figures.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://vaibhavkarve.github.io/
+      name: Vaibhav's Website
+    - icon: fontawesome/brands/github
+      link: https://github.com/vaibhavkarve
+      name: Vaibhav's GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/vaibhav-karve/
+      name: Vaibhav's LinkedIn
+
+copyright: Copyright &copy; 2022 Vaibhav Karve

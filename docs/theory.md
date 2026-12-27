@@ -132,35 +132,56 @@ it satisfiable. In the same way, a graph is a **minimal unsatisfiable graph** if
 unsatisfiable, and removing any one edge makes it satisfiable. For an edge of multiplicity two or
 more, removing the edge means removing one copy of it.
 
-If a CNF $x$ is unsatisfiable, then its graph $\pi(x)$ is unsatisfiable too, because $x$ is one of
-the CNFs on $\pi(x)$. Minimality is not always kept:
+The two notions of minimality are related by the following theorem.
 
 !!! abstract "Theorem"
-    A minimally unsatisfiable CNF need not map under $\pi$ to a minimal unsatisfiable graph. Every
-    minimal unsatisfiable graph, however, is the $\pi$-image of a minimally unsatisfiable CNF.
+    A graph $G$ is a minimal unsatisfiable graph exactly if some CNF on $G$ is unsatisfiable, and
+    **every** unsatisfiable CNF on $G$ is minimally unsatisfiable.
 
-The second statement is proved first, and then an example shows the first.
+So every minimal unsatisfiable graph is the $\pi$-image of a minimally unsatisfiable CNF. But one
+such CNF is not enough to make a graph minimal.
 
-### Every minimal unsatisfiable graph comes from a minimally unsatisfiable CNF
+### Proof
 
-Let $G$ be a minimal unsatisfiable graph. Then every unsatisfiable CNF $x$ on $G$ is minimally
-unsatisfiable. To see why, suppose that $x$ stays unsatisfiable after we remove one of its clauses.
-The remaining clauses form a CNF whose graph is $G$ with one edge removed. That smaller graph is
-then unsatisfiable, so $G$ was not minimal.
+First, let $G$ be a minimal unsatisfiable graph. A minimal unsatisfiable graph is never
+over-saturated, because an over-saturated graph stays unsatisfiable after we remove one copy of its
+most repeated edge. So some CNF on $G$ is unsatisfiable. Take any such CNF $x$, and suppose that
+$x$ stays unsatisfiable after we remove one of its clauses. The remaining clauses form a CNF whose
+graph is $G$ with one edge removed. That smaller graph is then unsatisfiable, so $G$ was not
+minimal. Hence $x$ is minimally unsatisfiable.
 
-There is always such a CNF $x$. A minimal unsatisfiable graph is never over-saturated, because an
-over-saturated graph stays unsatisfiable after we remove one copy of its most repeated edge.
+Second, suppose that some CNF on $G$ is unsatisfiable, but $G$ is not minimal. Then we can remove
+one edge $e$ from $G$, and the smaller graph is still unsatisfiable. Take an unsatisfiable CNF $y$
+on the smaller graph. $G$ has room for one more clause on $e$, so we can add to $y$ a clause on $e$
+that $y$ does not have. The result is a CNF on $G$ that is unsatisfiable, but not minimally
+unsatisfiable.
 
-### A minimally unsatisfiable CNF can give a graph that is not minimal
+The proof uses only one fact about unsatisfiability: adding clauses to an unsatisfiable CNF leaves
+the CNF unsatisfiable. So the theorem also holds for any other property of CNFs that adding clauses
+keeps, with "minimal" defined in the same way.
 
-The graph of a minimally unsatisfiable CNF need not be a minimal unsatisfiable graph. Here is a
-minimally unsatisfiable CNF with five clauses:
+### Three kinds of unsatisfiable graphs
+
+The theorem sorts unsatisfiable graphs by how many of their unsatisfiable CNFs are minimally
+unsatisfiable:
+
+| Unsatisfiable CNFs that are minimal | The graph is | Example |
+| --- | --- | --- |
+| All of them | A minimal unsatisfiable graph | $(a)^2$ |
+| Some of them | Not minimal | $(ab)\,(ac)^2\,(bc)^2$ |
+| None of them | Not minimal | $(ab)\,(abc)^7$ |
+
+Here $(ac)^2$ is an edge between $a$ and $c$ of multiplicity two.
+
+#### Some of them
+
+This minimally unsatisfiable CNF has the graph $(ab)\,(ac)^2\,(bc)^2$:
 
 $$x = (a \vee b) \wedge (\neg a \vee c) \wedge (\neg b \vee c) \wedge (\neg a \vee \neg c) \wedge (\neg b \vee \neg c)$$
 
-Its graph $\pi(x)$ has one edge between $a$ and $b$, and two edges from each of them to $c$. If we
-remove the edge between $a$ and $b$, then the graph is still unsatisfiable. This CNF on the smaller
-graph shows why, since both values of $c$ lead to a contradiction:
+The graph is still not minimal. If we remove the edge between $a$ and $b$, then the graph stays
+unsatisfiable. This CNF on the smaller graph shows why, since both values of $c$ lead to a
+contradiction:
 
 $$(a \vee c) \wedge (\neg a \vee c) \wedge (b \vee \neg c) \wedge (\neg b \vee \neg c)$$
 
@@ -183,6 +204,24 @@ True
 (1, 2)¹,(1, 3)²,(2, 3)²
 
 >>> bool(mhgraph_pysat_satcheck(mhgraph([[1, 3], [1, 3], [2, 3], [2, 3]])))
+False
+
+```
+
+#### None of them
+
+A CNF on $(ab)\,(abc)^7$ has seven of the eight clauses on $a$, $b$ and $c$, so only one
+assignment satisfies those seven. The CNF is unsatisfiable if the clause on $ab$ is false under that
+assignment. The clause on $ab$ then also rules out a second assignment, which differs only in $c$.
+So one of the seven clauses can be removed, and no unsatisfiable CNF on this graph is minimal:
+
+```pycon
+>>> from graphsat.translation import cnfs_from_mhgraph
+>>> seven: MHGraph = mhgraph([[1, 2]] + [[1, 2, 3]] * 7)
+>>> unsat: list[Cnf] = [y for y in cnfs_from_mhgraph(seven) if not cnf_pysat_satcheck(y)]
+>>> len(unsat)
+8
+>>> any(all(cnf_pysat_satcheck(cnf(y - {clause})) for clause in y) for y in unsat)
 False
 
 ```

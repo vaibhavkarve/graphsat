@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.2 (2026-12-27)
+
 ### Changed
 
 - American spelling throughout. In `graphsat.shapes`, the `colour` argument of `readable`,

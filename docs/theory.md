@@ -125,6 +125,62 @@ some edges may be replaced with longer paths. This is the main result of our
 This result is about simple graphs only. The [`graphsat` command](search.md)
 searches for unsatisfiable graphs with hyperedges on three vertices.
 
+## Minimal unsatisfiable CNFs and graphs
+
+A CNF is **minimally unsatisfiable** if the CNF is unsatisfiable, and removing any one clause makes
+it satisfiable. In the same way, a graph is a **minimal unsatisfiable graph** if the graph is
+unsatisfiable, and removing any one edge makes it satisfiable. For an edge of multiplicity two or
+more, removing the edge means removing one copy of it.
+
+If a CNF $x$ is unsatisfiable, then its graph $\pi(x)$ is unsatisfiable too, because $x$ is one of
+the CNFs on $\pi(x)$. Minimality behaves differently in the two directions.
+
+### Every minimal unsatisfiable graph comes from a minimally unsatisfiable CNF
+
+Let $G$ be a minimal unsatisfiable graph. Then every unsatisfiable CNF $x$ on $G$ is minimally
+unsatisfiable. To see why, suppose that $x$ stays unsatisfiable after we remove one of its clauses.
+The remaining clauses form a CNF whose graph is $G$ with one edge removed. That smaller graph is
+then unsatisfiable, so $G$ was not minimal.
+
+There is always such a CNF $x$. A minimal unsatisfiable graph is never over-saturated, because an
+over-saturated graph stays unsatisfiable after we remove one copy of its most repeated edge.
+
+### A minimally unsatisfiable CNF can give a graph that is not minimal
+
+The graph of a minimally unsatisfiable CNF need not be a minimal unsatisfiable graph. Here is a
+minimally unsatisfiable CNF with five clauses:
+
+$$x = (a \vee b) \wedge (\neg a \vee c) \wedge (\neg b \vee c) \wedge (\neg a \vee \neg c) \wedge (\neg b \vee \neg c)$$
+
+Its graph $\pi(x)$ has one edge between $a$ and $b$, and two edges from each of them to $c$. If we
+remove the edge between $a$ and $b$, then the graph is still unsatisfiable. This CNF on the smaller
+graph shows why, since both values of $c$ lead to a contradiction:
+
+$$(a \vee c) \wedge (\neg a \vee c) \wedge (b \vee \neg c) \wedge (\neg b \vee \neg c)$$
+
+<figure class="fig">
+--8<-- "docs/assets/figures/not-minimal.svg"
+<figcaption><strong>Figure 6. An edge to spare.</strong> Vertices 1, 2 and 3 stand for a, b and c.</figcaption>
+</figure>
+
+The same facts in Python, with the variables 1, 2 and 3:
+
+```pycon
+>>> from normal_form.cnf import Cnf, cnf
+>>> from graphsat.translation import mhgraph_from_cnf, mhgraph_pysat_satcheck
+>>> x: Cnf = cnf([[1, 2], [-1, 3], [-2, 3], [-1, -3], [-2, -3]])
+>>> bool(cnf_pysat_satcheck(x))
+False
+>>> all(cnf_pysat_satcheck(cnf(x - {clause})) for clause in x)
+True
+>>> mhgraph_from_cnf(x)
+(1, 2)¹,(1, 3)²,(2, 3)²
+
+>>> bool(mhgraph_pysat_satcheck(mhgraph([[1, 3], [1, 3], [2, 3], [2, 3]])))
+False
+
+```
+
 ## Rewriting a graph
 
 Some parts of a graph can be made smaller without changing whether it is satisfiable. For example,
@@ -139,7 +195,7 @@ So vertex 1 is not needed. An edge between 2 and 3 can replace it. This is calle
 
 <figure class="fig">
 --8<-- "docs/assets/figures/smoothing.svg"
-<figcaption><strong>Figure 6. Smoothing.</strong> The rest of the graph, which may touch vertices 2 and 3 but not 1, stays the same.</figcaption>
+<figcaption><strong>Figure 7. Smoothing.</strong> The rest of the graph, which may touch vertices 2 and 3 but not 1, stays the same.</figcaption>
 </figure>
 
 graphsat knows a list of such [reduction rules][graphsat.operations.KNOWN_RULES]. A rule can give more
@@ -180,7 +236,7 @@ vertex. Two loops stand for the clauses $3$ and $\neg 3$, which can't both be tr
 
 <figure class="fig">
 --8<-- "docs/assets/figures/butterfly-reduction.svg"
-<figcaption><strong>Figure 7. Reducing the butterfly.</strong> Two smoothing steps each leave a double edge. Then each double edge becomes a loop.</figcaption>
+<figcaption><strong>Figure 8. Reducing the butterfly.</strong> Two smoothing steps each leave a double edge. Then each double edge becomes a loop.</figcaption>
 </figure>
 
 [`make_tree`][graphsat.operations.make_tree] does this, and shows every step:

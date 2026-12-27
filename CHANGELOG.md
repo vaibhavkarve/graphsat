@@ -5,6 +5,11 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Added
+
+- The [theory page](https://vaibhavkarve.github.io/graphsat/theory/#minimal-unsatisfiable-cnfs-and-graphs)
+  explains how minimally unsatisfiable CNFs and minimal unsatisfiable graphs are related.
+
 ## 0.4.3 (2026-12-27)
 
 No changes to how the package behaves.

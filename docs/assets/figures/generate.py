@@ -245,6 +245,26 @@ def multi_hypergraph() -> str:
     )
 
 
+def not_minimal() -> str:
+    """Show the graph of a minimally unsatisfiable CNF, which has an edge to spare."""
+    before: dict[int, Point] = {1: (24, 112), 2: (140, 112), 3: (82, 44)}
+    after: dict[int, Point] = shifted(before, 236, 0)
+    spare: list[tuple[int, int]] = [(1, 3), (1, 3), (2, 3), (2, 3)]
+    return svg(
+        170,
+        "Two unsatisfiable graphs. The first has one edge between vertices 1 and 2, and two "
+        "edges from each of them to vertex 3. The second is the first without the edge "
+        "between 1 and 2.",
+        text(82, 12, "Graph of x", "bold"),
+        network(before, [(1, 2), *spare]),
+        arrow((178, 78), (222, 78)),
+        text(318, 12, "One edge fewer", "bold"),
+        network(after, spare),
+        text(82, 152, "unsatisfiable", "small muted"),
+        text(318, 152, "still unsatisfiable", "small muted"),
+    )
+
+
 def smoothing() -> str:
     """Show the rule that smooths a vertex of degree two."""
     before: dict[int, Point] = {2: (28, 98), 1: (80, 42), 3: (132, 98)}
@@ -393,6 +413,7 @@ FIGURES: dict[str, Callable[[], str]] = {
     "butterfly-reduction": butterfly_reduction,
     "cnf-to-graph": cnf_to_graph,
     "multi-hypergraph": multi_hypergraph,
+    "not-minimal": not_minimal,
     "smoothing": smoothing,
     "unsat-graphs": unsat_graphs,
     **{name: partial(inline_plot, example) for name, example in PLOTS.items()},

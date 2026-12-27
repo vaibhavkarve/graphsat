@@ -133,7 +133,13 @@ unsatisfiable, and removing any one edge makes it satisfiable. For an edge of mu
 more, removing the edge means removing one copy of it.
 
 If a CNF $x$ is unsatisfiable, then its graph $\pi(x)$ is unsatisfiable too, because $x$ is one of
-the CNFs on $\pi(x)$. Minimality behaves differently in the two directions.
+the CNFs on $\pi(x)$. Minimality is not always kept:
+
+!!! abstract "Theorem"
+    A minimally unsatisfiable CNF need not map under $\pi$ to a minimal unsatisfiable graph. Every
+    minimal unsatisfiable graph, however, is the $\pi$-image of a minimally unsatisfiable CNF.
+
+The second statement is proved first, and then an example shows the first.
 
 ### Every minimal unsatisfiable graph comes from a minimally unsatisfiable CNF
 

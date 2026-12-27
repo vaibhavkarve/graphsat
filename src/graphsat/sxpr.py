@@ -1,7 +1,7 @@
 """Functions for working with s-expressions.
 
 s-expressions are inspired from Lisp. `Sxpr` is a generic, lazily evaluated
-fold of an operator over a tuple of terms. `SatSxpr` specialises it to
+fold of an operator over a tuple of terms. `SatSxpr` specializes it to
 satisfiability, where the operator is a conjunction or a disjunction, and
 `graphsat.operations` builds `SatSxpr` trees of graphs to evaluate their
 satisfiability. This module used to live in normal-form as `normal_form.sxpr`.

@@ -43,7 +43,7 @@ def report(path: Path) -> None:
 
 def write_readable(path: Path, mhgraphs: Iterable[MHGraph]) -> None:
     """Write a file for people to read, which names the shapes in each graph."""
-    path.write_text("".join(f"{readable(g, colour=True)}\n" for g in mhgraphs))
+    path.write_text("".join(f"{readable(g, color=True)}\n" for g in mhgraphs))
     report(path)
 
 

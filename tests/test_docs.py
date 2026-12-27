@@ -85,9 +85,9 @@ def test_figures_are_up_to_date() -> None:
         assert (folder / f"{name}.svg").read_text() == draw(), "run `just figures`"
 
 
-def luminance(colour: str) -> float:
-    """The relative luminance of a ``#rrggbb`` colour, as WCAG defines it."""
-    channels: list[float] = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+def luminance(color: str) -> float:
+    """The relative luminance of a ``#rrggbb`` color, as WCAG defines it."""
+    channels: list[float] = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
     red: float
     green: float
     blue: float
@@ -97,19 +97,19 @@ def luminance(colour: str) -> float:
     return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 
 
-def contrast(colour1: str, colour2: str) -> float:
-    """The WCAG contrast ratio of two colours, from 1 to 21."""
+def contrast(color1: str, color2: str) -> float:
+    """The WCAG contrast ratio of two colors, from 1 to 21."""
     dark: float
     light: float
-    dark, light = sorted([luminance(colour1), luminance(colour2)])
+    dark, light = sorted([luminance(color1), luminance(color2)])
     return (light + 0.05) / (dark + 0.05)
 
 
 @pytest.mark.parametrize("selector", [":root", '[data-md-color-scheme="slate"]'])
-def test_figure_colours_have_enough_contrast(selector: str) -> None:
+def test_figure_colors_have_enough_contrast(selector: str) -> None:
     css: str = (DOCS / "stylesheets" / "figures.css").read_text()
     block: str = css[css.index(f"{selector} {{") :].split("}")[0]
-    colour: dict[str, str] = dict(re.findall(r"--fig-([\w-]+): (#\w{6});", block))
+    color: dict[str, str] = dict(re.findall(r"--fig-([\w-]+): (#\w{6});", block))
     fills: list[str] = ["blue", "orange", "teal", "bad"]
     text_pairs: list[tuple[str, str]] = [
         *[(ink, under) for ink in ("ink", "muted") for under in ("surface", "node")],
@@ -128,7 +128,7 @@ def test_figure_colours_have_enough_contrast(selector: str) -> None:
     ]
     for pairs, minimum in ((text_pairs, 4.5), (shape_pairs, 3.0)):
         for front, back in pairs:
-            assert contrast(colour[front], colour[back]) >= minimum, (front, back)
+            assert contrast(color[front], color[back]) >= minimum, (front, back)
 
 
 def test_constant_literals_in_words() -> None:
@@ -138,13 +138,13 @@ def test_constant_literals_in_words() -> None:
     assert in_words(TRUE_CNF) == "true"
 
 
-def test_plots_have_the_colours_of_the_figures() -> None:
+def test_plots_have_the_colors_of_the_figures() -> None:
     css: str = (DOCS / "stylesheets" / "figures.css").read_text().split("}")[0]
     light: dict[str, str] = {
-        name: colour for name, colour in re.findall(r"--fig-([\w-]+): (#\w{6});", css)
+        name: color for name, color in re.findall(r"--fig-([\w-]+): (#\w{6});", css)
     }
     names: dict[str, str] = runpy.run_path(str(DOCS / "assets" / "figures" / "generate.py"))[
-        "PLOT_COLOURS"
+        "PLOT_COLORS"
     ]
     assert {light[name]: name for name in names.values()} == names
 

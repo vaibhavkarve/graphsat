@@ -10,7 +10,7 @@ from graphsat.shapes import SHAPES, Term, find_shapes, readable
 from tests.conftest import small_mhgraphs
 
 RESULTS: Path = Path(__file__).resolve().parents[1] / "data" / "5_3_8_Mixed_Uni"
-COLOUR: re.Pattern[str] = re.compile(r"\x1b\[\d+m")
+COLOR: re.Pattern[str] = re.compile(r"\x1b\[\d+m")
 TETRAHEDRON: list[list[int]] = [[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]
 
 
@@ -27,15 +27,15 @@ TETRAHEDRON: list[list[int]] = [[1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4]]
 )
 def test_readable(edges: list[list[int]], expected: str) -> None:
     assert readable(mhgraph(edges)) == expected
-    assert COLOUR.sub("", readable(mhgraph(edges), colour=True)) == expected
+    assert COLOR.sub("", readable(mhgraph(edges), color=True)) == expected
 
 
-def test_readable_in_colour() -> None:
+def test_readable_in_color() -> None:
     triangle: MHGraph = mhgraph([[1, 2], [1, 3], [2, 3]])
-    assert readable(triangle, colour=True) == "\x1b[1m\x1b[31mTri(1, 2, 3)\x1b[0m"
+    assert readable(triangle, color=True) == "\x1b[1m\x1b[31mTri(1, 2, 3)\x1b[0m"
 
 
-def test_colour_is_keyword_only() -> None:
+def test_color_is_keyword_only() -> None:
     with pytest.raises(TypeError):
         readable(mhgraph([[1]]), True)  # ty: ignore[too-many-positional-arguments]
 
@@ -51,4 +51,4 @@ def test_shapes_and_rest_have_all_the_edges(g: MHGraph) -> None:
 def test_results_in_the_repository() -> None:
     reduced: list[MHGraph] = read_dat(RESULTS / "criminals_reduced.dat")
     expected: list[str] = (RESULTS / "criminals_reduced_human.dat").read_text().splitlines()
-    assert [readable(g, colour=True) for g in reduced] == expected
+    assert [readable(g, color=True) for g in reduced] == expected

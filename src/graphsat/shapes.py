@@ -13,10 +13,10 @@ from graphsat.morphism import Morphism, graph_image, subgraph_search
 
 
 class Shape(NamedTuple):
-    """A MHGraph with a name, and the ANSI code of the colour that shows the name."""
+    """A MHGraph with a name, and the ANSI code of the color that shows the name."""
 
     name: str
-    colour: str
+    color: str
     mhg: MHGraph
 
 
@@ -56,7 +56,7 @@ SHAPES: tuple[Shape, ...] = (
 """The shapes that get a name, in the order in which they are looked for."""
 
 
-def take_out_shape(shape: Shape, mhg: MHGraph, *, colour: bool = False) -> Term | None:
+def take_out_shape(shape: Shape, mhg: MHGraph, *, color: bool = False) -> Term | None:
     """Take one copy of a shape out of a MHGraph. Return None if it has no such subgraph."""
     is_subgraph: bool
     found: Morphism | Iterator[Morphism] | None
@@ -69,17 +69,17 @@ def take_out_shape(shape: Shape, mhg: MHGraph, *, colour: bool = False) -> Term 
     text: str = f"{shape.name}({names})"
     rest: Counter[HEdge] = mhg - graph_image(copy, shape.mhg)
     return Term(
-        shapes=(f"{BOLD}{shape.colour}{text}{RESET}" if colour else text,),
+        shapes=(f"{BOLD}{shape.color}{text}{RESET}" if color else text,),
         rest=mhgraph(rest) if rest else None,
     )
 
 
-def find_shapes(mhg: MHGraph, *, colour: bool = False) -> Term:
+def find_shapes(mhg: MHGraph, *, color: bool = False) -> Term:
     """Take shapes out of a MHGraph until it has none of the `SHAPES`."""
     term: Term = Term((), mhg)
     for shape in SHAPES:
         while term.rest is not None:
-            found: Term | None = take_out_shape(shape, term.rest, colour=colour)
+            found: Term | None = take_out_shape(shape, term.rest, color=color)
             if found is None:
                 break
             term = Term(term.shapes + found.shapes, found.rest)
@@ -94,17 +94,17 @@ def edges_string(mhg: MHGraph) -> str:
     return ",".join(f"({','.join(map(str, hedge))})" for hedge in hedges)
 
 
-def readable(mhg: MHGraph, *, colour: bool = False) -> str:
+def readable(mhg: MHGraph, *, color: bool = False) -> str:
     """Describe a MHGraph by the shapes in it and the edges that are left.
 
     Args:
         mhg: a MHGraph.
-        colour: if True then show the names of the shapes in colour, for a terminal.
+        color: if True then show the names of the shapes in color, for a terminal.
 
     Example:
         >>> readable(mhgraph([[1, 2], [1, 3], [2, 3], [3, 4]]))
         'Tri(1, 2, 3) + (3,4)'
     """
-    term: Term = find_shapes(mhg, colour=colour)
+    term: Term = find_shapes(mhg, color=color)
     rest: tuple[str, ...] = () if term.rest is None else (edges_string(term.rest),)
     return " + ".join(term.shapes + rest)

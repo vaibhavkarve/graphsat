@@ -1,7 +1,7 @@
 """Draw the figures of the docs' guide pages as SVG files, next to this script.
 
 Run it with ``just figures``. The pages include the SVG files inline, so the figures take
-their fonts from the site and their colours from ``docs/stylesheets/figures.css``, in light
+their fonts from the site and their colors from ``docs/stylesheets/figures.css``, in light
 and in dark mode. The building blocks are the same as those of normal-form's docs.
 
 Every figure is 400 units wide, about the width of a phone. So text of 13.5 units is
@@ -40,7 +40,7 @@ def svg(height: int, label: str, *parts: str) -> str:
 
 
 def text(x: float, y: float, words: str, css: str = "", anchor: str = "middle") -> str:
-    """Draw a line of text that is centred vertically on ``y``."""
+    """Draw a line of text that is centered vertically on ``y``."""
     return f'<text x="{x:g}" y="{y + 5:g}" text-anchor="{anchor}" class="{css}">{words}</text>'
 
 
@@ -110,7 +110,7 @@ def layout(symbols: str, css: str = "") -> tuple[float, float, list[tuple[float,
 
 
 def formula(x: float, y: float, symbols: str, css: str = "", anchor: str = "middle") -> str:
-    """Draw a formula that is centred vertically on ``y``, in TeX's font and spacing.
+    """Draw a formula that is centered vertically on ``y``, in TeX's font and spacing.
 
     ``|`` stands for "or", ``&`` for "and", ``-`` for "not" and ``~`` for "is equivalent to".
     """
@@ -133,7 +133,7 @@ def formula(x: float, y: float, symbols: str, css: str = "", anchor: str = "midd
 
 
 def chip(x: float, y: float, symbols: str, width: float, css: str = "node") -> str:
-    """Draw a clause in a box centred on ``(x, y)``."""
+    """Draw a clause in a box centered on ``(x, y)``."""
     return rect(x - width / 2, y - 16, width, 32, css) + formula(x, y, symbols)
 
 
@@ -315,8 +315,8 @@ def cnf_to_graph() -> str:
 # Plots
 # =====
 # These figures are the output of `normal_form.plotting`, for the example Cnfs of the pages.
-# Only their colours change, to those of the page, so that they work in dark mode too.
-PLOT_COLOURS: dict[str, str] = {
+# Only their colors change, to those of the page, so that they work in dark mode too.
+PLOT_COLORS: dict[str, str] = {
     plotting.ON: "on",
     plotting.INK: "ink",
     plotting.MUTED: "muted",
@@ -357,7 +357,7 @@ def in_words(x: Cnf) -> str:
 
 
 def inline_plot(example: Cnf) -> str:
-    """Plot a Cnf as an ``<svg>`` that takes its colours from the page.
+    """Plot a Cnf as an ``<svg>`` that takes its colors from the page.
 
     An unsatisfiable Cnf always has its unsatisfiable core highlighted.
     """
@@ -375,7 +375,7 @@ def inline_plot(example: Cnf) -> str:
     drawing = re.sub(unwanted, "", drawing, flags=re.DOTALL)
     drawing = re.sub(
         r"#[0-9a-f]{6}(?=[;\"])",
-        lambda colour: f"var(--fig-{PLOT_COLOURS[colour.group()]})",
+        lambda color: f"var(--fig-{PLOT_COLORS[color.group()]})",
         drawing,
     )
     view_box: str = re.findall(r'viewBox="[^"]*"', drawing)[0]

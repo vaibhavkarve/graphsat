@@ -5,6 +5,11 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- American spelling throughout. **Breaking:** the `colour` argument of `readable`, `find_shapes`
+  and `take_out_shape`, and the `Shape.colour` field, are now `color`.
+
 ## 0.4.1 (2026-12-26)
 
 ### Changed

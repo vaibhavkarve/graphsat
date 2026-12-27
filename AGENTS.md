@@ -81,9 +81,13 @@ it. Lead with the command in the README and the docs.
 - No new `# pragma: no cover` to reach coverage. `if __name__ == "__main__":`
   blocks are excluded from coverage already.
 
+## Spelling
+
+- Use American spelling in code, comments and docs: "color", "behavior", "center".
+
 ## Tests
 
-- Test public behaviour and invariants.
+- Test public behavior and invariants.
 - 100% line and branch coverage is enforced on every run, for all Python code in the
   repository: the package, the scripts, the benchmarks, the docs' figures and the tests
   themselves. New code needs a test for every branch. The tests also run each benchmark once,
@@ -123,7 +127,7 @@ it. Lead with the command in the README and the docs.
   examples to `PAGES` there. Annotate variables in them too.
 - `docs/assets/figures/generate.py` draws the figures. After you change it, run `just figures`
   and commit the SVG files. A test fails if they are out of date. Math in figures uses the
-  glyphs in `tex-glyphs.json`, and the colours of `docs/stylesheets/figures.css` work in both
+  glyphs in `tex-glyphs.json`, and the colors of `docs/stylesheets/figures.css` work in both
   light and dark mode.
 - A plot of an unsatisfiable CNF always has its unsatisfiable core highlighted. `generate.py`
   does this by itself for the CNFs in `PLOTS`.

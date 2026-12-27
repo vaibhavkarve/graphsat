@@ -9,7 +9,7 @@ from graphsat.morphism import isomorphism_search, subgraph_search, unique_upto_i
 
 
 def relabeled(g: MHGraph) -> MHGraph:
-    """Return an isomorphic copy, whose Vertices are numbered backwards."""
+    """Return an isomorphic copy, whose Vertices are numbered backward."""
     return mhgraph([[9 - v for v in hedge] for hedge in g.elements()])
 
 

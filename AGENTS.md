@@ -81,6 +81,10 @@ it. Lead with the command in the README and the docs.
 - No new `# pragma: no cover` to reach coverage. `if __name__ == "__main__":`
   blocks are excluded from coverage already.
 
+## Spelling
+
+- Use American spelling in code, comments and docs: "color", "behavior", "center".
+
 ## Tests
 
 - Test public behavior and invariants.

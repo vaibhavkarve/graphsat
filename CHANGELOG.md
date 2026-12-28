@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.6 (2026-12-28)
+
 ### Added
 
 - Added `mhgraph_disjoint_satcheck`, which sat-checks a graph by joining the CNFs on it into one big

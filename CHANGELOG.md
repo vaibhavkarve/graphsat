@@ -5,6 +5,12 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Added
+
+- Added `mhgraph_disjoint_satcheck`, which sat-checks a graph by joining the CNFs on it into one big
+  CNF with no shared variables, and solving that. Its `batch_size` option joins them a few at a time,
+  which is faster on most graphs and uses less memory.
+
 ## 0.4.5 (2026-12-28)
 
 ### Added

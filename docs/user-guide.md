@@ -148,10 +148,11 @@ The CNFs come in random order, unless you pass `randomize=False`.
 | --- | --- |
 | [`graph_rewrite.decompose`][graphsat.graph_rewrite.decompose] | Splits the graph at a vertex into smaller graphs, again and again |
 | [`translation.mhgraph_pysat_satcheck`][graphsat.translation.mhgraph_pysat_satcheck] | Solves every CNF on the graph with [PySAT](https://pysathq.github.io/), and shows a progress bar |
+| [`translation.mhgraph_disjoint_satcheck`][graphsat.translation.mhgraph_disjoint_satcheck] | Joins all the CNFs on the graph into one big CNF, and solves it with PySAT |
 | [`translation.mhgraph_minisat_satcheck`][graphsat.translation.mhgraph_minisat_satcheck] | Solves every CNF on the graph with the `minisat` program |
 | [`translation.mhgraph_bruteforce_satcheck`][graphsat.translation.mhgraph_bruteforce_satcheck] | Tries every assignment for every CNF on the graph |
 
-All four give the same answer. The last three make every CNF, so use them only for small graphs.
+All five give the same answer. The last four make every CNF, so use them only for small graphs.
 `decompose` can often avoid that, because the graphs get smaller first:
 
 ```python
@@ -160,6 +161,44 @@ from graphsat.graph_rewrite import decompose
 chain: MHGraph = mhgraph([[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6], [5, 6, 1], [6, 1, 2]])
 assert decompose(chain)
 ```
+
+## Solve all the CNFs together
+
+[`mhgraph_disjoint_satcheck`][graphsat.translation.mhgraph_disjoint_satcheck] solves many CNFs with
+one call to the solver. First it renames the variables, so that no two CNFs share a variable. Take
+the CNFs (1 or 2) and (not 1 or 2) on a graph with two vertices. The first keeps the variables 1 and
+2. The second moves to 3 and 4, and becomes (not 3 or 4). The big CNF is (1 or 2) and (not 3 or 4).
+
+No variable links one part of the big CNF to another. So the big CNF is satisfiable exactly if every
+CNF in it is, which means that the graph is satisfiable.
+
+```pycon
+>>> from graphsat.translation import mhgraph_disjoint_satcheck
+>>> mhgraph_disjoint_satcheck(triangle)
+SatMHGraph()
+>>> bool(mhgraph_disjoint_satcheck(complete, batch_size=64))
+False
+
+```
+
+By default, one big CNF holds all the CNFs on the graph. With `batch_size=64`, each big CNF holds 64
+of them. Pass a `batch_size` for any graph with more than a few thousand CNFs. Small batches use much
+less memory, and the check stops at the first batch that is unsatisfiable.
+
+### Is it faster?
+
+In timings on small graphs:
+
+- [`decompose`][graphsat.graph_rewrite.decompose] was faster than every satchecker that makes all the
+  CNFs. On the larger graphs it was faster by a factor of 100 or more.
+- With `batch_size=64`, `mhgraph_disjoint_satcheck` was faster than `mhgraph_pysat_satcheck`.
+- With one big CNF for the whole graph, `mhgraph_disjoint_satcheck` was faster than
+  `mhgraph_pysat_satcheck` on some graphs and slower on others. It was slower on the unsatisfiable
+  graphs, and on a satisfiable graph with 262,144 CNFs.
+
+Part of the gain does not come from joining the CNFs. `mhgraph_disjoint_satcheck` also builds each
+CNF as plain integers, which is quicker than building the CNF objects that `mhgraph_pysat_satcheck`
+uses. [`benchmarks/`](performance.md) times the satcheckers side by side.
 
 ## Why is a graph unsatisfiable?
 

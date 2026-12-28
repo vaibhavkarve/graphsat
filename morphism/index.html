@@ -708,6 +708,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#graphsat.morphism.Invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invariant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#graphsat.morphism.graph_image" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -719,10 +730,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#graphsat.morphism.group_by_invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group_by_invariant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#graphsat.morphism.is_immediate_subgraph" class="md-nav__link">
     <span class="md-ellipsis">
       
         is_immediate_subgraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.morphism.isomorphism_invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        isomorphism_invariant
       
     </span>
   </a>
@@ -993,6 +1026,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#graphsat.morphism.Invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invariant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#graphsat.morphism.graph_image" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1004,10 +1048,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#graphsat.morphism.group_by_invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group_by_invariant
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#graphsat.morphism.is_immediate_subgraph" class="md-nav__link">
     <span class="md-ellipsis">
       
         is_immediate_subgraph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphsat.morphism.isomorphism_invariant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        isomorphism_invariant
       
     </span>
   </a>
@@ -1112,6 +1178,32 @@ dictionary from the Vertices of one MHGraph to the Vertices of another.</p>
 
 
 
+<div class="doc doc-object doc-attribute">
+
+
+
+<h2 id="graphsat.morphism.Invariant" class="doc doc-heading">
+            <span class="doc doc-object-name doc-attribute-name">Invariant</span>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Invariant</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="o">...</span><span class="p">],</span> <span class="o">...</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>For each Vertex, the size and multiplicity of every HEdge at it, all sorted.</p>
+
+    </div>
+
+</div>
+
 
 
 
@@ -1215,8 +1307,7 @@ dictionary from the Vertices of one MHGraph to the Vertices of another.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-18">18</a></span>
-<span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-19">19</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-19">19</a></span>
 <span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-20">20</a></span>
 <span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-21">21</a></span>
 <span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-22">22</a></span>
@@ -1226,18 +1317,60 @@ dictionary from the Vertices of one MHGraph to the Vertices of another.</p>
 <span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-26">26</a></span>
 <span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-27">27</a></span>
 <span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-28">28</a></span>
-<span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-29">29</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.graph_image--source--__codelineno-0-18" name="graphsat.morphism.graph_image--source--__codelineno-0-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">graph_image</span><span class="p">(</span><span class="n">translation</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MHGraph</span><span class="p">:</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-19" name="graphsat.morphism.graph_image--source--__codelineno-0-19"></a><span class="w">    </span><span class="sd">"""Return the image of a MHGraph under an injective map of its Vertices.</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-20" name="graphsat.morphism.graph_image--source--__codelineno-0-20"></a>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-21" name="graphsat.morphism.graph_image--source--__codelineno-0-21"></a><span class="sd">    Args:</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-22" name="graphsat.morphism.graph_image--source--__codelineno-0-22"></a><span class="sd">        translation: where each Vertex goes, such as a `Morphism`.</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-23" name="graphsat.morphism.graph_image--source--__codelineno-0-23"></a><span class="sd">        mhg: the MHGraph to be translated.</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-24" name="graphsat.morphism.graph_image--source--__codelineno-0-24"></a>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-25" name="graphsat.morphism.graph_image--source--__codelineno-0-25"></a><span class="sd">    Returns:</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-26" name="graphsat.morphism.graph_image--source--__codelineno-0-26"></a><span class="sd">        A MHGraph formed by mapping the Vertices of `mhg` using `translation`, while</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-27" name="graphsat.morphism.graph_image--source--__codelineno-0-27"></a><span class="sd">        keeping the adjacency of Vertices of `mhg` intact.</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-28" name="graphsat.morphism.graph_image--source--__codelineno-0-28"></a><span class="sd">    """</span>
-<a id="graphsat.morphism.graph_image--source--__codelineno-0-29" name="graphsat.morphism.graph_image--source--__codelineno-0-29"></a>    <span class="k">return</span> <span class="n">mhgraph</span><span class="p">(</span><span class="n">translate_graph</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">translation</span><span class="p">))</span>
+<span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#graphsat.morphism.graph_image--source--__codelineno-0-30">30</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.graph_image--source--__codelineno-0-19" name="graphsat.morphism.graph_image--source--__codelineno-0-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">graph_image</span><span class="p">(</span><span class="n">translation</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MHGraph</span><span class="p">:</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-20" name="graphsat.morphism.graph_image--source--__codelineno-0-20"></a><span class="w">    </span><span class="sd">"""Return the image of a MHGraph under an injective map of its Vertices.</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-21" name="graphsat.morphism.graph_image--source--__codelineno-0-21"></a>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-22" name="graphsat.morphism.graph_image--source--__codelineno-0-22"></a><span class="sd">    Args:</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-23" name="graphsat.morphism.graph_image--source--__codelineno-0-23"></a><span class="sd">        translation: where each Vertex goes, such as a `Morphism`.</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-24" name="graphsat.morphism.graph_image--source--__codelineno-0-24"></a><span class="sd">        mhg: the MHGraph to be translated.</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-25" name="graphsat.morphism.graph_image--source--__codelineno-0-25"></a>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-26" name="graphsat.morphism.graph_image--source--__codelineno-0-26"></a><span class="sd">    Returns:</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-27" name="graphsat.morphism.graph_image--source--__codelineno-0-27"></a><span class="sd">        A MHGraph formed by mapping the Vertices of `mhg` using `translation`, while</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-28" name="graphsat.morphism.graph_image--source--__codelineno-0-28"></a><span class="sd">        keeping the adjacency of Vertices of `mhg` intact.</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-29" name="graphsat.morphism.graph_image--source--__codelineno-0-29"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.graph_image--source--__codelineno-0-30" name="graphsat.morphism.graph_image--source--__codelineno-0-30"></a>    <span class="k">return</span> <span class="n">mhgraph</span><span class="p">(</span><span class="n">translate_graph</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">translation</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="graphsat.morphism.group_by_invariant" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">group_by_invariant</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">group_by_invariant</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">mhgraphs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">],</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]]</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Split MHGraphs into groups with the same <code>isomorphism_invariant</code>.</p>
+<p>Isomorphic MHGraphs always land in the same group. So each group can be searched for
+isomorphic copies on its own, such as in a separate process.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.group_by_invariant--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#graphsat.morphism.group_by_invariant--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#graphsat.morphism.group_by_invariant--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#graphsat.morphism.group_by_invariant--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#graphsat.morphism.group_by_invariant--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#graphsat.morphism.group_by_invariant--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#graphsat.morphism.group_by_invariant--source--__codelineno-0-192">192</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.group_by_invariant--source--__codelineno-0-186" name="graphsat.morphism.group_by_invariant--source--__codelineno-0-186"></a><span class="k">def</span><span class="w"> </span><span class="nf">group_by_invariant</span><span class="p">(</span><span class="n">mhgraphs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]]:</span>
+<a id="graphsat.morphism.group_by_invariant--source--__codelineno-0-187" name="graphsat.morphism.group_by_invariant--source--__codelineno-0-187"></a><span class="w">    </span><span class="sd">"""Split MHGraphs into groups with the same `isomorphism_invariant`.</span>
+<a id="graphsat.morphism.group_by_invariant--source--__codelineno-0-188" name="graphsat.morphism.group_by_invariant--source--__codelineno-0-188"></a>
+<a id="graphsat.morphism.group_by_invariant--source--__codelineno-0-189" name="graphsat.morphism.group_by_invariant--source--__codelineno-0-189"></a><span class="sd">    Isomorphic MHGraphs always land in the same group. So each group can be searched for</span>
+<a id="graphsat.morphism.group_by_invariant--source--__codelineno-0-190" name="graphsat.morphism.group_by_invariant--source--__codelineno-0-190"></a><span class="sd">    isomorphic copies on its own, such as in a separate process.</span>
+<a id="graphsat.morphism.group_by_invariant--source--__codelineno-0-191" name="graphsat.morphism.group_by_invariant--source--__codelineno-0-191"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.group_by_invariant--source--__codelineno-0-192" name="graphsat.morphism.group_by_invariant--source--__codelineno-0-192"></a>    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">mit</span><span class="o">.</span><span class="n">map_reduce</span><span class="p">(</span><span class="n">mhgraphs</span><span class="p">,</span> <span class="n">keyfunc</span><span class="o">=</span><span class="n">isomorphism_invariant</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1345,8 +1478,7 @@ with multiplicity no less than <code>m</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-36">36</a></span>
-<span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-37">37</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-37">37</a></span>
 <span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-38">38</a></span>
 <span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-39">39</a></span>
 <span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-40">40</a></span>
@@ -1361,23 +1493,74 @@ with multiplicity no less than <code>m</code>.</p>
 <span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-49">49</a></span>
 <span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-50">50</a></span>
 <span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-51">51</a></span>
-<span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-52">52</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-36" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-36"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_immediate_subgraph</span><span class="p">(</span><span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-37" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-37"></a><span class="w">    </span><span class="sd">"""Check if the domain MHGraph is an immediate-subgraph of the codomain.</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-38" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-38"></a>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-39" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-39"></a><span class="sd">    We say that the domain MHGraph is an `immediate subgraph` of the codomain MHGraph if</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-40" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-40"></a><span class="sd">    every HEdge in the domain MHGraph (with multiplicity `m`) is in the codomain MHGraph</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-41" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-41"></a><span class="sd">    with multiplicity no less than `m`.</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-42" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-42"></a>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-43" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-43"></a><span class="sd">    Args:</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-44" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-44"></a><span class="sd">        mhg1: the domain MHGraph.</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-45" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-45"></a><span class="sd">        mhg2: the codomain MHGraph.</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-46" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-46"></a>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-47" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-47"></a><span class="sd">    Returns:</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-48" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-48"></a><span class="sd">        `True` if every HEdge of `mhg1` with multiplicity `m` is a HEdge of</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-49" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-49"></a><span class="sd">        `mhg2` with multiplicity no less than `m`, else return `False`.</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-50" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-50"></a>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-51" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-51"></a><span class="sd">    """</span>
-<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-52" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-52"></a>    <span class="k">return</span> <span class="n">mhg1</span> <span class="o">&lt;=</span> <span class="n">mhg2</span>
+<span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-53">53</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-37" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-37"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_immediate_subgraph</span><span class="p">(</span><span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-38" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-38"></a><span class="w">    </span><span class="sd">"""Check if the domain MHGraph is an immediate-subgraph of the codomain.</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-39" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-39"></a>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-40" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-40"></a><span class="sd">    We say that the domain MHGraph is an `immediate subgraph` of the codomain MHGraph if</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-41" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-41"></a><span class="sd">    every HEdge in the domain MHGraph (with multiplicity `m`) is in the codomain MHGraph</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-42" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-42"></a><span class="sd">    with multiplicity no less than `m`.</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-43" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-43"></a>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-44" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-44"></a><span class="sd">    Args:</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-45" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-45"></a><span class="sd">        mhg1: the domain MHGraph.</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-46" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-46"></a><span class="sd">        mhg2: the codomain MHGraph.</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-47" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-47"></a>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-48" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-48"></a><span class="sd">    Returns:</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-49" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-49"></a><span class="sd">        `True` if every HEdge of `mhg1` with multiplicity `m` is a HEdge of</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-50" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-50"></a><span class="sd">        `mhg2` with multiplicity no less than `m`, else return `False`.</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-51" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-51"></a>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-52" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-52"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-53" name="graphsat.morphism.is_immediate_subgraph--source--__codelineno-0-53"></a>    <span class="k">return</span> <span class="n">mhg1</span> <span class="o">&lt;=</span> <span class="n">mhg2</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="graphsat.morphism.isomorphism_invariant" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">isomorphism_invariant</span>
+
+
+</h2>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">isomorphism_invariant</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Invariant</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Return a summary of a MHGraph that does not depend on the names of its Vertices.</p>
+<p>Isomorphic MHGraphs have equal invariants, so two MHGraphs with different invariants are
+not isomorphic. The converse does not hold. It is much cheaper than a search for an
+isomorphism.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_invariant--source--__codelineno-0-183">183</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-172" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-172"></a><span class="k">def</span><span class="w"> </span><span class="nf">isomorphism_invariant</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Invariant</span><span class="p">:</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-173" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-173"></a><span class="w">    </span><span class="sd">"""Return a summary of a MHGraph that does not depend on the names of its Vertices.</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-174" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-174"></a>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-175" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-175"></a><span class="sd">    Isomorphic MHGraphs have equal invariants, so two MHGraphs with different invariants are</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-176" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-176"></a><span class="sd">    not isomorphic. The converse does not hold. It is much cheaper than a search for an</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-177" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-177"></a><span class="sd">    isomorphism.</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-178" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-178"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-179" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-179"></a>    <span class="n">incident</span><span class="p">:</span> <span class="n">defaultdict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-180" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-180"></a>    <span class="k">for</span> <span class="n">hedge</span><span class="p">,</span> <span class="n">multiplicity</span> <span class="ow">in</span> <span class="n">mhg</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-181" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-181"></a>        <span class="k">for</span> <span class="n">vertex</span> <span class="ow">in</span> <span class="n">hedge</span><span class="p">:</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-182" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-182"></a>            <span class="n">incident</span><span class="p">[</span><span class="n">vertex</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">hedge</span><span class="p">),</span> <span class="n">multiplicity</span><span class="p">))</span>
+<a id="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-183" name="graphsat.morphism.isomorphism_invariant--source--__codelineno-0-183"></a>    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">pairs</span><span class="p">))</span> <span class="k">for</span> <span class="n">pairs</span> <span class="ow">in</span> <span class="n">incident</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1529,8 +1712,7 @@ isomorphism else return all.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-99"> 99</a></span>
-<span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-100">100</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-100">100</a></span>
 <span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-101">101</a></span>
 <span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-102">102</a></span>
 <span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-103">103</a></span>
@@ -1555,33 +1737,34 @@ isomorphism else return all.</p>
 <span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-122">122</a></span>
 <span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-123">123</a></span>
 <span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-124">124</a></span>
-<span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-125">125</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-99" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-99"></a><span class="k">def</span><span class="w"> </span><span class="nf">isomorphism_search</span><span class="p">(</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-100" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-100"></a>    <span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">return_all</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-101" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-101"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-102" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-102"></a><span class="w">    </span><span class="sd">"""Brute-force isomorphism-search algorithm extended to MHGraphs.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-103" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-103"></a>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-104" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-104"></a><span class="sd">    Use `subgraph_search()` twice to check if `mhg1` is isomorphic to</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-105" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-105"></a><span class="sd">    `mhg2`. A domain MHGraph and codomain MHGraph are `isomorphic` to each other if</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-106" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-106"></a><span class="sd">    each is a subgraph of the other.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-107" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-107"></a>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-108" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-108"></a><span class="sd">    Args:</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-109" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-109"></a><span class="sd">        mhg1: the domain mhgraph.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-110" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-110"></a><span class="sd">        mhg2: the codomain mhgraph.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-111" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-111"></a><span class="sd">        return_all: if False (default), then return only one witness</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-112" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-112"></a><span class="sd">            isomorphism else return all.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-113" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-113"></a>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-114" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-114"></a><span class="sd">    Returns:</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-115" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-115"></a><span class="sd">        If `mhg1` is indeed isomorphic to `mhg2`, and if `return_all` is</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-116" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-116"></a><span class="sd">        False, then return a `(True, m)`, where `m` is an isomorphism.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-117" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-117"></a><span class="sd">        If `return_all` is True, then return `(True, iterator_of_morphisms)`.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-118" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-118"></a><span class="sd">        If `mhg1` is not isomorphic to `mhg2`, then return `(False, None)`.</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-119" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-119"></a>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-120" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-120"></a><span class="sd">    """</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-121" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-121"></a>    <span class="n">is_subgraph</span><span class="p">:</span> <span class="nb">bool</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-122" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-122"></a>    <span class="n">is_subgraph</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">subgraph_search</span><span class="p">(</span><span class="n">mhg1</span><span class="o">=</span><span class="n">mhg2</span><span class="p">,</span> <span class="n">mhg2</span><span class="o">=</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-123" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-123"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_subgraph</span><span class="p">:</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-124" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-124"></a>        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">None</span>
-<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-125" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-125"></a>    <span class="k">return</span> <span class="n">subgraph_search</span><span class="p">(</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="n">return_all</span><span class="p">)</span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#graphsat.morphism.isomorphism_search--source--__codelineno-0-126">126</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-100" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-100"></a><span class="k">def</span><span class="w"> </span><span class="nf">isomorphism_search</span><span class="p">(</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-101" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-101"></a>    <span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">return_all</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-102" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-102"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-103" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-103"></a><span class="w">    </span><span class="sd">"""Brute-force isomorphism-search algorithm extended to MHGraphs.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-104" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-104"></a>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-105" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-105"></a><span class="sd">    Use `subgraph_search()` twice to check if `mhg1` is isomorphic to</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-106" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-106"></a><span class="sd">    `mhg2`. A domain MHGraph and codomain MHGraph are `isomorphic` to each other if</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-107" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-107"></a><span class="sd">    each is a subgraph of the other.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-108" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-108"></a>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-109" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-109"></a><span class="sd">    Args:</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-110" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-110"></a><span class="sd">        mhg1: the domain mhgraph.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-111" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-111"></a><span class="sd">        mhg2: the codomain mhgraph.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-112" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-112"></a><span class="sd">        return_all: if False (default), then return only one witness</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-113" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-113"></a><span class="sd">            isomorphism else return all.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-114" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-114"></a>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-115" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-115"></a><span class="sd">    Returns:</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-116" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-116"></a><span class="sd">        If `mhg1` is indeed isomorphic to `mhg2`, and if `return_all` is</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-117" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-117"></a><span class="sd">        False, then return a `(True, m)`, where `m` is an isomorphism.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-118" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-118"></a><span class="sd">        If `return_all` is True, then return `(True, iterator_of_morphisms)`.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-119" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-119"></a><span class="sd">        If `mhg1` is not isomorphic to `mhg2`, then return `(False, None)`.</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-120" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-120"></a>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-121" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-121"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-122" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-122"></a>    <span class="n">is_subgraph</span><span class="p">:</span> <span class="nb">bool</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-123" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-123"></a>    <span class="n">is_subgraph</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">subgraph_search</span><span class="p">(</span><span class="n">mhg1</span><span class="o">=</span><span class="n">mhg2</span><span class="p">,</span> <span class="n">mhg2</span><span class="o">=</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-124" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-124"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_subgraph</span><span class="p">:</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-125" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-125"></a>        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">None</span>
+<a id="graphsat.morphism.isomorphism_search--source--__codelineno-0-126" name="graphsat.morphism.isomorphism_search--source--__codelineno-0-126"></a>    <span class="k">return</span> <span class="n">subgraph_search</span><span class="p">(</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="n">return_all</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1740,8 +1923,7 @@ return an iterator of all witnesses.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-55">55</a></span>
-<span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-56">56</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-56">56</a></span>
 <span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-57">57</a></span>
 <span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-58">58</a></span>
 <span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-59">59</a></span>
@@ -1781,48 +1963,49 @@ return an iterator of all witnesses.</p>
 <span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-93">93</a></span>
 <span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-94">94</a></span>
 <span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-95">95</a></span>
-<span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-96">96</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.subgraph_search--source--__codelineno-0-55" name="graphsat.morphism.subgraph_search--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="nf">subgraph_search</span><span class="p">(</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-56" name="graphsat.morphism.subgraph_search--source--__codelineno-0-56"></a>    <span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">return_all</span><span class="p">:</span> <span class="nb">bool</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-57" name="graphsat.morphism.subgraph_search--source--__codelineno-0-57"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-58" name="graphsat.morphism.subgraph_search--source--__codelineno-0-58"></a><span class="w">    </span><span class="sd">"""Brute-force subgraph search algorithm extended to MHGraphs.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-59" name="graphsat.morphism.subgraph_search--source--__codelineno-0-59"></a>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-60" name="graphsat.morphism.subgraph_search--source--__codelineno-0-60"></a><span class="sd">    `mhg1` is a `subgraph` of `mhg2` if there is a Morphism from `mhg1` to `mhg2` such that</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-61" name="graphsat.morphism.subgraph_search--source--__codelineno-0-61"></a><span class="sd">    every HEdge of `mhg1` maps to a unique HEdge of `mhg2`, also accounting for</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-62" name="graphsat.morphism.subgraph_search--source--__codelineno-0-62"></a><span class="sd">    multiplicities. See `multihypergraph.morphisms.subgraphs`.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-63" name="graphsat.morphism.subgraph_search--source--__codelineno-0-63"></a>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-64" name="graphsat.morphism.subgraph_search--source--__codelineno-0-64"></a><span class="sd">    Args:</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-65" name="graphsat.morphism.subgraph_search--source--__codelineno-0-65"></a><span class="sd">        mhg1: the domain mhgraph.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-66" name="graphsat.morphism.subgraph_search--source--__codelineno-0-66"></a><span class="sd">        mhg2: the codomain mhgraph.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-67" name="graphsat.morphism.subgraph_search--source--__codelineno-0-67"></a><span class="sd">        return_all: if False return only one witness Morphism, else</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-68" name="graphsat.morphism.subgraph_search--source--__codelineno-0-68"></a><span class="sd">            return an iterator of all witnesses.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-69" name="graphsat.morphism.subgraph_search--source--__codelineno-0-69"></a>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-70" name="graphsat.morphism.subgraph_search--source--__codelineno-0-70"></a><span class="sd">    Returns:</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-71" name="graphsat.morphism.subgraph_search--source--__codelineno-0-71"></a><span class="sd">        If `mhg1` is not a subgraph of `mhg2`, then return `(False, None)`.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-72" name="graphsat.morphism.subgraph_search--source--__codelineno-0-72"></a><span class="sd">        If it is a subgraph and `return_all` is False, then return</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-73" name="graphsat.morphism.subgraph_search--source--__codelineno-0-73"></a><span class="sd">        `(True, first_morphism_found)`.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-74" name="graphsat.morphism.subgraph_search--source--__codelineno-0-74"></a><span class="sd">        If it is a subgraph and `return_all` is True, then return</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-75" name="graphsat.morphism.subgraph_search--source--__codelineno-0-75"></a><span class="sd">        `(True, iterator_of_all_morphisms_found)`.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-76" name="graphsat.morphism.subgraph_search--source--__codelineno-0-76"></a>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-77" name="graphsat.morphism.subgraph_search--source--__codelineno-0-77"></a><span class="sd">    """</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-78" name="graphsat.morphism.subgraph_search--source--__codelineno-0-78"></a>    <span class="c1"># HEdges of each size must be at least as many in the codomain. This rules out most</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-79" name="graphsat.morphism.subgraph_search--source--__codelineno-0-79"></a>    <span class="c1"># pairs without trying a single map.</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-80" name="graphsat.morphism.subgraph_search--source--__codelineno-0-80"></a>    <span class="n">heuristics</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">MHGraph</span><span class="p">],</span> <span class="nb">int</span><span class="p">]]</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-81" name="graphsat.morphism.subgraph_search--source--__codelineno-0-81"></a>    <span class="n">heuristics</span> <span class="o">=</span> <span class="p">{</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-82" name="graphsat.morphism.subgraph_search--source--__codelineno-0-82"></a>        <span class="s2">"# edges-no-mul"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">mhg</span><span class="p">:</span> <span class="nb">len</span><span class="p">([</span><span class="n">h</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">mhg</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">]),</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-83" name="graphsat.morphism.subgraph_search--source--__codelineno-0-83"></a>        <span class="s2">"# hedges-no-mul"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">mhg</span><span class="p">:</span> <span class="nb">len</span><span class="p">([</span><span class="n">h</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">mhg</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">]),</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-84" name="graphsat.morphism.subgraph_search--source--__codelineno-0-84"></a>    <span class="p">}</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-85" name="graphsat.morphism.subgraph_search--source--__codelineno-0-85"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">value</span><span class="p">(</span><span class="n">mhg1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">value</span><span class="p">(</span><span class="n">mhg2</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">heuristics</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-86" name="graphsat.morphism.subgraph_search--source--__codelineno-0-86"></a>        <span class="k">return</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-87" name="graphsat.morphism.subgraph_search--source--__codelineno-0-87"></a>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-88" name="graphsat.morphism.subgraph_search--source--__codelineno-0-88"></a>    <span class="n">found</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="n">subgraphs</span><span class="p">(</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">)</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-89" name="graphsat.morphism.subgraph_search--source--__codelineno-0-89"></a>    <span class="n">first_morph</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-90" name="graphsat.morphism.subgraph_search--source--__codelineno-0-90"></a>    <span class="n">first_morph</span><span class="p">,</span> <span class="n">found</span> <span class="o">=</span> <span class="n">mit</span><span class="o">.</span><span class="n">spy</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-91" name="graphsat.morphism.subgraph_search--source--__codelineno-0-91"></a>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-92" name="graphsat.morphism.subgraph_search--source--__codelineno-0-92"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">first_morph</span><span class="p">:</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-93" name="graphsat.morphism.subgraph_search--source--__codelineno-0-93"></a>        <span class="k">return</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-94" name="graphsat.morphism.subgraph_search--source--__codelineno-0-94"></a>    <span class="k">if</span> <span class="n">return_all</span><span class="p">:</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-95" name="graphsat.morphism.subgraph_search--source--__codelineno-0-95"></a>        <span class="k">return</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
-<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-96" name="graphsat.morphism.subgraph_search--source--__codelineno-0-96"></a>    <span class="k">return</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">mit</span><span class="o">.</span><span class="n">one</span><span class="p">(</span><span class="n">first_morph</span><span class="p">))</span>
+<span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-96">96</a></span>
+<span class="normal"><a href="#graphsat.morphism.subgraph_search--source--__codelineno-0-97">97</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.subgraph_search--source--__codelineno-0-56" name="graphsat.morphism.subgraph_search--source--__codelineno-0-56"></a><span class="k">def</span><span class="w"> </span><span class="nf">subgraph_search</span><span class="p">(</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-57" name="graphsat.morphism.subgraph_search--source--__codelineno-0-57"></a>    <span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">return_all</span><span class="p">:</span> <span class="nb">bool</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-58" name="graphsat.morphism.subgraph_search--source--__codelineno-0-58"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="kc">None</span> <span class="o">|</span> <span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-59" name="graphsat.morphism.subgraph_search--source--__codelineno-0-59"></a><span class="w">    </span><span class="sd">"""Brute-force subgraph search algorithm extended to MHGraphs.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-60" name="graphsat.morphism.subgraph_search--source--__codelineno-0-60"></a>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-61" name="graphsat.morphism.subgraph_search--source--__codelineno-0-61"></a><span class="sd">    `mhg1` is a `subgraph` of `mhg2` if there is a Morphism from `mhg1` to `mhg2` such that</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-62" name="graphsat.morphism.subgraph_search--source--__codelineno-0-62"></a><span class="sd">    every HEdge of `mhg1` maps to a unique HEdge of `mhg2`, also accounting for</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-63" name="graphsat.morphism.subgraph_search--source--__codelineno-0-63"></a><span class="sd">    multiplicities. See `multihypergraph.morphisms.subgraphs`.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-64" name="graphsat.morphism.subgraph_search--source--__codelineno-0-64"></a>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-65" name="graphsat.morphism.subgraph_search--source--__codelineno-0-65"></a><span class="sd">    Args:</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-66" name="graphsat.morphism.subgraph_search--source--__codelineno-0-66"></a><span class="sd">        mhg1: the domain mhgraph.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-67" name="graphsat.morphism.subgraph_search--source--__codelineno-0-67"></a><span class="sd">        mhg2: the codomain mhgraph.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-68" name="graphsat.morphism.subgraph_search--source--__codelineno-0-68"></a><span class="sd">        return_all: if False return only one witness Morphism, else</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-69" name="graphsat.morphism.subgraph_search--source--__codelineno-0-69"></a><span class="sd">            return an iterator of all witnesses.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-70" name="graphsat.morphism.subgraph_search--source--__codelineno-0-70"></a>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-71" name="graphsat.morphism.subgraph_search--source--__codelineno-0-71"></a><span class="sd">    Returns:</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-72" name="graphsat.morphism.subgraph_search--source--__codelineno-0-72"></a><span class="sd">        If `mhg1` is not a subgraph of `mhg2`, then return `(False, None)`.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-73" name="graphsat.morphism.subgraph_search--source--__codelineno-0-73"></a><span class="sd">        If it is a subgraph and `return_all` is False, then return</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-74" name="graphsat.morphism.subgraph_search--source--__codelineno-0-74"></a><span class="sd">        `(True, first_morphism_found)`.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-75" name="graphsat.morphism.subgraph_search--source--__codelineno-0-75"></a><span class="sd">        If it is a subgraph and `return_all` is True, then return</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-76" name="graphsat.morphism.subgraph_search--source--__codelineno-0-76"></a><span class="sd">        `(True, iterator_of_all_morphisms_found)`.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-77" name="graphsat.morphism.subgraph_search--source--__codelineno-0-77"></a>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-78" name="graphsat.morphism.subgraph_search--source--__codelineno-0-78"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-79" name="graphsat.morphism.subgraph_search--source--__codelineno-0-79"></a>    <span class="c1"># HEdges of each size must be at least as many in the codomain. This rules out most</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-80" name="graphsat.morphism.subgraph_search--source--__codelineno-0-80"></a>    <span class="c1"># pairs without trying a single map.</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-81" name="graphsat.morphism.subgraph_search--source--__codelineno-0-81"></a>    <span class="n">heuristics</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">MHGraph</span><span class="p">],</span> <span class="nb">int</span><span class="p">]]</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-82" name="graphsat.morphism.subgraph_search--source--__codelineno-0-82"></a>    <span class="n">heuristics</span> <span class="o">=</span> <span class="p">{</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-83" name="graphsat.morphism.subgraph_search--source--__codelineno-0-83"></a>        <span class="s2">"# edges-no-mul"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">mhg</span><span class="p">:</span> <span class="nb">len</span><span class="p">([</span><span class="n">h</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">mhg</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">]),</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-84" name="graphsat.morphism.subgraph_search--source--__codelineno-0-84"></a>        <span class="s2">"# hedges-no-mul"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">mhg</span><span class="p">:</span> <span class="nb">len</span><span class="p">([</span><span class="n">h</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">mhg</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">]),</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-85" name="graphsat.morphism.subgraph_search--source--__codelineno-0-85"></a>    <span class="p">}</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-86" name="graphsat.morphism.subgraph_search--source--__codelineno-0-86"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">value</span><span class="p">(</span><span class="n">mhg1</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">value</span><span class="p">(</span><span class="n">mhg2</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">heuristics</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-87" name="graphsat.morphism.subgraph_search--source--__codelineno-0-87"></a>        <span class="k">return</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-88" name="graphsat.morphism.subgraph_search--source--__codelineno-0-88"></a>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-89" name="graphsat.morphism.subgraph_search--source--__codelineno-0-89"></a>    <span class="n">found</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="n">subgraphs</span><span class="p">(</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">)</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-90" name="graphsat.morphism.subgraph_search--source--__codelineno-0-90"></a>    <span class="n">first_morph</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Morphism</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-91" name="graphsat.morphism.subgraph_search--source--__codelineno-0-91"></a>    <span class="n">first_morph</span><span class="p">,</span> <span class="n">found</span> <span class="o">=</span> <span class="n">mit</span><span class="o">.</span><span class="n">spy</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-92" name="graphsat.morphism.subgraph_search--source--__codelineno-0-92"></a>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-93" name="graphsat.morphism.subgraph_search--source--__codelineno-0-93"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">first_morph</span><span class="p">:</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-94" name="graphsat.morphism.subgraph_search--source--__codelineno-0-94"></a>        <span class="k">return</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-95" name="graphsat.morphism.subgraph_search--source--__codelineno-0-95"></a>    <span class="k">if</span> <span class="n">return_all</span><span class="p">:</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-96" name="graphsat.morphism.subgraph_search--source--__codelineno-0-96"></a>        <span class="k">return</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+<a id="graphsat.morphism.subgraph_search--source--__codelineno-0-97" name="graphsat.morphism.subgraph_search--source--__codelineno-0-97"></a>    <span class="k">return</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">mit</span><span class="o">.</span><span class="n">one</span><span class="p">(</span><span class="n">first_morph</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1942,8 +2125,7 @@ elements = n + n(n-1)/2 = n(n+1)/2 ~ O(n^2).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-131">131</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-132">132</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-132">132</a></span>
 <span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-133">133</a></span>
 <span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-134">134</a></span>
 <span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-135">135</a></span>
@@ -1975,40 +2157,41 @@ elements = n + n(n-1)/2 = n(n+1)/2 ~ O(n^2).</p>
 <span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-161">161</a></span>
 <span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-162">162</a></span>
 <span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-163">163</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-164">164</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-131" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-131"></a><span class="k">def</span><span class="w"> </span><span class="nf">unique_upto_equiv</span><span class="p">(</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-132" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-132"></a>    <span class="n">iterable</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Elem</span><span class="p">],</span> <span class="n">equiv</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Elem</span><span class="p">,</span> <span class="n">Elem</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-133" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-133"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Elem</span><span class="p">]:</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-134" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-134"></a><span class="w">    </span><span class="sd">"""Remove elements of iterable that are equivalent to previous elements.</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-135" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-135"></a>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-136" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-136"></a><span class="sd">    Args:</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-137" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-137"></a><span class="sd">        iterable: an iterable of any type (we call this type</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-138" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-138"></a><span class="sd">            Elem).</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-139" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-139"></a><span class="sd">        equiv: an equivalence relation on type Elem.</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-140" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-140"></a>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-141" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-141"></a><span class="sd">    Returns:</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-142" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-142"></a><span class="sd">        An iterator without duplicates (under the equivalence relation).</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-143" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-143"></a>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-144" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-144"></a><span class="sd">    Complexity:</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-145" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-145"></a><span class="sd">        The outer loop traverses at most `n` elements. The inner loop traverses:</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-146" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-146"></a><span class="sd">        0 + 1 + 2 + ... + (n-1) = n(n-1)/2 element at most. Hence, total traversed</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-147" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-147"></a><span class="sd">        elements = n + n(n-1)/2 = n(n+1)/2 ~ O(n^2).</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-148" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-148"></a>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-149" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-149"></a><span class="sd">    Usage:</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-150" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-150"></a><span class="sd">        This can be called on a iterable of MHGraphs with `equiv=isomorphism_search`.</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-151" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-151"></a>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-152" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-152"></a><span class="sd">    Note:</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-153" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-153"></a><span class="sd">        * This function might behave unpredictably if `equiv` is not an equivalence relation.</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-154" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-154"></a><span class="sd">        * This function calls more_itertools.unique_everseen on iterable before processing</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-155" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-155"></a><span class="sd">          it.  This removes any duplicates that can be identified by reflexivity.</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-156" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-156"></a>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-157" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-157"></a><span class="sd">    """</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-158" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-158"></a>    <span class="n">seen</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Elem</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-159" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-159"></a>    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">mit</span><span class="o">.</span><span class="n">unique_everseen</span><span class="p">(</span><span class="n">iterable</span><span class="p">):</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-160" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-160"></a>        <span class="n">equiv_to_seen</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-161" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-161"></a>        <span class="n">equiv_to_seen</span> <span class="o">=</span> <span class="p">(</span><span class="n">equiv</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">seen_element</span><span class="p">)</span> <span class="k">for</span> <span class="n">seen_element</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">)</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-162" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-162"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">equiv_to_seen</span><span class="p">):</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-163" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-163"></a>            <span class="n">seen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
-<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-164" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-164"></a>            <span class="k">yield</span> <span class="n">element</span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-164">164</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_equiv--source--__codelineno-0-165">165</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-132" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-132"></a><span class="k">def</span><span class="w"> </span><span class="nf">unique_upto_equiv</span><span class="p">(</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-133" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-133"></a>    <span class="n">iterable</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Elem</span><span class="p">],</span> <span class="n">equiv</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Elem</span><span class="p">,</span> <span class="n">Elem</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-134" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-134"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Elem</span><span class="p">]:</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-135" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-135"></a><span class="w">    </span><span class="sd">"""Remove elements of iterable that are equivalent to previous elements.</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-136" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-136"></a>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-137" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-137"></a><span class="sd">    Args:</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-138" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-138"></a><span class="sd">        iterable: an iterable of any type (we call this type</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-139" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-139"></a><span class="sd">            Elem).</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-140" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-140"></a><span class="sd">        equiv: an equivalence relation on type Elem.</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-141" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-141"></a>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-142" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-142"></a><span class="sd">    Returns:</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-143" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-143"></a><span class="sd">        An iterator without duplicates (under the equivalence relation).</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-144" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-144"></a>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-145" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-145"></a><span class="sd">    Complexity:</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-146" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-146"></a><span class="sd">        The outer loop traverses at most `n` elements. The inner loop traverses:</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-147" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-147"></a><span class="sd">        0 + 1 + 2 + ... + (n-1) = n(n-1)/2 element at most. Hence, total traversed</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-148" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-148"></a><span class="sd">        elements = n + n(n-1)/2 = n(n+1)/2 ~ O(n^2).</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-149" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-149"></a>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-150" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-150"></a><span class="sd">    Usage:</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-151" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-151"></a><span class="sd">        This can be called on a iterable of MHGraphs with `equiv=isomorphism_search`.</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-152" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-152"></a>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-153" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-153"></a><span class="sd">    Note:</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-154" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-154"></a><span class="sd">        * This function might behave unpredictably if `equiv` is not an equivalence relation.</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-155" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-155"></a><span class="sd">        * This function calls more_itertools.unique_everseen on iterable before processing</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-156" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-156"></a><span class="sd">          it.  This removes any duplicates that can be identified by reflexivity.</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-157" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-157"></a>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-158" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-158"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-159" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-159"></a>    <span class="n">seen</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Elem</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-160" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-160"></a>    <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">mit</span><span class="o">.</span><span class="n">unique_everseen</span><span class="p">(</span><span class="n">iterable</span><span class="p">):</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-161" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-161"></a>        <span class="n">equiv_to_seen</span><span class="p">:</span> <span class="n">Iterator</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-162" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-162"></a>        <span class="n">equiv_to_seen</span> <span class="o">=</span> <span class="p">(</span><span class="n">equiv</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">seen_element</span><span class="p">)</span> <span class="k">for</span> <span class="n">seen_element</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">)</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-163" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-163"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">equiv_to_seen</span><span class="p">):</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-164" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-164"></a>            <span class="n">seen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+<a id="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-165" name="graphsat.morphism.unique_upto_equiv--source--__codelineno-0-165"></a>            <span class="k">yield</span> <span class="n">element</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2031,23 +2214,43 @@ elements = n + n(n-1)/2 = n(n+1)/2 ~ O(n^2).</p>
     <div class="doc doc-contents ">
 
         <p>Remove isomorphic duplicates of MHGraphs from the iterable.</p>
+<p>Each MHGraph is compared only with the earlier ones that have the same
+<code>isomorphism_invariant</code>.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/morphism.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-167">167</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-168">168</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-169">169</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-170">170</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-171">171</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-172">172</a></span>
-<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-173">173</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-167" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-167"></a><span class="k">def</span><span class="w"> </span><span class="nf">unique_upto_isom</span><span class="p">(</span><span class="n">mhgraph_iterable</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
-<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-168" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-168"></a><span class="w">    </span><span class="sd">"""Remove isomorphic duplicates of MHGraphs from the iterable."""</span>
-<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-169" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-169"></a>
-<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-170" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-170"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_isomorphic</span><span class="p">(</span><span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-171" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-171"></a>        <span class="k">return</span> <span class="n">isomorphism_search</span><span class="p">(</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-172" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-172"></a>
-<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-173" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-173"></a>    <span class="k">return</span> <span class="n">unique_upto_equiv</span><span class="p">(</span><span class="n">mhgraph_iterable</span><span class="p">,</span> <span class="n">is_isomorphic</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#graphsat.morphism.unique_upto_isom--source--__codelineno-0-210">210</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-195" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-195"></a><span class="k">def</span><span class="w"> </span><span class="nf">unique_upto_isom</span><span class="p">(</span><span class="n">mhgraph_iterable</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-196" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-196"></a><span class="w">    </span><span class="sd">"""Remove isomorphic duplicates of MHGraphs from the iterable.</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-197" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-197"></a>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-198" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-198"></a><span class="sd">    Each MHGraph is compared only with the earlier ones that have the same</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-199" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-199"></a><span class="sd">    `isomorphism_invariant`.</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-200" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-200"></a><span class="sd">    """</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-201" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-201"></a>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-202" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-202"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">is_isomorphic</span><span class="p">(</span><span class="n">mhg1</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-203" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-203"></a>        <span class="k">return</span> <span class="n">isomorphism_search</span><span class="p">(</span><span class="n">mhg1</span><span class="p">,</span> <span class="n">mhg2</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-204" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-204"></a>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-205" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-205"></a>    <span class="n">seen</span><span class="p">:</span> <span class="n">defaultdict</span><span class="p">[</span><span class="n">Invariant</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-206" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-206"></a>    <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">mhgraph_iterable</span><span class="p">:</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-207" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-207"></a>        <span class="n">similar</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]</span> <span class="o">=</span> <span class="n">seen</span><span class="p">[</span><span class="n">isomorphism_invariant</span><span class="p">(</span><span class="n">g</span><span class="p">)]</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-208" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-208"></a>        <span class="k">if</span> <span class="n">g</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">similar</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">is_isomorphic</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">other</span><span class="p">)</span> <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="n">similar</span><span class="p">):</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-209" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-209"></a>            <span class="n">similar</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<a id="graphsat.morphism.unique_upto_isom--source--__codelineno-0-210" name="graphsat.morphism.unique_upto_isom--source--__codelineno-0-210"></a>            <span class="k">yield</span> <span class="n">g</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

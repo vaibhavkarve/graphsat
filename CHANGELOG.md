@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.7 (2026-12-28)
+
 ### Fixed
 
 - The searches no longer list graphs that have no CNF on them, in which an edge occurs more often

@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.5 (2026-12-28)
+
 ### Added
 
 - `graphsat.morphism.isomorphism_invariant` and `group_by_invariant`, which split graphs into

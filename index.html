@@ -1264,8 +1264,8 @@ other commands and the files.</p>
   and multi-hyperedges. It includes an API for reading, parsing and defining new instances.</li>
 <li>It translates between CNFs and multi-hypergraphs. The CNFs themselves come from <code>normal-form</code>.</li>
 <li>For satisfiability of graphs, it contains a bruteforce algorithm, an implementation that uses
-  the open-source sat-solver <a href="https://pysathq.github.io/">PySAT</a>, and an implementation using the
-  <a href="http://minisat.se/">MiniSat</a> solver.</li>
+  the open-source sat-solver <a href="https://pysathq.github.io/">PySAT</a>, one that solves all the CNFs on a
+  graph as one big CNF, and one using the <a href="http://minisat.se/">MiniSat</a> solver.</li>
 <li>The graphs, the maps between them, and the searches for subgraphs and isomorphisms come from
   <a href="https://vaibhavkarve.github.io/multihypergraph/">multihypergraph</a>. On top of these, <code>graphsat</code>
   encodes local rewriting rules, and searches in parallel for forbidden structures.</li>

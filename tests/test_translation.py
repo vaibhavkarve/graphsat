@@ -1,5 +1,6 @@
 from collections import Counter as counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from functools import partial
 
 import pytest
 from hypothesis import example, given, settings
@@ -23,6 +24,7 @@ from graphsat.translation import (
     is_oversaturated,
     lits_from_vertex,
     mhgraph_bruteforce_satcheck,
+    mhgraph_disjoint_satcheck,
     mhgraph_from_cnf,
     mhgraph_hyperbolic_satcheck,
     mhgraph_minisat_satcheck,
@@ -231,6 +233,8 @@ SATCHECKERS: list[Callable[[MHGraph], MHGraphSatResult]] = [
     mhgraph_pysat_satcheck,
     mhgraph_bruteforce_satcheck,
     mhgraph_minisat_satcheck,
+    mhgraph_disjoint_satcheck,
+    partial(mhgraph_disjoint_satcheck, batch_size=3),
 ]
 
 
@@ -343,6 +347,38 @@ def test_cnfs_from_mhgraph_are_counted_and_supported(mhg: MHGraph) -> None:
     assert set(cnfs_from_mhgraph(mhg)) == set(cnfs)
     # Translating back gives the same MHGraph, unless the Cnf can be reduced.
     assert all(mhgraph_from_cnf(x) == mhg for x in cnfs if tauto_reduce(x) == x)
+
+
+@given(mhg=small_mhgraphs, batch_size=st.none() | st.integers(1, 100))
+def test_disjoint_satcheck_finds_the_first_unsat_cnf(
+    mhg: MHGraph, batch_size: int | None
+) -> None:
+    result: MHGraphSatResult = mhgraph_disjoint_satcheck(mhg, batch_size=batch_size)
+    unsat: Iterator[Cnf] = (
+        x for x in cnfs_from_mhgraph(mhg, randomize=False) if not cnf_pysat_satcheck(x)
+    )
+    if isinstance(result, UnsatMHGraph):
+        assert result.unsat_cnf.cnf == next(unsat)
+    elif isinstance(result, SatMHGraph):
+        assert next(unsat, None) is None
+
+
+def test_disjoint_satcheck_keeps_large_vertex_names() -> None:
+    big: int = 10**6
+    result: MHGraphSatResult = mhgraph_disjoint_satcheck(mhgraph([[big], [big]]))
+    assert isinstance(result, UnsatMHGraph)
+    assert result.unsat_cnf.cnf == cnf([[big], [-big]])
+
+
+@pytest.mark.parametrize("batch_size", [0, -1])
+def test_disjoint_satcheck_refuses_an_empty_batch(batch_size: int) -> None:
+    with pytest.raises(ValueError, match="batch_size"):
+        mhgraph_disjoint_satcheck(mhgraph([[1]]), batch_size=batch_size)
+
+
+def test_batch_size_is_keyword_only() -> None:
+    with pytest.raises(TypeError):
+        mhgraph_disjoint_satcheck(mhgraph([[1]]), 1)  # ty: ignore[too-many-positional-arguments]
 
 
 def test_randomize_is_keyword_only() -> None:

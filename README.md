@@ -132,8 +132,8 @@ Currently, `graphsat` implements the following algorithms.
   and multi-hyperedges. It includes an API for reading, parsing and defining new instances.
 - It translates between CNFs and multi-hypergraphs. The CNFs themselves come from `normal-form`.
 - For satisfiability of graphs, it contains a bruteforce algorithm, an implementation that uses
-  the open-source sat-solver [PySAT](https://pysathq.github.io/), and an implementation using the
-  [MiniSat](http://minisat.se/) solver.
+  the open-source sat-solver [PySAT](https://pysathq.github.io/), one that solves all the CNFs on a
+  graph as one big CNF, and one using the [MiniSat](http://minisat.se/) solver.
 - The graphs, the maps between them, and the searches for subgraphs and isomorphisms come from
   [multihypergraph](https://vaibhavkarve.github.io/multihypergraph/). On top of these, `graphsat`
   encodes local rewriting rules, and searches in parallel for forbidden structures.

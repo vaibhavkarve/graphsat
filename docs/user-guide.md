@@ -254,10 +254,26 @@ replace one with the other inside a larger graph:
 >>> from graphsat.operations import graph_equisat_mod_sphr, graph_or
 >>> graph_equisat_mod_sphr(graph_or(mhgraph([[2]]), mhgraph([[3]])), mhgraph([[2, 3]]))
 True
->>> graph_equisat_mod_sphr(mhgraph([[2, 3]]), mhgraph([[2, 3], [2, 3]]))
-False
 
 ```
+
+If the check fails, the result counts as false and says why. Here one copy of an edge is compared
+with two copies:
+
+```pycon
+>>> from graphsat.operations import NotEquisat
+>>> failure: NotEquisat = graph_equisat_mod_sphr(mhgraph([[2, 3]]), mhgraph([[2, 3], [2, 3]]))
+>>> bool(failure)
+False
+>>> failure.side
+<Side.GRAPH2: 'graph2'>
+
+```
+
+`failure.side` says that the problem is a CNF of the second graph. That CNF is
+`failure.counterexample.cnf`, and no CNF of the first graph implies it. For each CNF of the first
+graph, `failure.counterexample.assignments` gives an assignment that makes the CNF of the second
+graph false, while the CNF of the first graph can still be true.
 
 ## Compare graphs
 

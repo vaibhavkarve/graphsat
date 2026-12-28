@@ -2,7 +2,9 @@
 
 import itertools as it
 from collections.abc import Iterator
-from typing import assert_never, cast
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Literal, assert_never, cast
 
 from multipledispatch import dispatch
 from normal_form import cnf, prop, sat
@@ -92,38 +94,101 @@ def graph_and(set1: set[cnf.Cnf], set2: set[cnf.Cnf]) -> set[cnf.Cnf]:
     return set(conjunction_reduced)
 
 
-def graphs_equisat_a_bot(graph1: set[cnf.Cnf], graph2: set[cnf.Cnf]) -> bool:
-    """Check ∀ x₁ ∈ G₁, ∃ x₂ ∈ G₂, ∀ a ∈ A, x₁[a] ~ ⊥ → x₂[a] ~ ⊥."""
-    particular_x1: cnf.Cnf = graph1.pop()
-    graph1.add(particular_x1)  # add it back in.
+@dataclass(frozen=True)
+class Counterexample:
+    """A Cnf of one set that no Cnf of the other set implies. It counts as false.
 
-    assignments: list[cnf.Assignment]
-    assignments = list(sat.generate_assignments(particular_x1))
+    Attributes:
+       cnf: the Cnf x₁ of the first set.
+       assignments: for every Cnf x₂ of the second set, an Assignment that makes x₁ false
+          and that x₂ can survive: x₂ stays satisfiable after the Assignment is made.
+    """
 
-    def cnf1_falsified(cnf1: cnf.Cnf, assignment: cnf.Assignment) -> bool:
-        cnf1_assigned: cnf.Cnf = cnf.assign(cnf1, assignment)
-        assert all(map(lambda lit: isinstance(lit, cnf.Bool), cnf.lits(cnf1_assigned)))
-        return not sat.cnf_pysat_satcheck(cnf1_assigned)
+    cnf: cnf.Cnf
+    assignments: dict[cnf.Cnf, cnf.Assignment] = field(hash=False)
 
-    def cnf2_falsified(cnf2: cnf.Cnf, assignment: cnf.Assignment) -> bool:
-        return not sat.cnf_pysat_satcheck(cnf.assign(cnf2, assignment))
+    def __bool__(self) -> Literal[False]:
+        """Return `False`, since the check failed."""
+        return False
 
-    return all(
-        any(
-            all(cnf2_falsified(cnf2, a) for a in assignments if cnf1_falsified(cnf1, a))
-            for cnf2 in graph2
-        )
-        for cnf1 in graph1
-    )
+
+class Side(Enum):
+    """One of the two arguments of `graph_equisat_mod_sphr`."""
+
+    GRAPH1 = "graph1"
+    GRAPH2 = "graph2"
+
+
+@dataclass(frozen=True)
+class NotEquisat:
+    """Why `graph_equisat_mod_sphr` could not show two graphs equisatisfiable.
+
+    It counts as false.
+
+    Attributes:
+       side: the argument that `counterexample.cnf` belongs to. No Cnf of the other
+          argument implies it.
+       counterexample: the Cnf, with an Assignment for every Cnf of the other argument.
+    """
+
+    side: Side
+    counterexample: Counterexample
+
+    def __bool__(self) -> Literal[False]:
+        """Return `False`, since the check failed."""
+        return False
+
+
+def graphs_equisat_a_bot(
+    graph1: set[cnf.Cnf], graph2: set[cnf.Cnf]
+) -> Literal[True] | Counterexample:
+    """Check ∀ x₁ ∈ G₁, ∃ x₂ ∈ G₂, ∀ a ∈ A, x₁[a] ~ ⊥ → x₂[a] ~ ⊥.
+
+    In words: every Cnf of `graph1` is implied by some Cnf of `graph2`.
+
+    Args:
+       graph1: the set of Cnfs G₁.
+       graph2: the set of Cnfs G₂.
+
+    Return:
+       `True`, or a `Counterexample` that holds a Cnf x₁ for which no x₂ works.
+    """
+
+    def falsified(cnf_instance: cnf.Cnf, assignment: cnf.Assignment) -> bool:
+        return not sat.cnf_pysat_satcheck(cnf.assign(cnf_instance, assignment))
+
+    for cnf1 in graph1:
+        # The assignments a with x₁[a] ~ ⊥, over the variables of x₁ itself.
+        falsifying: list[cnf.Assignment] = [
+            a for a in sat.generate_assignments(cnf1) if falsified(cnf1, a)
+        ]
+        escapes: dict[cnf.Cnf, cnf.Assignment] = {}
+        for cnf2 in graph2:
+            escape: cnf.Assignment | None = next(
+                (a for a in falsifying if not falsified(cnf2, a)), None
+            )
+            if escape is None:
+                break
+            escapes[cnf2] = escape
+        else:
+            return Counterexample(cnf1, escapes)
+    return True
 
 
 def graph_equisat_mod_sphr(
     graph1: MHGraph | set[cnf.Cnf], graph2: MHGraph | set[cnf.Cnf]
-) -> bool:
+) -> Literal[True] | NotEquisat:
     """Check graphs are equisat by the A⊥ criterion.
 
     This helps us conclude that Sphr∧G₁ is equisat to Sphr∧G₂ by the ⊥
     criterion.
+
+    Args:
+       graph1: a MHGraph, or a set of Cnfs.
+       graph2: a MHGraph, or a set of Cnfs.
+
+    Return:
+       `True`, or a `NotEquisat` that says which side failed and holds a counterexample.
     """
     if not isinstance(graph1, set):
         graph1 = set(translation.cnfs_from_mhgraph(mhgraph(graph1)))
@@ -131,9 +196,13 @@ def graph_equisat_mod_sphr(
         graph2 = set(translation.cnfs_from_mhgraph(mhgraph(graph2)))
 
     assert graph1 and graph2
-    return graphs_equisat_a_bot(graph1, graph2) and graphs_equisat_a_bot(
-        graph1=graph2, graph2=graph1
-    )
+    forward: Literal[True] | Counterexample = graphs_equisat_a_bot(graph1, graph2)
+    if isinstance(forward, Counterexample):
+        return NotEquisat(Side.GRAPH1, forward)
+    backward: Literal[True] | Counterexample = graphs_equisat_a_bot(graph2, graph1)
+    if isinstance(backward, Counterexample):
+        return NotEquisat(Side.GRAPH2, backward)
+    return True
 
 
 EDGE_SMOOTH: GraphNode = GraphNode(

@@ -5,9 +5,26 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Added
+
 - Added `mhgraph_disjoint_satcheck`, which sat-checks a graph by joining the CNFs on it into one big
   CNF with no shared variables, and solving that. Its `batch_size` option joins them a few at a time,
   which is faster on most graphs and uses less memory.
+
+## 0.4.4 (2026-12-28)
+
+### Changed
+
+- When `graphs_equisat_a_bot` or `graph_equisat_mod_sphr` fails, it now says why. The first
+  returns a `Counterexample`: a CNF of the first set that no CNF of the second set implies, with
+  an assignment for each CNF of the second set. The second returns a `NotEquisat`, which also
+  says which side the CNF is on. Both count as false, but no longer compare equal to `False`.
+  Use `bool(result)` for that.
+
+### Fixed
+
+- `graphs_equisat_a_bot` no longer raises an `AssertionError` or gives an answer that varies
+  from run to run when the CNFs of the first set use different variables.
 
 ## 0.4.3 (2026-12-27)
 

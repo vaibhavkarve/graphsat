@@ -5,6 +5,12 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Fixed
+
+- The searches no longer list graphs that have no CNF on them, in which an edge occurs more often
+  than there are distinct clauses on it. `reduce-criminals` and searches with repeated edges could
+  write such graphs. `criminal_status` now reports them as `"no-cnf"`.
+
 ## 0.4.6 (2026-12-28)
 
 ### Added

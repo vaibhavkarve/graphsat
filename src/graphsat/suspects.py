@@ -14,6 +14,7 @@ from collections.abc import Iterator
 from typing import Literal, NamedTuple, TypeAlias
 
 from graphsat.mhgraph import MHGraph, mhgraph
+from graphsat.translation import is_oversaturated
 
 EdgeSizes: TypeAlias = Literal["Mixed", "Pure"]
 """`Mixed` for edges of size 2 and 3, or `Pure` for edges of size 3 only."""
@@ -103,11 +104,16 @@ def suspects_with_edges(search: Search, edges: int) -> Iterator[MHGraph]:
     ]
     output: str = subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True).stdout
     for line in output.splitlines():
-        yield mhgraph_from_graph6(line, search.vertices)
+        suspect: MHGraph = mhgraph_from_graph6(line, search.vertices)
+        if not is_oversaturated(suspect):  # With repeats, an edge can occur too often.
+            yield suspect
 
 
 def generate_suspects(search: Search) -> Iterator[MHGraph]:
     """List all suspects of a search, one of each kind up to isomorphism.
+
+    Graphs with no Cnf on them are left out: those in which an edge occurs more often than
+    there are distinct clauses on it.
 
     Raises:
         FileNotFoundError: If nauty is not installed.

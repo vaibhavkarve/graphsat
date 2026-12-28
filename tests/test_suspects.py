@@ -16,6 +16,7 @@ from graphsat.suspects import (
     generate_suspects,
     mhgraph_from_graph6,
 )
+from graphsat.translation import is_oversaturated
 
 DATA: Path = Path(__file__).resolve().parents[1] / "data"
 SIZES: dict[EdgeSizes, tuple[int, ...]] = {"Mixed": (2, 3), "Pure": (3,)}
@@ -76,3 +77,9 @@ def test_missing_nauty(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PATH", "")
     with pytest.raises(FileNotFoundError, match="apt-get install nauty"):
         genbg_command()
+
+
+def test_suspects_have_cnfs() -> None:
+    # Three vertices and five or more edges leave room for an edge to occur five times.
+    search: Search = Search(2, 5, 7, "Mixed", "Multi")
+    assert not any(map(is_oversaturated, generate_suspects(search)))

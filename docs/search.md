@@ -53,6 +53,9 @@ with the same arguments:
 
 A step reads the file of the step before it, and stops if that file is empty.
 
+No file holds a graph that has no CNF on it, such as one edge five times: an edge between two vertices
+has only four distinct clauses.
+
 Two more commands work on the whole `data/` folder. `triangulations` reads a file that is in the
 repository and not in the installed program, so run it in a copy of the repository, or point `--data`
 at its `data/` folder.

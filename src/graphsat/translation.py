@@ -13,7 +13,8 @@ MHGraph sat-solvers:
 
 1. mhgraph_bruteforce_satcheck: easiest to understand and reason about.
 2. mhgraph_pysat_satcheck: faster.
-3. mhgraph_minisat_satcheck: slowest.
+3. mhgraph_disjoint_satcheck: joins all the Cnfs into one, and solves that.
+4. mhgraph_minisat_satcheck: slowest.
 
 Each of these returns evidence, not a bare bool. A satisfiable MHGraph gives a `SatMHGraph`,
 which counts as true. An unsatisfiable one gives an `UnsatMHGraph`, which holds a Cnf on the
@@ -27,7 +28,7 @@ import functools as ft
 import itertools as it
 import math
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from typing import Literal, TypeAlias, cast
 
@@ -53,6 +54,7 @@ from normal_form.sat import (
     cnf_minisat_satcheck,
     cnf_pysat_satcheck,
 )
+from pysat.solvers import Minisat22
 from tqdm import tqdm
 
 from graphsat import graph
@@ -476,6 +478,106 @@ def mhgraph_pysat_satcheck(
         leave=False,
     )
     return _satcheck(mhgraph_instance, cnf_pysat_satcheck, progress_bar)
+
+
+_IntCnf: TypeAlias = tuple[tuple[int, ...], ...]
+"""The Clauses of a Cnf as plain ints, the form that PySAT solves."""
+
+
+def _satisfiable_together(cnfs: Sequence[_IntCnf], num_vertices: int) -> bool:
+    """Whether Cnfs are all satisfiable, found by solving one big Cnf.
+
+    Each Cnf gets Variables of its own: those of the Cnf at index `i` are moved up by
+    `i * num_vertices`. So the big Cnf is satisfiable exactly if every one of `cnfs` is.
+
+    Args:
+        cnfs: the Clauses of each Cnf, on Variables `1` to `num_vertices`.
+        num_vertices: the largest Variable that the Cnfs use.
+
+    Returns:
+        Whether the big Cnf is satisfiable.
+    """
+    with Minisat22() as solver:
+        for index, clauses in enumerate(cnfs):
+            shift: int = index * num_vertices
+            solver.append_formula(
+                [lit + shift if lit > 0 else lit - shift for lit in clause_instance]
+                for clause_instance in clauses
+            )
+        return solver.solve()
+
+
+def _first_unsat_of(cnfs: Sequence[_IntCnf], num_vertices: int) -> _IntCnf:
+    """Find the first unsatisfiable Cnf among `cnfs`, by solving halves of the list.
+
+    Args:
+        cnfs: the Clauses of each Cnf. At least one of them is unsatisfiable.
+        num_vertices: the largest Variable that the Cnfs use.
+
+    Returns:
+        The Clauses of the first unsatisfiable Cnf.
+    """
+    while len(cnfs) > 1:
+        half: int = len(cnfs) // 2
+        first: Sequence[_IntCnf] = cnfs[:half]
+        cnfs = cnfs[half:] if _satisfiable_together(first, num_vertices) else first
+    return cnfs[0]
+
+
+def mhgraph_disjoint_satcheck(
+    mhgraph_instance: MHGraph, *, batch_size: int | None = None
+) -> MHGraphSatResult:
+    """Sat-check a MHGraph by solving its Cnfs together, as one big Cnf.
+
+    Each Cnf on the MHGraph is translated to Variables that no other Cnf uses, and the
+    big Cnf has the Clauses of all of them. It is satisfiable exactly if every Cnf on the
+    MHGraph is. PySAT's Minisat22 solver solves it.
+
+    Args:
+        mhgraph_instance: a MHGraph.
+        batch_size: how many Cnfs to join into each big Cnf. `None` (default) joins all
+            of them into one, which has `number_of_cnfs(mhgraph_instance)` times as many
+            Clauses as the MHGraph has HEdges. A small number, such as 64, uses much less
+            memory, and can stop at the first unsatisfiable batch.
+
+    Returns:
+        A `SatMHGraph` (true) if `mhgraph_instance` is satisfiable. Else an
+        `UnsatMHGraph` or an `OversaturatedMHGraph` (both false). The `UnsatMHGraph`
+        holds the first unsatisfiable Cnf, in the order of
+        `cnfs_from_mhgraph(mhgraph_instance, randomize=False)`.
+
+    Raises:
+        ValueError: If `batch_size` is less than 1.
+
+    """
+    if batch_size is not None and batch_size < 1:
+        raise ValueError("batch_size should be at least 1.")
+    oversaturated: HEdge | None = is_oversaturated(mhgraph_instance)
+    if oversaturated is not None:
+        return OversaturatedMHGraph(oversaturated)
+
+    # Number the vertices 1 to n, so that the big Cnf skips no Variables.
+    names: list[graph.Vertex] = sorted(vertices(mhgraph_instance))
+    numbers: dict[int, int] = {name: number for number, name in enumerate(names, start=1)}
+    # The same Cnfs as `cnfs_from_mhgraph` makes, in the same order, but as plain ints.
+    choices: list[Iterator[_IntCnf]] = [
+        it.combinations(
+            it.product(*((numbers[v], -numbers[v]) for v in edge)),
+            multiplicity,
+        )
+        for edge, multiplicity in mhgraph_instance.items()
+    ]
+    cnfs: Iterator[_IntCnf]
+    cnfs = (tuple(it.chain.from_iterable(choice)) for choice in it.product(*choices))
+
+    for batch in mit.chunked(cnfs, batch_size):
+        if not _satisfiable_together(batch, len(names)):
+            unsat: Cnf = cnf(
+                [names[x - 1] if x > 0 else -names[-x - 1] for x in clause_instance]
+                for clause_instance in _first_unsat_of(batch, len(names))
+            )
+            return _first_unsat([cnf_pysat_satcheck(unsat)])
+    return SatMHGraph()
 
 
 def is_hyperbolic(cnf_instance: Cnf) -> bool:

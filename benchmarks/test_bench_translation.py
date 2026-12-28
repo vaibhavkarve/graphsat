@@ -13,6 +13,7 @@ from graphsat.mhgraph import MHGraph
 from graphsat.translation import (
     cnfs_from_mhgraph,
     mhgraph_bruteforce_satcheck,
+    mhgraph_disjoint_satcheck,
     mhgraph_from_cnf,
     mhgraph_minisat_satcheck,
     mhgraph_pysat_satcheck,
@@ -22,6 +23,8 @@ from graphsat.translation import (
 SOLVERS: dict[str, Callable[[MHGraph], object]] = {
     "bruteforce": partial(mhgraph_bruteforce_satcheck, randomize=False),
     "pysat": partial(mhgraph_pysat_satcheck, randomize=False),
+    "disjoint": mhgraph_disjoint_satcheck,
+    "disjoint_batch64": partial(mhgraph_disjoint_satcheck, batch_size=64),
 }
 
 

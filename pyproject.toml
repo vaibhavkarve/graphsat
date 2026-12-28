@@ -1,6 +1,6 @@
 [project]
 name = "graphsat"
-version = "0.4.5"
+version = "0.4.6"
 description = "Search for unsatisfiable graphs: a command-line program for graph satisfiability"
 authors = [
   { name = "Vaibhav Karve", email = "vkarve@protonmail.com" },
@@ -31,6 +31,7 @@ dependencies = [
   "multihypergraph>=0.2,<0.3",
   "multipledispatch>=0.6,<2",
   "normal-form>=0.7,<0.8",
+  "python-sat>=1.8.dev0,<2",
   "tabulate>=0.8.10,<0.11",
   "tqdm>=4.66.3,<5",
 ]

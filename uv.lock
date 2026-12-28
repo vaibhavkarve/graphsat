@@ -688,7 +688,7 @@ wheels = [
 
 [[package]]
 name = "graphsat"
-version = "0.4.5"
+version = "0.4.6"
 source = { editable = "." }
 default-groups = ["dev", "docs"]
 dependencies = [
@@ -698,6 +698,7 @@ dependencies = [
     { name = "multihypergraph" },
     { name = "multipledispatch" },
     { name = "normal-form" },
+    { name = "python-sat" },
     { name = "tabulate" },
     { name = "tqdm" },
 ]
@@ -729,6 +730,7 @@ requires-dist = [
     { name = "multihypergraph", specifier = ">=0.2,<0.3" },
     { name = "multipledispatch", specifier = ">=0.6,<2" },
     { name = "normal-form", specifier = ">=0.7,<0.8" },
+    { name = "python-sat", specifier = ">=1.8.dev0,<2" },
     { name = "tabulate", specifier = ">=0.8.10,<0.11" },
     { name = "tqdm", specifier = ">=4.66.3,<5" },
 ]

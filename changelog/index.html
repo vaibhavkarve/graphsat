@@ -468,6 +468,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#047-2026-12-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.7 (2026-12-28)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.4.7 (2026-12-28)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#046-2026-12-28" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -558,7 +586,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -993,7 +1021,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1496,6 +1524,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#047-2026-12-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.7 (2026-12-28)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.4.7 (2026-12-28)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#046-2026-12-28" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1586,7 +1642,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2021,7 +2077,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2082,6 +2138,13 @@
 <p>This page lists the changes that matter to people who use graphsat. The format is based on
 <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="047-2026-12-28">0.4.7 (2026-12-28)</h2>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>The searches no longer list graphs that have no CNF on them, in which an edge occurs more often
+  than there are distinct clauses on it. <code>reduce-criminals</code> and searches with repeated edges could
+  write such graphs. <code>criminal_status</code> now reports them as <code>"no-cnf"</code>.</li>
+</ul>
 <h2 id="046-2026-12-28">0.4.6 (2026-12-28)</h2>
 <h3 id="added">Added</h3>
 <ul>
@@ -2110,7 +2173,7 @@
   says which side the CNF is on. Both count as false, but no longer compare equal to <code>False</code>.
   Use <code>bool(result)</code> for that.</li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed_1">Fixed</h3>
 <ul>
 <li><code>graphs_equisat_a_bot</code> no longer raises an <code>AssertionError</code> or gives an answer that varies
   from run to run when the CNFs of the first set use different variables.</li>
@@ -2242,7 +2305,7 @@
 <li>Python 3.11 or newer is required.</li>
 <li>Every <code>bool</code> parameter is keyword-only, such as <code>decompose(mhg, hyperbolic_only=True)</code>.</li>
 </ul>
-<h3 id="fixed_1">Fixed</h3>
+<h3 id="fixed_2">Fixed</h3>
 <ul>
 <li><code>graph_rewrite.local_rewrite</code> reports complete groups of Cnfs as complete. It used to list every
   group as incomplete.</li>

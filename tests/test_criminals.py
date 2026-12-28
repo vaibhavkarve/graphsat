@@ -1,8 +1,10 @@
-from itertools import combinations
+from collections.abc import Iterator
+from itertools import chain, combinations
 from pathlib import Path
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
+from hypothesis import strategies as st
 from loguru import logger
 
 from graphsat.criminals import (
@@ -17,7 +19,12 @@ from graphsat.criminals import (
 )
 from graphsat.dat_files import read_dat
 from graphsat.mhgraph import MHGraph, mhgraph, vertices
-from graphsat.morphism import graph_image, is_immediate_subgraph, isomorphism_search
+from graphsat.morphism import (
+    graph_image,
+    is_immediate_subgraph,
+    isomorphism_search,
+    unique_upto_isom,
+)
 from tests.conftest import is_satisfiable, small_mhgraphs
 
 RESULTS: Path = Path(__file__).resolve().parents[1] / "data" / "5_3_8_Mixed_Uni"
@@ -95,6 +102,14 @@ def test_reduce_criminal() -> None:
 def test_reduce_criminals_leaves_out_copies() -> None:
     copies: list[MHGraph] = [FOURFOLD_EDGE, mhgraph([[3, 4]] * 4)]
     assert [list(g.values()) for g in reduce_criminals(copies)] == [[2]]
+
+
+@pytest.mark.usefixtures("threads")
+@settings(max_examples=max(10, settings().max_examples // 10))
+@given(st.lists(small_mhgraphs, max_size=6))
+def test_reduce_criminals_matches_one_at_a_time(graphs: list[MHGraph]) -> None:
+    leaves: Iterator[MHGraph] = chain.from_iterable(map(reduce_criminal, graphs))
+    assert list(reduce_criminals(graphs)) == list(unique_upto_isom(leaves))
 
 
 def test_results_in_the_repository() -> None:

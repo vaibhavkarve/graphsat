@@ -10,8 +10,11 @@ from graphsat.graph import Vertex
 from graphsat.mhgraph import MHGraph, mhgraph
 from graphsat.morphism import (
     graph_image,
+    group_by_invariant,
+    isomorphism_invariant,
     isomorphism_search,
     subgraph_search,
+    unique_upto_equiv,
     unique_upto_isom,
 )
 from tests.conftest import small_mhgraphs
@@ -125,3 +128,34 @@ def test_unique_upto_isom() -> None:
     edge: MHGraph = mhgraph([[1, 2]])
     loop: MHGraph = mhgraph([[1]])
     assert list(unique_upto_isom([edge, loop, mhgraph([[3, 4]]), loop])) == [edge, loop]
+
+
+def renamed(g: MHGraph, names: list[int]) -> MHGraph:
+    """Rename the Vertices 1, 2, ... of a MHGraph."""
+    return mhgraph([[names[v - 1] for v in hedge] for hedge in g.elements()])
+
+
+@given(small_mhgraphs, st.permutations(range(1, 6)))
+def test_isomorphic_graphs_have_equal_invariants(g: MHGraph, names: list[int]) -> None:
+    assert isomorphism_invariant(renamed(g, names)) == isomorphism_invariant(g)
+
+
+@given(st.lists(small_mhgraphs, max_size=6), st.permutations(range(1, 6)))
+def test_unique_upto_isom_compares_all_pairs_that_matter(
+    graphs: list[MHGraph], names: list[int]
+) -> None:
+    with_copies: list[MHGraph] = [*graphs, *(renamed(g, names) for g in graphs)]
+
+    def isomorphic(first: MHGraph, second: MHGraph) -> bool:
+        return isomorphism_search(first, second)[0]
+
+    expected: list[MHGraph] = list(unique_upto_equiv(with_copies, isomorphic))
+    assert list(unique_upto_isom(with_copies)) == expected
+
+
+@given(st.lists(small_mhgraphs, max_size=8))
+def test_group_by_invariant(graphs: list[MHGraph]) -> None:
+    groups: list[list[MHGraph]] = group_by_invariant(graphs)
+    assert sum(map(len, groups)) == len(graphs)
+    assert len(groups) == len(set(map(isomorphism_invariant, graphs)))
+    assert all(len(set(map(isomorphism_invariant, group))) == 1 for group in groups)

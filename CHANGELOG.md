@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.4 (2026-12-28)
+
 ### Changed
 
 - When `graphs_equisat_a_bot` or `graph_equisat_mod_sphr` fails, it now says why. The first

@@ -5,8 +5,9 @@ The maps between graphs, and the brute-force search for them, come from
 dictionary from the Vertices of one MHGraph to the Vertices of another.
 """
 
+from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator, Mapping
-from typing import TypeVar
+from typing import TypeAlias, TypeVar
 
 import more_itertools as mit
 from loguru import logger
@@ -164,13 +165,49 @@ def unique_upto_equiv(
             yield element
 
 
+Invariant: TypeAlias = tuple[tuple[tuple[int, int], ...], ...]
+"""For each Vertex, the size and multiplicity of every HEdge at it, all sorted."""
+
+
+def isomorphism_invariant(mhg: MHGraph) -> Invariant:
+    """Return a summary of a MHGraph that does not depend on the names of its Vertices.
+
+    Isomorphic MHGraphs have equal invariants, so two MHGraphs with different invariants are
+    not isomorphic. The converse does not hold. It is much cheaper than a search for an
+    isomorphism.
+    """
+    incident: defaultdict[int, list[tuple[int, int]]] = defaultdict(list)
+    for hedge, multiplicity in mhg.items():
+        for vertex in hedge:
+            incident[vertex].append((len(hedge), multiplicity))
+    return tuple(sorted(tuple(sorted(pairs)) for pairs in incident.values()))
+
+
+def group_by_invariant(mhgraphs: Iterable[MHGraph]) -> list[list[MHGraph]]:
+    """Split MHGraphs into groups with the same `isomorphism_invariant`.
+
+    Isomorphic MHGraphs always land in the same group. So each group can be searched for
+    isomorphic copies on its own, such as in a separate process.
+    """
+    return list(mit.map_reduce(mhgraphs, keyfunc=isomorphism_invariant).values())
+
+
 def unique_upto_isom(mhgraph_iterable: Iterable[MHGraph]) -> Iterator[MHGraph]:
-    """Remove isomorphic duplicates of MHGraphs from the iterable."""
+    """Remove isomorphic duplicates of MHGraphs from the iterable.
+
+    Each MHGraph is compared only with the earlier ones that have the same
+    `isomorphism_invariant`.
+    """
 
     def is_isomorphic(mhg1: MHGraph, mhg2: MHGraph) -> bool:
         return isomorphism_search(mhg1, mhg2, return_all=False)[0]
 
-    return unique_upto_equiv(mhgraph_iterable, is_isomorphic)
+    seen: defaultdict[Invariant, list[MHGraph]] = defaultdict(list)
+    for g in mhgraph_iterable:
+        similar: list[MHGraph] = seen[isomorphism_invariant(g)]
+        if g not in similar and not any(is_isomorphic(g, other) for other in similar):
+            similar.append(g)
+            yield g
 
 
 if __name__ == "__main__":

@@ -11,6 +11,19 @@ This page lists the changes that matter to people who use graphsat. The format i
   CNF with no shared variables, and solving that. Its `batch_size` option joins them a few at a time,
   which is faster on most graphs and uses less memory.
 
+## 0.4.5 (2026-12-28)
+
+### Added
+
+- `graphsat.morphism.isomorphism_invariant` and `group_by_invariant`, which split graphs into
+  groups that cannot share isomorphic copies.
+
+### Changed
+
+- Removing isomorphic copies is much faster, in `unique_upto_isom` and so in the
+  `reduce-criminals` and `combine-criminals` commands. `reduce-criminals` also does it in
+  parallel.
+
 ## 0.4.4 (2026-12-28)
 
 ### Changed

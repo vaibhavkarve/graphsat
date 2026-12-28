@@ -19,7 +19,12 @@ from tqdm import tqdm
 
 from graphsat.graph_rewrite import decompose
 from graphsat.mhgraph import MHGraph, mhgraph
-from graphsat.morphism import Morphism, subgraph_search, unique_upto_isom
+from graphsat.morphism import (
+    Morphism,
+    group_by_invariant,
+    subgraph_search,
+    unique_upto_isom,
+)
 from graphsat.operations import make_tree
 
 Status: TypeAlias = Literal["unsat-subgraph", "sat", "criminal"]
@@ -117,8 +122,20 @@ def reduce_criminal(criminal: MHGraph) -> list[MHGraph]:
     return [leaf.graph for leaf in make_tree(criminal).leaves if not decompose(leaf.graph)]
 
 
+def without_copies(mhgraphs: list[MHGraph]) -> list[MHGraph]:
+    """Leave out isomorphic copies. This is `unique_upto_isom` for a process pool."""
+    return list(unique_upto_isom(mhgraphs))
+
+
 def reduce_criminals(criminals: Iterable[MHGraph]) -> Iterator[MHGraph]:
-    """Reduce all criminals in parallel, and leave out isomorphic copies of the results."""
+    """Reduce all criminals, and leave out isomorphic copies of the results.
+
+    Both steps run in parallel. The results are in the order in which they were first found.
+    """
     with worker_pool() as pool:
-        reductions: list[list[MHGraph]] = pool.map(reduce_criminal, criminals)
-    return unique_upto_isom(mit.flatten(reductions))
+        # Some criminals take far longer than others, so hand them out one at a time.
+        reductions: list[list[MHGraph]] = pool.map(reduce_criminal, criminals, chunksize=1)
+        leaves: list[MHGraph] = list(mit.unique_everseen(mit.flatten(reductions)))
+        groups: list[list[MHGraph]] = group_by_invariant(leaves)
+        kept: set[MHGraph] = set(mit.flatten(pool.map(without_copies, groups, chunksize=1)))
+    return filter(kept.__contains__, leaves)

@@ -40,3 +40,9 @@ def test_isomorphism_search(benchmark: BenchmarkFixture, name: str) -> None:
 def test_unique_upto_isom(benchmark: BenchmarkFixture) -> None:
     graphs: list[MHGraph] = [random_mhgraph(5, 4, 2, seed) for seed in range(20)]
     benchmark(lambda: list(unique_upto_isom(graphs)))
+
+
+@pytest.mark.benchmark(group="unique_upto_isom")
+def test_unique_upto_isom_many(benchmark: BenchmarkFixture) -> None:
+    graphs: list[MHGraph] = [random_mhgraph(5, 6, 3, seed) for seed in range(200)]
+    benchmark(lambda: list(unique_upto_isom(graphs)))

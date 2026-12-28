@@ -26,8 +26,9 @@ from graphsat.morphism import (
     unique_upto_isom,
 )
 from graphsat.operations import make_tree
+from graphsat.translation import is_oversaturated
 
-Status: TypeAlias = Literal["unsat-subgraph", "sat", "criminal"]
+Status: TypeAlias = Literal["no-cnf", "unsat-subgraph", "sat", "criminal"]
 
 KNOWN_CRIMINALS: tuple[MHGraph, ...] = (
     mhgraph([[1], [1]]),
@@ -85,10 +86,13 @@ def criminal_status(suspect: MHGraph) -> Status:
     """Check whether a suspect is a new criminal.
 
     Returns:
+        - `"no-cnf"` if an edge occurs so often that there is no Cnf on the graph,
         - `"unsat-subgraph"` if one of the `KNOWN_CRIMINALS` is a subgraph of it,
         - `"sat"` if it is satisfiable,
         - `"criminal"` otherwise.
     """
+    if is_oversaturated(suspect):
+        return "no-cnf"
     if has_unsat_subgraph(suspect, KNOWN_CRIMINALS):
         return "unsat-subgraph"
     return "sat" if decompose(suspect) else "criminal"
@@ -117,9 +121,11 @@ def reduce_criminal(criminal: MHGraph) -> list[MHGraph]:
     """Apply the known rules to a graph until none fits. Return the unsatisfiable results.
 
     A rule can split a graph into several smaller graphs, some of which are satisfiable. Those
-    are not criminals, so they are left out.
+    are not criminals, so they are left out. So are graphs with no Cnf on them, in which an
+    edge occurs more often than there are distinct clauses on it. The result can be empty.
     """
-    return [leaf.graph for leaf in make_tree(criminal).leaves if not decompose(leaf.graph)]
+    leaves: Iterator[MHGraph] = (leaf.graph for leaf in make_tree(criminal).leaves)
+    return [g for g in leaves if not is_oversaturated(g) and not decompose(g)]
 
 
 def without_copies(mhgraphs: list[MHGraph]) -> list[MHGraph]:

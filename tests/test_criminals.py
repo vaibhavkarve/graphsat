@@ -25,6 +25,7 @@ from graphsat.morphism import (
     isomorphism_search,
     unique_upto_isom,
 )
+from graphsat.translation import is_oversaturated
 from tests.conftest import is_satisfiable, small_mhgraphs
 
 RESULTS: Path = Path(__file__).resolve().parents[1] / "data" / "5_3_8_Mixed_Uni"
@@ -41,8 +42,10 @@ def test_known_criminals_are_unsatisfiable() -> None:
 @given(small_mhgraphs)
 def test_criminal_status(g: MHGraph) -> None:
     status: Status = criminal_status(g)
+    assert (status == "no-cnf") == bool(is_oversaturated(g))
     assert (status == "sat") == is_satisfiable(g)
-    assert (status == "unsat-subgraph") == bool(has_unsat_subgraph(g, KNOWN_CRIMINALS))
+    if status != "no-cnf":
+        assert (status == "unsat-subgraph") == bool(has_unsat_subgraph(g, KNOWN_CRIMINALS))
 
 
 @given(small_mhgraphs)
@@ -89,7 +92,9 @@ def test_find_criminals_logs_each_status() -> None:
 def test_reductions_are_unsatisfiable(g: MHGraph) -> None:
     reductions: list[MHGraph] = reduce_criminal(g)
     assert not any(map(is_satisfiable, reductions))
-    assert bool(reductions) != is_satisfiable(g)
+    assert not any(map(is_oversaturated, reductions))
+    if is_satisfiable(g):
+        assert not reductions
 
 
 def test_reduce_criminal() -> None:
@@ -97,6 +102,19 @@ def test_reduce_criminal() -> None:
     assert reduce_criminal(KNOWN_CRIMINALS[2]) == [KNOWN_CRIMINALS[2]]
     # Smoothing the triangles of the butterfly leaves two loops at one vertex.
     assert [len(vertices(g)) for g in reduce_criminal(BUTTERFLY)] == [1]
+
+
+@pytest.mark.parametrize("edge", [[1], [1, 2], [1, 2, 3]])
+def test_graphs_with_no_cnf_are_left_out(edge: list[int]) -> None:
+    g: MHGraph = mhgraph([edge] * (2 ** len(edge) + 1))
+    assert criminal_status(g) == "no-cnf"
+    assert not any(map(is_oversaturated, reduce_criminal(g)))
+
+
+def test_reduction_to_a_graph_with_no_cnf_gives_nothing() -> None:
+    # Smoothing turns this graph into one edge that occurs five times.
+    g: MHGraph = mhgraph([[1, 3], [2, 3]] + [[1, 2]] * 4)
+    assert reduce_criminal(g) == []
 
 
 def test_reduce_criminals_leaves_out_copies() -> None:

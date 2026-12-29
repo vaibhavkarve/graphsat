@@ -5,6 +5,12 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Added
+
+- Added `graphsat.minimal_unsat`, with `is_minimally_unsat` and `is_saturated`. They check whether
+  an unsatisfiable graph becomes satisfiable when any edge is deleted, or when any edge gets one
+  more vertex.
+
 ## 0.4.7 (2026-12-28)
 
 ### Fixed

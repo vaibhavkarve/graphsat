@@ -176,3 +176,12 @@ def test_graphnode(mhgraph_instance: MHGraph, vertex_instance: Vertex) -> None:
 def test_graphnode_prints_its_children() -> None:
     gn: GraphNode = GraphNode(mhgraph([[1, 2], [1, 3]]), children=[mhgraph([[2, 3]])])
     assert str(gn) == " (1, 2)¹,(1, 3)¹ @1\n└──  (2, 3)¹ "
+
+
+def test_graphnode_draws_a_tree() -> None:
+    root: GraphNode = GraphNode(mhgraph([[1]]))
+    first: GraphNode = GraphNode(mhgraph([[2]]), parent=root, children=[mhgraph([[3]])])
+    last: GraphNode = GraphNode(mhgraph([[4]]), parent=root)
+    assert str(root) == " (1)¹ @1\n├──  (2)¹ \n│   └──  (3)¹ \n└──  (4)¹ "
+    assert root.leaves == (first.children[0], last)
+    assert [leaf.depth for leaf in root.leaves] == [2, 1]

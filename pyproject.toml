@@ -25,11 +25,9 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Mathematics",
 ]
 dependencies = [
-  "anytree>=2.8,<3",
   "loguru>=0.7,<0.9",
   "more-itertools>=8.14",
   "multihypergraph>=0.2,<0.3",
-  "multipledispatch>=0.6,<2",
   "normal-form>=0.7,<0.8",
   "python-sat>=1.8.dev0,<2",
   "tabulate>=0.8.10,<0.11",
@@ -47,7 +45,7 @@ Changelog = "https://vaibhavkarve.github.io/graphsat/changelog/"
 
 [dependency-groups]
 dev = [
-  "hypothesis[cli]>=6.168.5,<7",
+  "hypothesis>=6.168.5,<7",
   "pytest>=9.0.3,<10",
   "pytest-benchmark>=5.3.1",
   "pytest-cov>=6",
@@ -101,14 +99,11 @@ quote-style = "preserve"
 select = ["E", "F", "W", "I", "B", "UP", "D", "ANN", "FBT", "TID251"]
 
 [tool.ruff.lint.per-file-ignores]
-# multipledispatch overloads are defined by redefining the same name.
-"src/graphsat/operations.py" = ["F811"]
 # Tests are the only code that does not need docstrings. pytest passes parametrized
 # bools by name, and tests may pass positional bools as data or to check that they
 # are refused.
 "tests/**" = ["D", "FBT001", "FBT003"]
 "benchmarks/test_*.py" = ["D"]
-"stubs/**" = ["D", "TID251"]
 
 [tool.ruff.lint.flake8-tidy-imports.banned-api]
 "typing.Any".msg = "Name the type, or use `object` for a value of any type."
@@ -121,7 +116,6 @@ convention = "google"
 
 [tool.ty.environment]
 python-version = "3.11"
-extra-paths = ["stubs"]
 
 [tool.ty.src]
 include = ["src", "tests", "benchmarks", "scripts", "docs"]

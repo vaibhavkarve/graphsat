@@ -468,6 +468,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#048-2026-12-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.8 (2026-12-30)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.4.8 (2026-12-30)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#047-2026-12-28" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -759,7 +787,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#removed" class="md-nav__link">
+  <a href="#removed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Removed
@@ -1524,6 +1552,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#048-2026-12-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4.8 (2026-12-30)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.4.8 (2026-12-30)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#047-2026-12-28" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1815,7 +1871,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#removed" class="md-nav__link">
+  <a href="#removed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Removed
@@ -2138,6 +2194,13 @@
 <p>This page lists the changes that matter to people who use graphsat. The format is based on
 <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h2 id="048-2026-12-30">0.4.8 (2026-12-30)</h2>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>graphsat no longer depends on <code>anytree</code> or <code>multipledispatch</code>, so installing it brings in two
+  packages fewer. <code>GraphNode</code> still has <code>parent</code>, <code>children</code>, <code>leaves</code> and <code>depth</code>, and prints the
+  same tree, but it is no longer an <code>anytree</code> node, so the rest of <code>anytree</code>'s methods are gone.</li>
+</ul>
 <h2 id="047-2026-12-28">0.4.7 (2026-12-28)</h2>
 <h3 id="fixed">Fixed</h3>
 <ul>
@@ -2230,7 +2293,7 @@
   <code>morphism.translation[v]</code>.</li>
 <li><code>graph_image</code> takes such a dictionary.</li>
 </ul>
-<h3 id="removed">Removed</h3>
+<h3 id="removed_1">Removed</h3>
 <ul>
 <li>From <code>graphsat.morphism</code>: <code>vertexmap</code>, <code>injective_vertexmap</code>, <code>morphism</code>, <code>generate_vertexmaps</code>,
   <code>VertexMap</code>, <code>InjectiveVertexMap</code> and <code>Translation</code>. Use <code>is_morphism</code>, <code>generate_vertexmaps</code>

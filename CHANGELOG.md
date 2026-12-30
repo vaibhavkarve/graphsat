@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.9 (2026-12-30)
+
 ### Added
 
 - Added `graphsat.minimal_unsat`, with `is_minimally_unsat`, `is_saturated` and

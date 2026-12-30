@@ -9,6 +9,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 - `is_minimally_unsat` and `is_saturated` are much faster. They ask a SAT solver for an
   unsatisfiable CNF on the graph, instead of checking the CNFs on it one batch at a time.
+- `is_witness_saturated` is much faster too. It asks a SAT solver for a saturated CNF on the
+  graph, instead of trying the CNFs on it one at a time.
 
 ## 0.4.11 (2026-12-30)
 

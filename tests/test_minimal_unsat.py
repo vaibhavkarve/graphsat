@@ -130,4 +130,8 @@ def test_a_graph_with_too_many_cnfs_to_try() -> None:
     mhg: MHGraph = mhgraph([*steps, steps[-1]])
     assert is_minimally_unsat(mhg)
     assert is_saturated(mhg)
-    assert not is_minimally_unsat(mhgraph([*steps, steps[-1], steps[0]]))
+    assert is_witness_saturated(mhg)
+    # One more HEdge, and it is no longer minimal.
+    bigger: MHGraph = mhgraph([*steps, steps[-1], steps[0]])
+    assert not is_minimally_unsat(bigger)
+    assert not is_witness_saturated(bigger)

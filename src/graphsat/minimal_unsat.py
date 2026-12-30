@@ -18,28 +18,146 @@ witness-saturated MHGraph need not be saturated.
 `is_minimally_unsat` and `is_saturated` are the MHGraph forms of the functions of the
 same names in `normal_form.sat`, which check one Cnf.
 
+A MHGraph can have far too many Cnfs to check one at a time. So these functions ask a SAT
+solver to pick the Clauses of an unsatisfiable Cnf on the MHGraph, if there is one. Before
+that, they rule out MHGraphs with cheap tests.
+
 An oversaturated MHGraph has no Cnf on it, and is none of the three. With one HEdge fewer,
 it still has all the Clauses on some HEdge, which clash.
 """
 
+import itertools as it
+from collections import Counter
 from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import TypeAlias
 
 from normal_form.sat import is_saturated as is_saturated_cnf
+from pysat.card import CardEnc, EncType
+from pysat.formula import CNFPlus
+from pysat.solvers import Minisat22
 
+from graphsat.graph import Vertex
 from graphsat.mhgraph import HEdge, MHGraph, hedge, mhgraph, vertices
-from graphsat.translation import (
-    cnfs_from_mhgraph,
-    is_oversaturated,
-    mhgraph_disjoint_satcheck,
-)
+from graphsat.translation import cnfs_from_mhgraph, is_oversaturated
 
-_BATCH_SIZE: int = 64
-"""How many Cnfs `mhgraph_disjoint_satcheck` solves at once."""
+_Selectors: TypeAlias = dict[HEdge, list[int]]
+"""For each HEdge, one solver variable for each Clause on it.
+
+A Clause is named by the values that make it false: the Clause at index `i` is false
+exactly if the bits of `i` are the values of the HEdge's vertices.
+"""
+
+
+@dataclass(frozen=True, slots=True)
+class _ClauseChoice:
+    """The start of a SAT problem whose solutions choose the Clauses of a Cnf on a MHGraph.
+
+    An assignment to the MHGraph's vertices is an `int` with one bit for each of them.
+
+    Attributes:
+        order: the vertices, where `order[i]` has bit `i` of an assignment.
+        selectors: the variable that says whether each Clause is chosen.
+        top: the largest variable used so far.
+    """
+
+    order: list[Vertex]
+    selectors: _Selectors
+    top: int
+
+    def index(self, assignment: int, hedge_instance: HEdge) -> int:
+        """The index of the Clause on `hedge_instance` that `assignment` makes false."""
+        return sum(
+            (assignment >> self.order.index(vertex) & 1) << bit
+            for bit, vertex in enumerate(sorted(hedge_instance))
+        )
+
+    def falsified(self) -> list[list[int]]:
+        """For each assignment, the variables of the Clauses that it makes false."""
+        return [
+            [chosen[self.index(a, e)] for e, chosen in self.selectors.items()]
+            for a in range(2 ** len(self.order))
+        ]
+
+
+def _clause_choice(mhg: MHGraph) -> _ClauseChoice:
+    """Give a variable to each Clause on each HEdge of `mhg`."""
+    selectors: _Selectors = {}
+    top: int = 0
+    for hedge_instance in mhg:
+        size: int = 2 ** len(hedge_instance)
+        selectors[hedge_instance] = list(range(top + 1, top + size + 1))
+        top += size
+    return _ClauseChoice(sorted(vertices(mhg)), selectors, top)
+
+
+def _fix_signs(choice: _ClauseChoice) -> Iterator[list[int]]:
+    """Clauses that skip Cnfs that differ only by negating variables.
+
+    Negating a variable throughout a Cnf keeps it on the same MHGraph, and changes neither
+    whether it is satisfiable nor whether it is saturated. Take the HEdges in turn, and for
+    each one the vertices that no earlier HEdge has. Negating those, we can require that
+    one of the chosen Clauses on the HEdge is false only if they are all false.
+    """
+    seen: set[Vertex] = set()
+    for hedge_instance, chosen in choice.selectors.items():
+        new_bits: int = sum(
+            1 << bit for bit, vertex in enumerate(sorted(hedge_instance)) if vertex not in seen
+        )
+        seen.update(hedge_instance)
+        yield [variable for i, variable in enumerate(chosen) if not i & new_bits]
+
+
+def _has_unsat_cnf(mhg: MHGraph) -> bool:
+    """Whether some Cnf on a MHGraph, which is not oversaturated, is unsatisfiable.
+
+    The solver chooses at most as many Clauses on each HEdge as its multiplicity, so that
+    every assignment makes a chosen Clause false. Any further Clauses that make up the
+    multiplicity leave the Cnf unsatisfiable.
+    """
+    choice: _ClauseChoice = _clause_choice(mhg)
+    top: int = choice.top
+    with Minisat22(bootstrap_with=choice.falsified()) as solver:
+        solver.append_formula(_fix_signs(choice))
+        for hedge_instance, chosen in choice.selectors.items():
+            if mhg[hedge_instance] < len(chosen):
+                at_most: CNFPlus = CardEnc.atmost(
+                    chosen, bound=mhg[hedge_instance], top_id=top, encoding=EncType.seqcounter
+                )
+                solver.append_formula(at_most.clauses)
+                top = max(top, at_most.nv)
+        return solver.solve()
+
+
+def _weight_below_one(mhg: MHGraph) -> bool:
+    """Whether the weight of a MHGraph, the sum of `2 ** -len(e)` over its HEdges, is < 1.
+
+    A Clause on a HEdge `e` is false for a share `2 ** -len(e)` of all assignments. So if
+    the weight is below 1, some assignment satisfies every Clause of every Cnf on the
+    MHGraph.
+    """
+    largest: int = max(map(len, mhg))
+    return sum(m * 2 ** (largest - len(e)) for e, m in mhg.items()) < 2**largest
 
 
 def _is_satisfiable(mhg: MHGraph) -> bool:
-    """Whether there is a Cnf on `mhg`, and every Cnf on it is satisfiable."""
-    return bool(mhgraph_disjoint_satcheck(mhg, batch_size=_BATCH_SIZE))
+    """Whether every Cnf on `mhg`, which is not oversaturated, is satisfiable."""
+    return _weight_below_one(mhg) or not _has_unsat_cnf(mhg)
+
+
+def _could_be_minimal(mhg: MHGraph) -> bool:
+    """Cheap tests that every minimally unsatisfiable Cnf passes, on the MHGraph of it.
+
+    Such a Cnf has more Clauses than variables (Tarsi's lemma), and no variable that is in
+    only one Clause. It is also unsatisfiable, so the weight of its MHGraph is at least 1.
+    """
+    degrees: Counter[Vertex] = Counter(it.chain.from_iterable(mhg.elements()))
+    return (
+        is_oversaturated(mhg) is None
+        and not _weight_below_one(mhg)
+        and len(list(mhg.elements())) > len(degrees)
+        and min(degrees.values()) > 1
+    )
 
 
 def _without_one(mhg: MHGraph, deleted: HEdge) -> list[HEdge]:
@@ -87,9 +205,10 @@ def is_minimally_unsat(mhg: MHGraph) -> bool:
         `True` if `mhg` is unsatisfiable, and deleting any one of its HEdges leaves a
         satisfiable MHGraph.
     """
-    if is_oversaturated(mhg) is not None:
+    if not _could_be_minimal(mhg):
         return False
-    # An unsatisfiable MHGraph has at least two HEdges, so no deletion is empty.
+    # An unsatisfiable MHGraph has at least two HEdges, so no deletion is empty. No
+    # deletion is oversaturated, as `mhg` isn't.
     return not _is_satisfiable(mhg) and all(map(_is_satisfiable, deletions(mhg)))
 
 
@@ -103,6 +222,8 @@ def is_saturated(mhg: MHGraph) -> bool:
         `True` if `mhg` is unsatisfiable, and adding a Vertex to any one of its HEdges
         gives a satisfiable MHGraph.
     """
+    # An enlargement of a minimally unsatisfiable MHGraph is never oversaturated: that
+    # would take a HEdge that already has every Clause on it, next to another HEdge.
     return is_minimally_unsat(mhg) and all(map(_is_satisfiable, enlargements(mhg)))
 
 

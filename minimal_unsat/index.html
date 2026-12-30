@@ -1204,7 +1204,8 @@ it still has all the Clauses on some HEdge, which clash.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/minimal_unsat.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-53">53</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-53">53</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-54">54</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-55">55</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-56">56</a></span>
@@ -1213,18 +1214,17 @@ it still has all the Clauses on some HEdge, which clash.</p>
 <span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-59">59</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-60">60</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-61">61</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-62">62</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-63">63</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-53" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-53"></a><span class="k">def</span><span class="w"> </span><span class="nf">deletions</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-54" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-54"></a><span class="w">    </span><span class="sd">"""The MHGraphs that deleting one HEdge of `mhg` can give.</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-55" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-55"></a>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-56" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-56"></a><span class="sd">    Args:</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-57" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-57"></a><span class="sd">        mhg: a MHGraph with at least two HEdges, counted with their multiplicities.</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-58" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-58"></a>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-59" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-59"></a><span class="sd">    Yields:</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-60" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-60"></a><span class="sd">        One MHGraph for each distinct HEdge of `mhg`.</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-61" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-61"></a><span class="sd">    """</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-62" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-62"></a>    <span class="k">for</span> <span class="n">deleted</span> <span class="ow">in</span> <span class="n">mhg</span><span class="p">:</span>
-<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-63" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-63"></a>        <span class="k">yield</span> <span class="n">mhgraph</span><span class="p">(</span><span class="n">_without_one</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">deleted</span><span class="p">))</span>
+<span class="normal"><a href="#graphsat.minimal_unsat.deletions--source--__codelineno-0-62">62</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-52" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-52"></a><span class="k">def</span><span class="w"> </span><span class="nf">deletions</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-53" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-53"></a><span class="w">    </span><span class="sd">"""The MHGraphs that deleting one HEdge of `mhg` can give.</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-54" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-54"></a>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-55" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-55"></a><span class="sd">    Args:</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-56" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-56"></a><span class="sd">        mhg: a MHGraph with at least two HEdges, counted with their multiplicities.</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-57" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-57"></a>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-58" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-58"></a><span class="sd">    Yields:</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-59" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-59"></a><span class="sd">        One MHGraph for each distinct HEdge of `mhg`.</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-60" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-60"></a><span class="sd">    """</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-61" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-61"></a>    <span class="k">for</span> <span class="n">deleted</span> <span class="ow">in</span> <span class="n">mhg</span><span class="p">:</span>
+<a id="graphsat.minimal_unsat.deletions--source--__codelineno-0-62" name="graphsat.minimal_unsat.deletions--source--__codelineno-0-62"></a>        <span class="k">yield</span> <span class="n">mhgraph</span><span class="p">(</span><span class="n">_without_one</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">deleted</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1313,7 +1313,8 @@ it still has all the Clauses on some HEdge, which clash.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/minimal_unsat.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-66">66</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-66">66</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-67">67</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-68">68</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-69">69</a></span>
@@ -1324,20 +1325,19 @@ it still has all the Clauses on some HEdge, which clash.</p>
 <span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-74">74</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-75">75</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-76">76</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-77">77</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-78">78</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-66" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-66"></a><span class="k">def</span><span class="w"> </span><span class="nf">enlargements</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-67" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-67"></a><span class="w">    </span><span class="sd">"""The MHGraphs that adding a Vertex of `mhg` to one of its HEdges can give.</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-68" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-68"></a>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-69" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-69"></a><span class="sd">    Args:</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-70" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-70"></a><span class="sd">        mhg: a MHGraph.</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-71" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-71"></a>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-72" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-72"></a><span class="sd">    Yields:</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-73" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-73"></a><span class="sd">        One MHGraph for each distinct HEdge of `mhg` and each Vertex of `mhg` that the</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-74" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-74"></a><span class="sd">        HEdge doesn't have. Some of them can be the same as others.</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-75" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-75"></a><span class="sd">    """</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-76" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-76"></a>    <span class="k">for</span> <span class="n">shorter</span> <span class="ow">in</span> <span class="n">mhg</span><span class="p">:</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-77" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-77"></a>        <span class="k">for</span> <span class="n">added</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vertices</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">shorter</span><span class="p">)):</span>
-<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-78" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-78"></a>            <span class="k">yield</span> <span class="n">mhgraph</span><span class="p">([</span><span class="o">*</span><span class="n">_without_one</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">shorter</span><span class="p">),</span> <span class="n">hedge</span><span class="p">([</span><span class="o">*</span><span class="n">shorter</span><span class="p">,</span> <span class="n">added</span><span class="p">])])</span>
+<span class="normal"><a href="#graphsat.minimal_unsat.enlargements--source--__codelineno-0-77">77</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-65" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-65"></a><span class="k">def</span><span class="w"> </span><span class="nf">enlargements</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">MHGraph</span><span class="p">]:</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-66" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-66"></a><span class="w">    </span><span class="sd">"""The MHGraphs that adding a Vertex of `mhg` to one of its HEdges can give.</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-67" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-67"></a>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-68" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-68"></a><span class="sd">    Args:</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-69" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-69"></a><span class="sd">        mhg: a MHGraph.</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-70" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-70"></a>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-71" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-71"></a><span class="sd">    Yields:</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-72" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-72"></a><span class="sd">        One MHGraph for each distinct HEdge of `mhg` and each Vertex of `mhg` that the</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-73" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-73"></a><span class="sd">        HEdge doesn't have. Some of them can be the same as others.</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-74" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-74"></a><span class="sd">    """</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-75" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-75"></a>    <span class="k">for</span> <span class="n">shorter</span> <span class="ow">in</span> <span class="n">mhg</span><span class="p">:</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-76" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-76"></a>        <span class="k">for</span> <span class="n">added</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">vertices</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">shorter</span><span class="p">)):</span>
+<a id="graphsat.minimal_unsat.enlargements--source--__codelineno-0-77" name="graphsat.minimal_unsat.enlargements--source--__codelineno-0-77"></a>            <span class="k">yield</span> <span class="n">mhgraph</span><span class="p">([</span><span class="o">*</span><span class="n">_without_one</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">shorter</span><span class="p">),</span> <span class="n">hedge</span><span class="p">([</span><span class="o">*</span><span class="n">shorter</span><span class="p">,</span> <span class="n">added</span><span class="p">])])</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1426,7 +1426,8 @@ it still has all the Clauses on some HEdge, which clash.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/minimal_unsat.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-81">81</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-81">81</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-82">82</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-83">83</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-84">84</a></span>
@@ -1438,21 +1439,20 @@ it still has all the Clauses on some HEdge, which clash.</p>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-90">90</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-91">91</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-92">92</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-93">93</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-94">94</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-81" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-81"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_minimally_unsat</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-82" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-82"></a><span class="w">    </span><span class="sd">"""Whether a MHGraph is minimally unsatisfiable.</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-83" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-83"></a>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-84" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-84"></a><span class="sd">    Args:</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-85" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-85"></a><span class="sd">        mhg: a MHGraph.</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-86" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-86"></a>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-87" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-87"></a><span class="sd">    Returns:</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-88" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-88"></a><span class="sd">        `True` if `mhg` is unsatisfiable, and deleting any one of its HEdges leaves a</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-89" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-89"></a><span class="sd">        satisfiable MHGraph.</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-90" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-90"></a><span class="sd">    """</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-91" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-91"></a>    <span class="k">if</span> <span class="n">is_oversaturated</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-92" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-92"></a>        <span class="k">return</span> <span class="kc">False</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-93" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-93"></a>    <span class="c1"># An unsatisfiable MHGraph has at least two HEdges, so no deletion is empty.</span>
-<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-94" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-94"></a>    <span class="k">return</span> <span class="ow">not</span> <span class="n">_is_satisfiable</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">_is_satisfiable</span><span class="p">,</span> <span class="n">deletions</span><span class="p">(</span><span class="n">mhg</span><span class="p">)))</span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-93">93</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-80" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-80"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_minimally_unsat</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-81" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-81"></a><span class="w">    </span><span class="sd">"""Whether a MHGraph is minimally unsatisfiable.</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-82" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-82"></a>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-83" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-83"></a><span class="sd">    Args:</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-84" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-84"></a><span class="sd">        mhg: a MHGraph.</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-85" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-85"></a>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-86" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-86"></a><span class="sd">    Returns:</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-87" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-87"></a><span class="sd">        `True` if `mhg` is unsatisfiable, and deleting any one of its HEdges leaves a</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-88" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-88"></a><span class="sd">        satisfiable MHGraph.</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-89" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-89"></a><span class="sd">    """</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-90" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-90"></a>    <span class="k">if</span> <span class="n">is_oversaturated</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-91" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-91"></a>        <span class="k">return</span> <span class="kc">False</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-92" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-92"></a>    <span class="c1"># An unsatisfiable MHGraph has at least two HEdges, so no deletion is empty.</span>
+<a id="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-93" name="graphsat.minimal_unsat.is_minimally_unsat--source--__codelineno-0-93"></a>    <span class="k">return</span> <span class="ow">not</span> <span class="n">_is_satisfiable</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">_is_satisfiable</span><span class="p">,</span> <span class="n">deletions</span><span class="p">(</span><span class="n">mhg</span><span class="p">)))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1541,7 +1541,8 @@ it still has all the Clauses on some HEdge, which clash.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/minimal_unsat.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-97"> 97</a></span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-97"> 97</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-98"> 98</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-99"> 99</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-100">100</a></span>
@@ -1550,18 +1551,17 @@ it still has all the Clauses on some HEdge, which clash.</p>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-103">103</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-104">104</a></span>
 <span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-105">105</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-106">106</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-107">107</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-97" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-97"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_saturated</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-98" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-98"></a><span class="w">    </span><span class="sd">"""Whether a MHGraph is saturated: unsatisfiable, with no HEdge that can grow.</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-99" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-99"></a>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-100" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-100"></a><span class="sd">    Args:</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-101" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-101"></a><span class="sd">        mhg: a MHGraph.</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-102" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-102"></a>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-103" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-103"></a><span class="sd">    Returns:</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-104" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-104"></a><span class="sd">        `True` if `mhg` is unsatisfiable, and adding a Vertex to any one of its HEdges</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-105" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-105"></a><span class="sd">        gives a satisfiable MHGraph.</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-106" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-106"></a><span class="sd">    """</span>
-<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-107" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-107"></a>    <span class="k">return</span> <span class="n">is_minimally_unsat</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">_is_satisfiable</span><span class="p">,</span> <span class="n">enlargements</span><span class="p">(</span><span class="n">mhg</span><span class="p">)))</span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_saturated--source--__codelineno-0-106">106</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-96" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-96"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_saturated</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-97" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-97"></a><span class="w">    </span><span class="sd">"""Whether a MHGraph is saturated: unsatisfiable, with no HEdge that can grow.</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-98" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-98"></a>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-99" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-99"></a><span class="sd">    Args:</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-100" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-100"></a><span class="sd">        mhg: a MHGraph.</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-101" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-101"></a>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-102" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-102"></a><span class="sd">    Returns:</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-103" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-103"></a><span class="sd">        `True` if `mhg` is unsatisfiable, and adding a Vertex to any one of its HEdges</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-104" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-104"></a><span class="sd">        gives a satisfiable MHGraph.</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-105" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-105"></a><span class="sd">    """</span>
+<a id="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-106" name="graphsat.minimal_unsat.is_saturated--source--__codelineno-0-106"></a>    <span class="k">return</span> <span class="n">is_minimally_unsat</span><span class="p">(</span><span class="n">mhg</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">_is_satisfiable</span><span class="p">,</span> <span class="n">enlargements</span><span class="p">(</span><span class="n">mhg</span><span class="p">)))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1642,41 +1642,31 @@ many large HEdges.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/graphsat/minimal_unsat.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-136">136</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-137">137</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-138">138</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-139">139</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-140">140</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-141">141</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-142">142</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-143">143</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-144">144</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-145">145</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-146">146</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-147">147</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-148">148</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-149">149</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-150">150</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-151">151</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-152">152</a></span>
-<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-153">153</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-136" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-136"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_witness_saturated</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-137" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-137"></a><span class="w">    </span><span class="sd">"""Whether some Cnf on a MHGraph is saturated.</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-138" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-138"></a>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-139" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-139"></a><span class="sd">    This tries the Cnfs on `mhg` one at a time, so it can take very long for a MHGraph with</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-140" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-140"></a><span class="sd">    many large HEdges.</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-141" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-141"></a>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-142" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-142"></a><span class="sd">    Args:</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-143" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-143"></a><span class="sd">        mhg: a MHGraph.</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-144" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-144"></a>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-145" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-145"></a><span class="sd">    Returns:</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-146" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-146"></a><span class="sd">        `True` if there is a saturated Cnf on `mhg`.</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-147" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-147"></a><span class="sd">    """</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-148" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-148"></a>    <span class="n">variables</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">vertices</span><span class="p">(</span><span class="n">mhg</span><span class="p">))</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-149" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-149"></a>    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-150" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-150"></a>        <span class="n">_is_saturated_cnf</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-151" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-151"></a>        <span class="k">for</span> <span class="n">found</span> <span class="ow">in</span> <span class="n">cnfs_from_mhgraph</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">randomize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-152" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-152"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">cnf_pysat_satcheck</span><span class="p">(</span><span class="n">found</span><span class="p">)</span>
-<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-153" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-153"></a>    <span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-109">109</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-110">110</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-111">111</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-112">112</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-121">121</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-109" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-109"></a><span class="k">def</span><span class="w"> </span><span class="nf">is_witness_saturated</span><span class="p">(</span><span class="n">mhg</span><span class="p">:</span> <span class="n">MHGraph</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-110" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-110"></a><span class="w">    </span><span class="sd">"""Whether some Cnf on a MHGraph is saturated.</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-111" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-111"></a>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-112" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-112"></a><span class="sd">    This tries the Cnfs on `mhg` one at a time, so it can take very long for a MHGraph with</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-113" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-113"></a><span class="sd">    many large HEdges.</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-114" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-114"></a>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-115" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-115"></a><span class="sd">    Args:</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-116" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-116"></a><span class="sd">        mhg: a MHGraph.</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-117" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-117"></a>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-118" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-118"></a><span class="sd">    Returns:</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-119" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-119"></a><span class="sd">        `True` if there is a saturated Cnf on `mhg`.</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-120" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-120"></a><span class="sd">    """</span>
+<a id="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-121" name="graphsat.minimal_unsat.is_witness_saturated--source--__codelineno-0-121"></a>    <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">is_saturated_cnf</span><span class="p">,</span> <span class="n">cnfs_from_mhgraph</span><span class="p">(</span><span class="n">mhg</span><span class="p">,</span> <span class="n">randomize</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>

@@ -233,8 +233,8 @@ The `reason` of an `UnsatPartition` is an
 ## Minimal and saturated graphs
 
 An unsatisfiable graph is *minimal* if deleting any one of its edges makes it satisfiable. It is
-*saturated* if adding a vertex to any one of its edges makes it satisfiable. A saturated graph
-is always minimal.
+*saturated* if it is minimal, and adding one of its vertices to any edge that lacks the vertex
+makes it satisfiable.
 
 ```pycon
 >>> from graphsat.mhgraph import MHGraph, mhgraph
@@ -251,8 +251,8 @@ is always minimal.
 The graph `h` is not saturated, because adding vertex 2 to its edge `(1)` leaves it
 unsatisfiable.
 
-A graph is *witness-saturated* if some CNF on it is saturated: unsatisfiable, and satisfiable
-once any literal is added to any one clause. A saturated graph is always witness-saturated.
+A graph is *witness-saturated* if some CNF on it is saturated: minimally unsatisfiable, and
+satisfiable once a literal of one of its variables is added to any clause that lacks it. A saturated graph is always witness-saturated.
 The other direction fails:
 
 ```pycon

@@ -4,12 +4,12 @@ A MHGraph is unsatisfiable if some Cnf supported on it is unsatisfiable. It is
 
 - *minimally unsatisfiable* if, besides, deleting any one of its HEdges leaves a
   satisfiable MHGraph. A HEdge of multiplicity 3 counts as three HEdges.
-- *saturated* if, besides, adding a Vertex to any one of its HEdges gives a satisfiable
-  MHGraph. The Vertex is one that the HEdge doesn't have yet, and can be a new one.
+- *saturated* if it is minimally unsatisfiable, and adding a Vertex to any one of its
+  HEdges gives a satisfiable MHGraph. The Vertex is one that the MHGraph has and the HEdge
+  doesn't.
 
-A saturated MHGraph is always minimally unsatisfiable. A new Vertex is in no other HEdge,
-so its Clause can always be made true. So adding it to a HEdge gives a satisfiable MHGraph
-exactly if deleting the HEdge does.
+A new Vertex would be in no other HEdge, so its Clause could always be made true. So
+allowing new Vertices too would not change which MHGraphs are saturated.
 
 A MHGraph is *witness-saturated* if some Cnf on it is saturated. That Cnf is the witness. A
 saturated MHGraph is witness-saturated, since every unsatisfiable Cnf on it is saturated. A

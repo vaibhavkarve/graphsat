@@ -54,6 +54,7 @@ request. If you see a warning, run the comparison again on your own machine.
 | `test_bench_morphism.py` ([`morphism`](morphism.md)) | searching for a subgraph or an isomorphism, and removing isomorphic copies |
 | `test_bench_operations.py` ([`operations`](operations.md), [`graph_collapse`](graph_collapse.md)) | the disjunction of two graphs, comparing and grouping CNFs, and applying the reduction rules |
 | `test_bench_graph_rewrite.py` ([`graph_rewrite`](graph_rewrite.md)) | `decompose` and `local_rewrite` |
+| `test_bench_minimal_unsat.py` ([`minimal_unsat`](minimal_unsat.md)) | checking whether a graph is minimally unsatisfiable, saturated or witness-saturated |
 
 The graphs are small, well-known ones, such as the [butterfly](theory.md), and random ones. A
 seeded generator in `benchmarks/instances.py` makes the random graphs, so every run times the

@@ -230,6 +230,41 @@ The `reason` of an `UnsatPartition` is an
 [`EntangledUnsat`][graphsat.graph_rewrite.EntangledUnsat] or a
 [`NeitherPart`][graphsat.graph_rewrite.NeitherPart], which holds a proof for each of the two parts.
 
+## Minimal and saturated graphs
+
+An unsatisfiable graph is *minimal* if deleting any one of its edges makes it satisfiable. It is
+*saturated* if it is minimal, and adding one of its vertices to any edge that lacks the vertex
+makes it satisfiable.
+
+```pycon
+>>> from graphsat.mhgraph import MHGraph, mhgraph
+>>> from graphsat.minimal_unsat import is_minimally_unsat, is_saturated
+>>> g: MHGraph = mhgraph([[1], [1, 2], [1, 2]])
+>>> is_minimally_unsat(g), is_saturated(g)
+(True, True)
+>>> h: MHGraph = mhgraph([[1], [1, 2], [2]])
+>>> is_minimally_unsat(h), is_saturated(h)
+(True, False)
+
+```
+
+The graph `h` is not saturated, because adding vertex 2 to its edge `(1)` leaves it
+unsatisfiable.
+
+A graph is *witness-saturated* if some CNF on it is saturated: minimally unsatisfiable, and
+satisfiable once a literal of one of its variables is added to any clause that lacks it. A saturated graph is always witness-saturated.
+The other direction fails:
+
+```pycon
+>>> from graphsat.minimal_unsat import is_witness_saturated
+>>> w: MHGraph = mhgraph(
+...     [[1, 2], [3, 4], [3, 4], [1, 3, 4], [1, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4]]
+... )
+>>> is_witness_saturated(w), is_saturated(w)
+(True, False)
+
+```
+
 ## Rewrite graphs
 
 [`make_tree`][graphsat.operations.make_tree] applies the

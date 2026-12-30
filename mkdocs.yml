@@ -82,6 +82,7 @@ nav:
         - graph_collapse: graph_collapse.md
         - graph_rewrite: graph_rewrite.md
         - mhgraph: mhgraph.md
+        - minimal_unsat: minimal_unsat.md
         - morphism: morphism.md
         - operations: operations.md
         - shapes: shapes.md

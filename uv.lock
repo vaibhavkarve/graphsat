@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
@@ -639,7 +639,6 @@ wheels = [
 name = "graphsat"
 version = "0.4.10"
 source = { editable = "." }
-default-groups = ["dev", "docs"]
 dependencies = [
     { name = "loguru" },
     { name = "more-itertools" },
@@ -674,7 +673,7 @@ requires-dist = [
     { name = "loguru", specifier = ">=0.7,<0.9" },
     { name = "more-itertools", specifier = ">=8.14" },
     { name = "multihypergraph", specifier = ">=0.2,<0.3" },
-    { name = "normal-form", specifier = ">=0.7,<0.8" },
+    { name = "normal-form", specifier = ">=0.7.19,<0.8" },
     { name = "python-sat", specifier = ">=1.8.dev0,<2" },
     { name = "tabulate", specifier = ">=0.8.10,<0.11" },
     { name = "tqdm", specifier = ">=4.66.3,<5" },
@@ -696,7 +695,7 @@ docs = [
     { name = "mkdocs-git-revision-date-localized-plugin", specifier = ">=1.6.2,<2" },
     { name = "mkdocs-material", specifier = ">=8.4.1,<10.0.0" },
     { name = "mkdocstrings", extras = ["python"], specifier = ">=1.0,<2" },
-    { name = "normal-form", extras = ["plot"], specifier = ">=0.7,<0.8" },
+    { name = "normal-form", extras = ["plot"], specifier = ">=0.7.19,<0.8" },
 ]
 
 [[package]]
@@ -1345,16 +1344,16 @@ wheels = [
 
 [[package]]
 name = "normal-form"
-version = "0.7.12"
+version = "0.7.19"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "loguru" },
     { name = "python-sat" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/14/af/d54ccbae3d8a973e2cbb0c5d6c332e30f4ae6e1eaccd8bbf224526f10cde/normal_form-0.7.12.tar.gz", hash = "sha256:827f6e38753dff78511388bcd6a4cc5132cfefc204d3fa88c1cc44808a5307a5", size = 101861, upload-time = "2026-12-25T04:05:22.564Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f2/ff/5c82ea86b4d33e1e4f22e8c268afaf211172863f058c5cd4504649433c4c/normal_form-0.7.19.tar.gz", hash = "sha256:c579924088d80226bb284766372d081763e2e7decfe5144829eacd3821985b34", size = 115610, upload-time = "2026-12-30T16:27:18.636Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/ea/90ad2ff3662215220f3ecb3cee8aa264cb98cd234b7a0f6fb077ae2caec1/normal_form-0.7.12-py3-none-any.whl", hash = "sha256:45f6b5d537e6298cc41c41a575210f8ce5442dcf442156f93baf9ab94a52075a", size = 117506, upload-time = "2026-12-25T04:05:21.294Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/a6/5b4aff9aebb516967cc83de97b4f29d0de63587bb75afe5d4b132aa74189/normal_form-0.7.19-py3-none-any.whl", hash = "sha256:c2762e84559e251f2145d4001cfd31fc54b75deed916587b69c89dbe42e29857", size = 132150, upload-time = "2026-12-30T16:27:17.323Z" },
 ]
 
 [package.optional-dependencies]

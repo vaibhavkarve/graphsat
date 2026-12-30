@@ -24,8 +24,7 @@ it still has all the Clauses on some HEdge, which clash.
 
 from collections.abc import Iterator
 
-from normal_form.cnf import Clause, Cnf, absolute_value, clause, cnf, lit, neg
-from normal_form.sat import cnf_pysat_satcheck
+from normal_form.sat import is_saturated as is_saturated_cnf
 
 from graphsat.mhgraph import HEdge, MHGraph, hedge, mhgraph, vertices
 from graphsat.translation import (
@@ -107,32 +106,6 @@ def is_saturated(mhg: MHGraph) -> bool:
     return is_minimally_unsat(mhg) and all(map(_is_satisfiable, enlargements(mhg)))
 
 
-def _longer_clauses(shorter: Clause, variables: frozenset[int]) -> Iterator[Clause]:
-    """The Clauses that adding a literal of a Variable that `shorter` lacks can give."""
-    present: set[object] = {absolute_value(literal) for literal in shorter}
-    for added in sorted(variables - present):
-        yield clause([*shorter, lit(added)])
-        yield clause([*shorter, neg(lit(added))])
-
-
-def _is_saturated_cnf(cnf_instance: Cnf, variables: frozenset[int]) -> bool:
-    """Whether an unsatisfiable Cnf is saturated.
-
-    Args:
-        cnf_instance: an unsatisfiable Cnf.
-        variables: the Variables of `cnf_instance`.
-    """
-    for shorter in cnf_instance:
-        others: frozenset[Clause] = cnf_instance - {shorter}
-        # Adding a new Variable to a Clause is the same as deleting the Clause.
-        if not cnf_pysat_satcheck(cnf(others)):
-            return False
-        for longer in _longer_clauses(shorter, variables):
-            if not cnf_pysat_satcheck(cnf(others | {longer})):
-                return False
-    return True
-
-
 def is_witness_saturated(mhg: MHGraph) -> bool:
     """Whether some Cnf on a MHGraph is saturated.
 
@@ -145,9 +118,4 @@ def is_witness_saturated(mhg: MHGraph) -> bool:
     Returns:
         `True` if there is a saturated Cnf on `mhg`.
     """
-    variables: frozenset[int] = frozenset(vertices(mhg))
-    return any(
-        _is_saturated_cnf(found, variables)
-        for found in cnfs_from_mhgraph(mhg, randomize=False)
-        if not cnf_pysat_satcheck(found)
-    )
+    return any(map(is_saturated_cnf, cnfs_from_mhgraph(mhg, randomize=False)))

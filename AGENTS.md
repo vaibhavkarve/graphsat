@@ -41,7 +41,7 @@ it. Lead with the command in the README and the docs.
   - `tests/` has one test file per module.
   - `benchmarks/` times the package.
   - `docs/` is the website.
-  - `scripts/` helps with releases, and `stubs/` has types for packages that lack them.
+  - `scripts/` helps with releases.
 - For a change that may affect speed, run `just bench-compare` and put its table in the pull
   request. Add a benchmark to `benchmarks/` for new code that is likely to be slow. See
   `docs/performance.md`.
@@ -67,7 +67,7 @@ it. Lead with the command in the README and the docs.
   tests, benchmarks, scripts and docs. This is enforced, and ty checks the types:
   - ruff's `ANN` rules require annotated parameters and return types (tests
     return `-> None`).
-  - `Any` is banned outside `stubs/`, also inside types such as `list[Any]` (ruff's
+  - `Any` is banned, also inside types such as `list[Any]` (ruff's
     `TID251`). Name the type, or use `object` for "anything".
   - `tests/test_variable_annotations.py` (run by `just lint` and
     `just test`) requires every name bound by `=` to be annotated where it is

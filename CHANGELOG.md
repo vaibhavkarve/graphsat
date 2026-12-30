@@ -5,6 +5,12 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Removed
+
+- graphsat no longer depends on `anytree` or `multipledispatch`, so installing it brings in two
+  packages fewer. `GraphNode` still has `parent`, `children`, `leaves` and `depth`, and prints the
+  same tree, but it is no longer an `anytree` node, so the rest of `anytree`'s methods are gone.
+
 ## 0.4.7 (2026-12-28)
 
 ### Fixed

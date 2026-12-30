@@ -508,6 +508,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#minimal-and-saturated-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal and saturated graphs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rewrite-graphs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -795,6 +806,34 @@
     
   
     mhgraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../minimal_unsat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    minimal_unsat
   
 
     
@@ -1143,6 +1182,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#minimal-and-saturated-graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal and saturated graphs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rewrite-graphs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1446,32 +1496,57 @@ split. The first clashes with each of the other two. A proof is one of these:</p
   
       dataclass
   " href="../graph_rewrite/#graphsat.graph_rewrite.NeitherPart"><code>NeitherPart</code></a>, which holds a proof for each of the two parts.</p>
+<h2 id="minimal-and-saturated-graphs">Minimal and saturated graphs</h2>
+<p>An unsatisfiable graph is <em>minimal</em> if deleting any one of its edges makes it satisfiable. It is
+<em>saturated</em> if it is minimal, and adding one of its vertices to any edge that lacks the vertex
+makes it satisfiable.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.mhgraph</span><span class="w"> </span><span class="kn">import</span> <span class="n">MHGraph</span><span class="p">,</span> <span class="n">mhgraph</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.minimal_unsat</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_minimally_unsat</span><span class="p">,</span> <span class="n">is_saturated</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">g</span><span class="p">:</span> <span class="n">MHGraph</span> <span class="o">=</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">is_minimally_unsat</span><span class="p">(</span><span class="n">g</span><span class="p">),</span> <span class="n">is_saturated</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="go">(True, True)</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">h</span><span class="p">:</span> <span class="n">MHGraph</span> <span class="o">=</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">]])</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">is_minimally_unsat</span><span class="p">(</span><span class="n">h</span><span class="p">),</span> <span class="n">is_saturated</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="go">(True, False)</span>
+</code></pre></div>
+<p>The graph <code>h</code> is not saturated, because adding vertex 2 to its edge <code>(1)</code> leaves it
+unsatisfiable.</p>
+<p>A graph is <em>witness-saturated</em> if some CNF on it is saturated: minimally unsatisfiable, and
+satisfiable once a literal of one of its variables is added to any clause that lacks it. A saturated graph is always witness-saturated.
+The other direction fails:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.minimal_unsat</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_witness_saturated</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">w</span><span class="p">:</span> <span class="n">MHGraph</span> <span class="o">=</span> <span class="n">mhgraph</span><span class="p">(</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="gp">... </span>    <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="gp">... </span><span class="p">)</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">is_witness_saturated</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">is_saturated</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="go">(True, False)</span>
+</code></pre></div>
 <h2 id="rewrite-graphs">Rewrite graphs</h2>
 <p><a class="autorefs autorefs-internal" title="make_tree" href="../operations/#graphsat.operations.make_tree"><code>make_tree</code></a> applies the
 <a href="../theory/#rewriting-a-graph">reduction rules</a> until none fits. The root is satisfiable exactly if every
 leaf is. Here the triangle becomes a double edge, and then a loop, which is satisfiable:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_tree</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">tree</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">make_tree</span><span class="p">(</span><span class="n">triangle</span><span class="p">))</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="go">3</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">leaf</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">total</span><span class="p">()</span> <span class="k">for</span> <span class="n">leaf</span> <span class="ow">in</span> <span class="n">make_tree</span><span class="p">(</span><span class="n">triangle</span><span class="p">)</span><span class="o">.</span><span class="n">leaves</span><span class="p">]</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="go">[1]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_tree</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">tree</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">make_tree</span><span class="p">(</span><span class="n">triangle</span><span class="p">))</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">tree</span><span class="p">)</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="go">3</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">leaf</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">total</span><span class="p">()</span> <span class="k">for</span> <span class="n">leaf</span> <span class="ow">in</span> <span class="n">make_tree</span><span class="p">(</span><span class="n">triangle</span><span class="p">)</span><span class="o">.</span><span class="n">leaves</span><span class="p">]</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="go">[1]</span>
 </code></pre></div>
 <p>To check a rule of your own, compare two graphs with
 <a class="autorefs autorefs-internal" title="graph_equisat_mod_sphr" href="../operations/#graphsat.operations.graph_equisat_mod_sphr"><code>graph_equisat_mod_sphr</code></a>. If it returns <code>True</code>, you can
 replace one with the other inside a larger graph:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">graph_equisat_mod_sphr</span><span class="p">,</span> <span class="n">graph_or</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">graph_equisat_mod_sphr</span><span class="p">(</span><span class="n">graph_or</span><span class="p">(</span><span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">3</span><span class="p">]])),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]))</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="go">True</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">graph_equisat_mod_sphr</span><span class="p">,</span> <span class="n">graph_or</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">graph_equisat_mod_sphr</span><span class="p">(</span><span class="n">graph_or</span><span class="p">(</span><span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">3</span><span class="p">]])),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]))</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="go">True</span>
 </code></pre></div>
 <p>If the check fails, the result counts as false and says why. Here one copy of an edge is compared
 with two copies:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotEquisat</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">failure</span><span class="p">:</span> <span class="n">NotEquisat</span> <span class="o">=</span> <span class="n">graph_equisat_mod_sphr</span><span class="p">(</span><span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]))</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">failure</span><span class="p">)</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="go">False</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">failure</span><span class="o">.</span><span class="n">side</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="go">&lt;Side.GRAPH2: 'graph2'&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotEquisat</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">failure</span><span class="p">:</span> <span class="n">NotEquisat</span> <span class="o">=</span> <span class="n">graph_equisat_mod_sphr</span><span class="p">(</span><span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]))</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">bool</span><span class="p">(</span><span class="n">failure</span><span class="p">)</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="go">False</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">failure</span><span class="o">.</span><span class="n">side</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="go">&lt;Side.GRAPH2: 'graph2'&gt;</span>
 </code></pre></div>
 <p><code>failure.side</code> says that the problem is a CNF of the second graph. That CNF is
 <code>failure.counterexample.cnf</code>, and no CNF of the first graph implies it. For each CNF of the first
@@ -1481,18 +1556,18 @@ graph false, while the CNF of the first graph can still be true.</p>
 <p><a class="autorefs autorefs-internal" title="isomorphism_search" href="../morphism/#graphsat.morphism.isomorphism_search"><code>isomorphism_search</code></a> says whether two graphs are the same up to the
 names of their vertices, and gives a renaming. <a class="autorefs autorefs-internal" title="subgraph_search" href="../morphism/#graphsat.morphism.subgraph_search"><code>subgraph_search</code></a> looks
 for one graph inside another. Both return a pair: the answer, and the renaming or <code>None</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.morphism</span><span class="w"> </span><span class="kn">import</span> <span class="n">isomorphism_search</span><span class="p">,</span> <span class="n">subgraph_search</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">isomorphism_search</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]))[</span><span class="mi">0</span><span class="p">]</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="go">True</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">subgraph_search</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">complete</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="go">True</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">subgraph_search</span><span class="p">(</span><span class="n">complete</span><span class="p">,</span> <span class="n">triangle</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="go">(False, None)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.morphism</span><span class="w"> </span><span class="kn">import</span> <span class="n">isomorphism_search</span><span class="p">,</span> <span class="n">subgraph_search</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">isomorphism_search</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]))[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="go">True</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">subgraph_search</span><span class="p">(</span><span class="n">triangle</span><span class="p">,</span> <span class="n">complete</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="go">True</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">subgraph_search</span><span class="p">(</span><span class="n">complete</span><span class="p">,</span> <span class="n">triangle</span><span class="p">,</span> <span class="n">return_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="go">(False, None)</span>
 </code></pre></div>
 <p><a class="autorefs autorefs-internal" title="unique_upto_isom" href="../morphism/#graphsat.morphism.unique_upto_isom"><code>unique_upto_isom</code></a> keeps one graph of each kind:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.morphism</span><span class="w"> </span><span class="kn">import</span> <span class="n">unique_upto_isom</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">unique_upto_isom</span><span class="p">([</span><span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">]])]))</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="go">[(1, 2)¹, (1)¹]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">graphsat.morphism</span><span class="w"> </span><span class="kn">import</span> <span class="n">unique_upto_isom</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">unique_upto_isom</span><span class="p">([</span><span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]]),</span> <span class="n">mhgraph</span><span class="p">([[</span><span class="mi">1</span><span class="p">]])]))</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="go">[(1, 2)¹, (1)¹]</span>
 </code></pre></div>
 <p>These searches try every renaming, so they are slow for graphs with many vertices.</p>
 
@@ -1515,7 +1590,7 @@ for one graph inside another. Both return a pair: the answer, and the renaming o
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 16:34:06 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 16:14:40 UTC">December 30, 2026</span>
   </span>
 
     

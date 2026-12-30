@@ -28,7 +28,7 @@ dependencies = [
   "loguru>=0.7,<0.9",
   "more-itertools>=8.14",
   "multihypergraph>=0.2,<0.3",
-  "normal-form>=0.7,<0.8",
+  "normal-form>=0.7.19,<0.8",
   "python-sat>=1.8.dev0,<2",
   "tabulate>=0.8.10,<0.11",
   "tqdm>=4.66.3,<5",
@@ -59,7 +59,7 @@ docs = [
   "mkdocs-git-revision-date-localized-plugin>=1.6.2,<2",
   "mkdocs-material>=8.4.1,<10.0.0",
   "mkdocstrings[python]>=1.0,<2",
-  "normal-form[plot]>=0.7,<0.8",  # The figures plot CNFs.
+  "normal-form[plot]>=0.7.19,<0.8",  # The figures plot CNFs.
 ]
 
 [tool.uv]

@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.8 (2026-12-30)
+
 ### Removed
 
 - graphsat no longer depends on `anytree` or `multipledispatch`, so installing it brings in two

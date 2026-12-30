@@ -1,5 +1,7 @@
 """Tests of minimal and saturated unsatisfiable MHGraphs, against brute force."""
 
+import itertools as it
+
 import pytest
 from hypothesis import example, given, settings
 
@@ -9,6 +11,7 @@ from graphsat.minimal_unsat import (
     enlargements,
     is_minimally_unsat,
     is_saturated,
+    is_witness_saturated,
 )
 from tests.conftest import is_satisfiable, small_mhgraphs
 
@@ -30,6 +33,46 @@ def lengthened(mhg: MHGraph) -> list[MHGraph]:
     return result
 
 
+def witnessed(mhg: MHGraph) -> bool:
+    """Try every choice of Clauses on `mhg`, and every way of lengthening one of them.
+
+    A Clause is a set of pairs of a Vertex and the value that makes the pair false.
+    """
+    names: list[int] = sorted(vertices(mhg))
+    assignments: list[dict[int, bool]] = [
+        dict(zip(names, values, strict=True))
+        for values in it.product([False, True], repeat=len(names))
+    ]
+
+    def unsat(chosen: list[dict[int, bool]]) -> bool:
+        return all(any(c.items() <= a.items() for c in chosen) for a in assignments)
+
+    choices: list[list[tuple[dict[int, bool], ...]]] = [
+        list(
+            it.combinations(
+                [
+                    dict(zip(sorted(e), values, strict=True))
+                    for values in it.product([False, True], repeat=len(e))
+                ],
+                multiplicity,
+            )
+        )
+        for e, multiplicity in mhg.items()
+    ]
+    for parts in it.product(*choices):
+        chosen: list[dict[int, bool]] = [c for part in parts for c in part]
+        if unsat(chosen) and not any(
+            unsat([*chosen[:i], {**old, added: value}, *chosen[i + 1 :]])
+            for i, old in enumerate(chosen)
+            for added in set(names) - set(old)
+            for value in [False, True]
+        ):
+            # A new Vertex: the lengthened Clause can always be made true.
+            if not any(unsat(chosen[:i] + chosen[i + 1 :]) for i in range(len(chosen))):
+                return True
+    return False
+
+
 @settings(deadline=None)
 @given(small_mhgraphs)
 @example(mhgraph([[1]]))
@@ -46,6 +89,8 @@ def test_agrees_with_the_definitions(mhg: MHGraph) -> None:
     assert is_minimally_unsat(mhg) == minimal
     saturated: bool = unsat and all(map(is_satisfiable, lengthened(mhg)))
     assert is_saturated(mhg) == saturated
+    assert is_witness_saturated(mhg) == witnessed(mhg)
+    assert is_witness_saturated(mhg) or not saturated
 
 
 @pytest.mark.parametrize(
@@ -67,3 +112,12 @@ def test_deletions_and_enlargements() -> None:
     mhg: MHGraph = mhgraph([[1], [1], [1, 2]])
     assert set(deletions(mhg)) == {mhgraph([[1], [1, 2]]), mhgraph([[1], [1]])}
     assert set(enlargements(mhg)) == {mhgraph([[1], [1, 2], [1, 2]])}
+
+
+def test_witness_saturated_without_being_saturated() -> None:
+    # The smallest such MHGraph has 4 Vertices.
+    mhg: MHGraph = mhgraph(
+        [[1, 2], [3, 4], [3, 4], [1, 3, 4], [1, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4]]
+    )
+    assert is_witness_saturated(mhg)
+    assert not is_saturated(mhg)

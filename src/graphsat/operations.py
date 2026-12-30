@@ -4,9 +4,8 @@ import itertools as it
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Literal, assert_never, cast
+from typing import Literal, assert_never, cast, overload
 
-from multipledispatch import dispatch
 from normal_form import cnf, prop, sat
 
 import graphsat.morphism as morph
@@ -61,36 +60,37 @@ def graph_or(graph1: MHGraph | set[cnf.Cnf], graph2: MHGraph | set[cnf.Cnf]) -> 
     return set(disjunction_reduced)
 
 
-@dispatch(MHGraph, MHGraph)
-def graph_and(graph1: MHGraph, graph2: MHGraph) -> MHGraph:
-    """Conjunction of two MHGraphs: their union, which adds multiplicities."""
-    return graph_union(graph1, graph2)
+@overload
+def graph_and(graph1: MHGraph, graph2: MHGraph) -> MHGraph: ...
 
 
-# ty can't follow the overloads of multipledispatch.
-@dispatch(MHGraph, set)
-def graph_and(graph1: MHGraph, set2: set[cnf.Cnf]) -> set[cnf.Cnf]:
-    """Conjunction of each Cnf on a MHGraph with each Cnf of a set."""
-    set1: set[cnf.Cnf] = set(translation.cnfs_from_mhgraph(mhgraph(graph1)))
-    return graph_and(set1, set2)
+@overload
+def graph_and(graph1: set[cnf.Cnf], graph2: MHGraph | set[cnf.Cnf]) -> set[cnf.Cnf]: ...
 
 
-@dispatch(set, MHGraph)
-def graph_and(set1: set[cnf.Cnf], mhgraph2: MHGraph) -> set[cnf.Cnf]:
-    """Conjunction of each Cnf of a set with each Cnf on a MHGraph."""
-    return graph_and(mhgraph2, set1)
+@overload
+def graph_and(graph1: MHGraph, graph2: set[cnf.Cnf]) -> set[cnf.Cnf]: ...
 
 
-@dispatch(set, set)
-def graph_and(set1: set[cnf.Cnf], set2: set[cnf.Cnf]) -> set[cnf.Cnf]:
-    """Conjunction of the Cartesian product of two sets of Cnfs.
+def graph_and(
+    graph1: MHGraph | set[cnf.Cnf], graph2: MHGraph | set[cnf.Cnf]
+) -> MHGraph | set[cnf.Cnf]:
+    """Conjunction of two graphs, each a MHGraph or a set of Cnfs.
 
-    Either argument can also be a MHGraph, which stands for the set of all Cnfs on it. For
-    two MHGraphs, the result is a MHGraph: their union.
+    A MHGraph next to a set of Cnfs stands for the set of all Cnfs on it, and the result
+    is the conjunction of the Cartesian product of the two sets. For two MHGraphs, the
+    result is a MHGraph: their union, which adds multiplicities.
     """
-    product: it.product[tuple[cnf.Cnf, cnf.Cnf]] = it.product(set1, set2)
-    conjunction: it.starmap[cnf.Cnf] = it.starmap(prop.cnf_and_cnf, product)
-    conjunction_reduced: map[cnf.Cnf] = map(cnf.tauto_reduce, conjunction)
+    if isinstance(graph1, MHGraph) and isinstance(graph2, MHGraph):
+        return graph_union(graph1, graph2)
+    if not isinstance(graph1, set):
+        graph1 = set(translation.cnfs_from_mhgraph(mhgraph(graph1)))
+    if not isinstance(graph2, set):
+        graph2 = set(translation.cnfs_from_mhgraph(mhgraph(graph2)))
+
+    product: Iterator[tuple[cnf.Cnf, cnf.Cnf]] = it.product(graph1, graph2)
+    conjunction: Iterator[cnf.Cnf] = it.starmap(prop.cnf_and_cnf, product)
+    conjunction_reduced: Iterator[cnf.Cnf] = map(cnf.tauto_reduce, conjunction)
     return set(conjunction_reduced)
 
 

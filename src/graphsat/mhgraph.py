@@ -29,10 +29,9 @@ from __future__ import annotations
 import itertools as it
 from collections import Counter
 from collections import Counter as counter
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Iterator, Sequence
 from typing import TypeAlias
 
-import anytree as at
 from loguru import logger
 from multihypergraph.objects import Edge
 from multihypergraph.objects import Graph as MultiGraph
@@ -120,7 +119,7 @@ class MHGraph(MultiGraph[int]):
         return repr(self)
 
 
-class GraphNode(at.NodeMixin):
+class GraphNode:
     """This is a MHGraph that can also act as the node in a tree.
 
     API for interpreting MHGraphs rewriting as trees.
@@ -139,26 +138,43 @@ class GraphNode(at.NodeMixin):
         self,
         graph_instance: MHGraph,
         free: Vertex = vertex(1),
-        parent: None | MHGraph | GraphNode = None,
+        parent: None | GraphNode = None,
         children: None | list[MHGraph] = None,
     ) -> None:
         """Make MHGraph into a node with relevant args."""
         self.graph: MHGraph = graph_instance
-        self.parent = parent
         self.free: Vertex = free
-        if children:  # set children only if given
-            self.children = list(map(GraphNode, children))
+        self.parent: None | GraphNode = parent
+        self.children: list[GraphNode] = []
+        # Each child adds itself to `self.children`.
+        for child in children or []:
+            GraphNode(child, parent=self)
+        if parent is not None:
+            parent.children.append(self)
+
+    @property
+    def depth(self) -> int:
+        """Count the nodes above this one."""
+        return 0 if self.parent is None else self.parent.depth + 1
+
+    @property
+    def leaves(self) -> tuple[GraphNode, ...]:
+        """Give the nodes of this tree that have no children, from left to right."""
+        if not self.children:
+            return (self,)
+        return tuple(it.chain.from_iterable(child.leaves for child in self.children))
+
+    def _lines(self, *, first: str, rest: str) -> Iterator[str]:
+        """Draw this tree. `first` goes before this node, and `rest` before those below."""
+        yield f"{first} {self.graph} " + ("" if self.parent else f"@{self.free}")
+        for child in self.children[:-1]:
+            yield from child._lines(first=f"{rest}├── ", rest=f"{rest}│   ")
+        for child in self.children[-1:]:
+            yield from child._lines(first=f"{rest}└── ", rest=f"{rest}    ")
 
     def __str__(self) -> str:
         """Pretty print a tree."""
-        lines: list[str] = []
-        for pre, _, node in at.RenderTree(self):
-            # pre = ' ' + pre if pre else pre  # add some padding to the front
-            line: str = f"{pre} {node.graph} " + (
-                "@" + str(node.free) if not node.parent else ""
-            )
-            lines.append(line)
-        return "\n".join(lines)
+        return "\n".join(self._lines(first="", rest=""))
 
     def __repr__(self) -> str:
         """Print the same as `str` does."""

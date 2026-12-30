@@ -1,4 +1,4 @@
-"""Minimal and saturated unsatisfiable MHGraphs.
+"""Minimal, saturated and witness-saturated unsatisfiable MHGraphs.
 
 A MHGraph is unsatisfiable if some Cnf supported on it is unsatisfiable. It is
 
@@ -11,17 +11,28 @@ A saturated MHGraph is always minimally unsatisfiable. A new Vertex is in no oth
 so its Clause can always be made true. So adding it to a HEdge gives a satisfiable MHGraph
 exactly if deleting the HEdge does.
 
-These are the MHGraph forms of `normal_form.sat.is_minimally_unsat` and
-`normal_form.sat.is_saturated`, which check one Cnf.
+A MHGraph is *witness-saturated* if some Cnf on it is saturated. That Cnf is the witness. A
+saturated MHGraph is witness-saturated, since every unsatisfiable Cnf on it is saturated. A
+witness-saturated MHGraph need not be saturated.
 
-An oversaturated MHGraph has no Cnf on it, and is neither minimal nor saturated: with one
-HEdge fewer, it still has all the Clauses on some HEdge, which clash.
+`is_minimally_unsat` and `is_saturated` are the MHGraph forms of the functions of the
+same names in `normal_form.sat`, which check one Cnf.
+
+An oversaturated MHGraph has no Cnf on it, and is none of the three. With one HEdge fewer,
+it still has all the Clauses on some HEdge, which clash.
 """
 
 from collections.abc import Iterator
 
+from normal_form.cnf import Clause, Cnf, absolute_value, clause, cnf, lit, neg
+from normal_form.sat import cnf_pysat_satcheck
+
 from graphsat.mhgraph import HEdge, MHGraph, hedge, mhgraph, vertices
-from graphsat.translation import is_oversaturated, mhgraph_disjoint_satcheck
+from graphsat.translation import (
+    cnfs_from_mhgraph,
+    is_oversaturated,
+    mhgraph_disjoint_satcheck,
+)
 
 _BATCH_SIZE: int = 64
 """How many Cnfs `mhgraph_disjoint_satcheck` solves at once."""
@@ -94,3 +105,49 @@ def is_saturated(mhg: MHGraph) -> bool:
         gives a satisfiable MHGraph.
     """
     return is_minimally_unsat(mhg) and all(map(_is_satisfiable, enlargements(mhg)))
+
+
+def _longer_clauses(shorter: Clause, variables: frozenset[int]) -> Iterator[Clause]:
+    """The Clauses that adding a literal of a Variable that `shorter` lacks can give."""
+    present: set[object] = {absolute_value(literal) for literal in shorter}
+    for added in sorted(variables - present):
+        yield clause([*shorter, lit(added)])
+        yield clause([*shorter, neg(lit(added))])
+
+
+def _is_saturated_cnf(cnf_instance: Cnf, variables: frozenset[int]) -> bool:
+    """Whether an unsatisfiable Cnf is saturated.
+
+    Args:
+        cnf_instance: an unsatisfiable Cnf.
+        variables: the Variables of `cnf_instance`.
+    """
+    for shorter in cnf_instance:
+        others: frozenset[Clause] = cnf_instance - {shorter}
+        # Adding a new Variable to a Clause is the same as deleting the Clause.
+        if not cnf_pysat_satcheck(cnf(others)):
+            return False
+        for longer in _longer_clauses(shorter, variables):
+            if not cnf_pysat_satcheck(cnf(others | {longer})):
+                return False
+    return True
+
+
+def is_witness_saturated(mhg: MHGraph) -> bool:
+    """Whether some Cnf on a MHGraph is saturated.
+
+    This tries the Cnfs on `mhg` one at a time, so it can take very long for a MHGraph with
+    many large HEdges.
+
+    Args:
+        mhg: a MHGraph.
+
+    Returns:
+        `True` if there is a saturated Cnf on `mhg`.
+    """
+    variables: frozenset[int] = frozenset(vertices(mhg))
+    return any(
+        _is_saturated_cnf(found, variables)
+        for found in cnfs_from_mhgraph(mhg, randomize=False)
+        if not cnf_pysat_satcheck(found)
+    )

@@ -251,6 +251,20 @@ is always minimal.
 The graph `h` is not saturated, because adding vertex 2 to its edge `(1)` leaves it
 unsatisfiable.
 
+A graph is *witness-saturated* if some CNF on it is saturated: unsatisfiable, and satisfiable
+once any literal is added to any one clause. A saturated graph is always witness-saturated.
+The other direction fails:
+
+```pycon
+>>> from graphsat.minimal_unsat import is_witness_saturated
+>>> w: MHGraph = mhgraph(
+...     [[1, 2], [3, 4], [3, 4], [1, 3, 4], [1, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4]]
+... )
+>>> is_witness_saturated(w), is_saturated(w)
+(True, False)
+
+```
+
 ## Rewrite graphs
 
 [`make_tree`][graphsat.operations.make_tree] applies the

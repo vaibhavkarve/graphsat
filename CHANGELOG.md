@@ -7,9 +7,18 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ### Added
 
-- Added `graphsat.minimal_unsat`, with `is_minimally_unsat` and `is_saturated`. They check whether
-  an unsatisfiable graph becomes satisfiable when any edge is deleted, or when any edge gets one
-  more vertex.
+- Added `graphsat.minimal_unsat`, with `is_minimally_unsat`, `is_saturated` and
+  `is_witness_saturated`. They check whether an unsatisfiable graph becomes satisfiable when any
+  edge is deleted, whether it does when any edge gets one more vertex, and whether some CNF on it
+  is saturated.
+
+## 0.4.8 (2026-12-30)
+
+### Removed
+
+- graphsat no longer depends on `anytree` or `multipledispatch`, so installing it brings in two
+  packages fewer. `GraphNode` still has `parent`, `children`, `leaves` and `depth`, and prints the
+  same tree, but it is no longer an `anytree` node, so the rest of `anytree`'s methods are gone.
 
 ## 0.4.7 (2026-12-28)
 

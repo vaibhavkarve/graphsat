@@ -5,6 +5,10 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.14 (2026-12-31)
+
+No changes to how the package behaves.
+
 ## 0.4.13 (2026-12-31)
 
 ### Changed

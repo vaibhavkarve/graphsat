@@ -32,14 +32,13 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import TypeAlias
 
-from normal_form.sat import is_saturated as is_saturated_cnf
 from pysat.card import CardEnc, EncType
 from pysat.formula import CNFPlus
 from pysat.solvers import Minisat22
 
 from graphsat.graph import Vertex
 from graphsat.mhgraph import HEdge, MHGraph, hedge, mhgraph, vertices
-from graphsat.translation import cnfs_from_mhgraph, is_oversaturated
+from graphsat.translation import is_oversaturated
 
 _Selectors: TypeAlias = dict[HEdge, list[int]]
 """For each HEdge, one solver variable for each Clause on it.
@@ -126,6 +125,65 @@ def _has_unsat_cnf(mhg: MHGraph) -> bool:
                 )
                 solver.append_formula(at_most.clauses)
                 top = max(top, at_most.nv)
+        return solver.solve()
+
+
+def _exactly(choice: _ClauseChoice, mhg: MHGraph) -> Iterator[list[int]]:
+    """Clauses that choose exactly as many Clauses on each HEdge as its multiplicity."""
+    top: int = choice.top
+    for hedge_instance, chosen in choice.selectors.items():
+        exactly: CNFPlus = CardEnc.equals(
+            chosen, bound=mhg[hedge_instance], top_id=top, encoding=EncType.seqcounter
+        )
+        yield from exactly.clauses
+        top = max(top, exactly.nv)
+
+
+def _witnesses(choice: _ClauseChoice, once: list[int]) -> Iterator[list[int]]:
+    """Clauses that make the chosen Cnf saturated, if it is unsatisfiable.
+
+    An unsatisfiable Cnf is saturated exactly if, for each Clause `c` of it and each
+    Variable `v` that `c` lacks, both values of `v` are taken by assignments that make `c`
+    false and every other Clause true. Lengthening `c` by a literal of `v` then gives a Cnf
+    that one of the two satisfies. If `c` has all the Variables, there must be one
+    assignment that makes `c` alone false, or `c` could be deleted.
+
+    Args:
+        choice: the variables that choose the Clauses.
+        once: for each assignment, a variable that is allowed to be true only if the
+            assignment makes exactly one chosen Clause false.
+
+    Yields:
+        The clauses of the SAT problem.
+    """
+    falsified: list[list[int]] = choice.falsified()
+    for used, chosen in zip(once, falsified, strict=True):
+        for first, second in it.combinations(chosen, 2):
+            yield [-used, -first, -second]
+    for position, (hedge_instance, chosen) in enumerate(choice.selectors.items()):
+        missing: list[int] = [
+            bit for bit, v in enumerate(choice.order) if v not in hedge_instance
+        ]
+        falsifying: dict[int, list[int]] = {selector: [] for selector in chosen}
+        for a, clauses in enumerate(falsified):
+            falsifying[clauses[position]].append(a)
+        for selector, alone in falsifying.items():
+            if not missing:
+                yield [-selector, *(once[a] for a in alone)]
+            for bit, value in it.product(missing, (0, 1)):
+                yield [-selector, *(once[a] for a in alone if a >> bit & 1 == value)]
+
+
+def _has_saturated_cnf(mhg: MHGraph) -> bool:
+    """Whether some Cnf on a MHGraph, which is not oversaturated, is saturated."""
+    choice: _ClauseChoice = _clause_choice(mhg)
+    exactly: list[list[int]] = list(_exactly(choice, mhg))
+    top: int = max([choice.top, *map(abs, it.chain.from_iterable(exactly))])
+    once: list[int] = list(range(top + 1, top + 1 + 2 ** len(choice.order)))
+    with Minisat22(bootstrap_with=choice.falsified()) as solver:
+        solver.append_formula(_fix_signs(choice))
+        solver.append_formula(exactly)
+        solver.append_formula(_witnesses(choice, once))
         return solver.solve()
 
 
@@ -230,8 +288,7 @@ def is_saturated(mhg: MHGraph) -> bool:
 def is_witness_saturated(mhg: MHGraph) -> bool:
     """Whether some Cnf on a MHGraph is saturated.
 
-    This tries the Cnfs on `mhg` one at a time, so it can take very long for a MHGraph with
-    many large HEdges.
+    One SAT call searches for the witness, instead of listing the Cnfs on `mhg`.
 
     Args:
         mhg: a MHGraph.
@@ -239,4 +296,5 @@ def is_witness_saturated(mhg: MHGraph) -> bool:
     Returns:
         `True` if there is a saturated Cnf on `mhg`.
     """
-    return any(map(is_saturated_cnf, cnfs_from_mhgraph(mhg, randomize=False)))
+    # A saturated Cnf is minimally unsatisfiable, so it passes the same cheap tests.
+    return _could_be_minimal(mhg) and _has_saturated_cnf(mhg)

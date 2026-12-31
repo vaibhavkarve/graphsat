@@ -5,6 +5,11 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- `is_witness_saturated` is much faster. It asks a SAT solver for a saturated CNF on the
+  graph, instead of trying the CNFs on it one at a time.
+
 ## 0.4.12 (2026-12-31)
 
 ### Changed

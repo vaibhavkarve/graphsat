@@ -10,6 +10,10 @@ This page lists the changes that matter to people who use graphsat. The format i
 - `mhgraph.weight` gives the weight of a graph, the sum of `2 ** -len(e)` over its edges `e`, as
   an exact fraction. A graph with a CNF on it and a weight below 1 is satisfiable.
 
+## 0.4.14 (2026-12-31)
+
+No changes to how the package behaves.
+
 ## 0.4.13 (2026-12-31)
 
 ### Changed

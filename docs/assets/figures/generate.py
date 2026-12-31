@@ -139,9 +139,9 @@ def chip(x: float, y: float, symbols: str, width: float, css: str = "node") -> s
 
 # Graphs
 # ======
-def loop(at: Point) -> str:
-    """Draw a self-loop as a circle above its vertex."""
-    return circle(at[0], at[1] - 19, 14, "edge")
+def loop(at: Point, radius: float = 19) -> str:
+    """Draw an edge on one vertex: a tinted circle through the vertex, above it."""
+    return circle(at[0], at[1] - radius, radius, "face")
 
 
 def bent(start: Point, end: Point, bend: float) -> str:
@@ -177,9 +177,7 @@ def network(
         corners: list[Point] = [places[v] for v in hedge]
         times: int = sum(tuple(h) == hedge for h in hedges)
         if len(corners) == 1:
-            edges += [loop(corners[0])]
-            if times == 2:
-                edges += [circle(corners[0][0], corners[0][1] - 24, 19, "edge")]
+            edges += [loop(corners[0], 19 + 6 * copy) for copy in range(times)]
         elif len(corners) == 2:
             bends: list[float] = [0] if times == 1 else [-7, 7]
             edges += [bent(corners[0], corners[1], bend) for bend in bends]

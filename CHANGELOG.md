@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.15 (2026-12-31)
+
 ### Added
 
 - `mhgraph.weight` gives the weight of a graph, the sum of `2 ** -len(e)` over its edges `e`, as

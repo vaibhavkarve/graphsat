@@ -5,6 +5,8 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+## 0.4.12 (2026-12-31)
+
 ### Changed
 
 - `is_minimally_unsat` and `is_saturated` are much faster. They ask a SAT solver for an

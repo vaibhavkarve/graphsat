@@ -37,7 +37,7 @@ from pysat.formula import CNFPlus
 from pysat.solvers import Minisat22
 
 from graphsat.graph import Vertex
-from graphsat.mhgraph import HEdge, MHGraph, hedge, mhgraph, vertices
+from graphsat.mhgraph import HEdge, MHGraph, hedge, mhgraph, vertices, weight
 from graphsat.translation import is_oversaturated
 
 _Selectors: TypeAlias = dict[HEdge, list[int]]
@@ -187,20 +187,9 @@ def _has_saturated_cnf(mhg: MHGraph) -> bool:
         return solver.solve()
 
 
-def _weight_below_one(mhg: MHGraph) -> bool:
-    """Whether the weight of a MHGraph, the sum of `2 ** -len(e)` over its HEdges, is < 1.
-
-    A Clause on a HEdge `e` is false for a share `2 ** -len(e)` of all assignments. So if
-    the weight is below 1, some assignment satisfies every Clause of every Cnf on the
-    MHGraph.
-    """
-    largest: int = max(map(len, mhg))
-    return sum(m * 2 ** (largest - len(e)) for e, m in mhg.items()) < 2**largest
-
-
 def _is_satisfiable(mhg: MHGraph) -> bool:
     """Whether every Cnf on `mhg`, which is not oversaturated, is satisfiable."""
-    return _weight_below_one(mhg) or not _has_unsat_cnf(mhg)
+    return weight(mhg) < 1 or not _has_unsat_cnf(mhg)
 
 
 def _could_be_minimal(mhg: MHGraph) -> bool:
@@ -212,7 +201,7 @@ def _could_be_minimal(mhg: MHGraph) -> bool:
     degrees: Counter[Vertex] = Counter(it.chain.from_iterable(mhg.elements()))
     return (
         is_oversaturated(mhg) is None
-        and not _weight_below_one(mhg)
+        and weight(mhg) >= 1
         and len(list(mhg.elements())) > len(degrees)
         and min(degrees.values()) > 1
     )

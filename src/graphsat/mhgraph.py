@@ -30,6 +30,7 @@ import itertools as it
 from collections import Counter
 from collections import Counter as counter
 from collections.abc import Collection, Iterator, Sequence
+from fractions import Fraction
 from typing import TypeAlias
 
 from loguru import logger
@@ -281,6 +282,37 @@ def degree(vertex_instance: Vertex, mhg: MHGraph) -> int:
     This counts multiplicities.
     """
     return sum(multiplicity for hedge, multiplicity in mhg.items() if vertex_instance in hedge)
+
+
+def weight(mhg: HGraph | MHGraph) -> Fraction:
+    """Return the weight of a MHGraph: the sum of `2 ** -len(e)` over its HEdges `e`.
+
+    A HEdge of multiplicity `m` counts `m` times. A Clause on `e` is false for a share
+    `2 ** -len(e)` of all assignments, so if the weight is below 1, some assignment
+    satisfies every Clause of every Cnf on the MHGraph. Such a MHGraph is satisfiable,
+    unless it is oversaturated and so has no Cnf. A weight of 1 or more decides nothing.
+
+    The result is exact, so comparing it with 1 has no rounding error.
+
+    Args:
+        mhg: a MHGraph, or a HGraph, whose HEdges count once each.
+
+    Returns:
+        The weight.
+
+    """
+    multiplicities: Counter[HEdge] = mhg if isinstance(mhg, Counter) else counter(mhg)
+    # Add integers, in units of `2 ** -largest`, and make one Fraction at the end.
+    total: int = 0
+    largest: int = 0
+    size: int
+    for hedge_instance, multiplicity in multiplicities.items():
+        size = len(hedge_instance)
+        if size > largest:
+            total <<= size - largest
+            largest = size
+        total += multiplicity << (largest - size)
+    return Fraction(total, 1 << largest)
 
 
 def pick_max_degree_vertex(mhg: MHGraph) -> Vertex:

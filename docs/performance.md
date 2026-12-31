@@ -49,7 +49,7 @@ request. If you see a warning, run the comparison again on your own machine.
 
 | File | Benchmarks |
 | --- | --- |
-| `test_bench_mhgraph.py` ([`mhgraph`](mhgraph.md)) | building a graph, vertex degrees, and the link and sphere of a vertex |
+| `test_bench_mhgraph.py` ([`mhgraph`](mhgraph.md)) | building a graph, its weight, vertex degrees, and the link and sphere of a vertex |
 | `test_bench_translation.py` ([`translation`](translation.md)) | listing the CNFs on a graph, the brute-force, PySAT, disjoint and MiniSat satcheckers side by side, and simplifying a path |
 | `test_bench_morphism.py` ([`morphism`](morphism.md)) | searching for a subgraph or an isomorphism, and removing isomorphic copies |
 | `test_bench_operations.py` ([`operations`](operations.md), [`graph_collapse`](graph_collapse.md)) | the disjunction of two graphs, comparing and grouping CNFs, and applying the reduction rules |

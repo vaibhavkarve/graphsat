@@ -1,9 +1,10 @@
 import pickle
 from collections import Counter as counter
+from fractions import Fraction
 from random import Random
 
 import pytest
-from hypothesis import given
+from hypothesis import given, settings
 from hypothesis import strategies as st
 from multihypergraph.objects import edge
 
@@ -27,8 +28,9 @@ from graphsat.mhgraph import (
     sphr,
     star,
     vertices,
+    weight,
 )
-from tests.conftest import hedge_strategy, vertex_strategy
+from tests.conftest import hedge_strategy, is_satisfiable, small_mhgraphs, vertex_strategy
 
 
 def test__repr() -> None:
@@ -185,3 +187,19 @@ def test_graphnode_draws_a_tree() -> None:
     assert str(root) == " (1)¹ @1\n├──  (2)¹ \n│   └──  (3)¹ \n└──  (4)¹ "
     assert root.leaves == (first.children[0], last)
     assert [leaf.depth for leaf in root.leaves] == [2, 1]
+
+
+def test__weight() -> None:
+    assert weight(mhgraph([[1, 2], [1, 2], [1, 2, 3], [4]])) == Fraction(9, 8)
+    assert weight(hgraph([[1, 2, 3], [4]])) == Fraction(5, 8)
+
+
+@given(st.from_type(MHGraph))
+def test__weight_is_the_sum_over_hedges(mhg: MHGraph) -> None:
+    assert weight(mhg) == sum(Fraction(1, 2 ** len(h)) for h in mhg.elements())
+
+
+@given(small_mhgraphs.filter(lambda mhg: weight(mhg) < 1))
+@settings(max_examples=max(10, settings().max_examples // 10))
+def test__weight_below_one_is_satisfiable(mhg: MHGraph) -> None:
+    assert is_satisfiable(mhg)

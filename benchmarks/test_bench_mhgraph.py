@@ -16,6 +16,7 @@ from graphsat.mhgraph import (
     mhgraph,
     pick_max_degree_vertex,
     sphr,
+    weight,
 )
 
 Part: TypeAlias = Callable[[MHGraph, Vertex], tuple[HEdge, ...]]
@@ -46,3 +47,9 @@ def test_pick_max_degree_vertex(benchmark: BenchmarkFixture, m: int) -> None:
 def test_parts(benchmark: BenchmarkFixture, part: Part, m: int) -> None:
     g: MHGraph = random_mhgraph(10, m, 3)
     benchmark(part, g, pick_max_degree_vertex(g))
+
+
+@pytest.mark.benchmark(group="weight")
+@pytest.mark.parametrize("m", [10, 100])
+def test_weight(benchmark: BenchmarkFixture, m: int) -> None:
+    benchmark(weight, random_mhgraph(10, m, 3))

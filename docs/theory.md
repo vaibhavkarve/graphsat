@@ -88,6 +88,22 @@ $$\prod_{\text{edges}} \binom{2^n}{m}$$
 
 CNFs. This number grows fast, so trying them all is only possible for small graphs.
 
+Some graphs can be decided without looking at any CNF. The **weight** of a graph is
+
+$$w(G) = \sum_{e} 2^{-|e|},$$
+
+where the sum runs over all edges, counting repeated ones, and $|e|$ is the number of vertices of
+$e$. A clause on $e$ is false for a share $2^{-|e|}$ of all choices of true and false. So if
+$w(G) < 1$, every CNF on the graph is satisfiable. [`weight`][graphsat.mhgraph.weight] computes
+it exactly:
+
+```pycon
+>>> from graphsat.mhgraph import mhgraph, weight
+>>> str(weight(mhgraph([[1, 2], [2, 3], [1, 3]])))
+'3/4'
+
+```
+
 ### The smallest unsatisfiable graphs
 
 The triangle is satisfiable, but the complete graph on four vertices is not. Here is an

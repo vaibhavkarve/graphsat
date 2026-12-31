@@ -121,3 +121,13 @@ def test_witness_saturated_without_being_saturated() -> None:
     )
     assert is_witness_saturated(mhg)
     assert not is_saturated(mhg)
+
+
+def test_a_graph_with_too_many_cnfs_to_try() -> None:
+    # The HEdges 1, 12, ..., 1...12 and 1...12 again. There are more than 10**22 Cnfs on
+    # them.
+    steps: list[list[int]] = [list(range(1, v + 1)) for v in range(1, 13)]
+    mhg: MHGraph = mhgraph([*steps, steps[-1]])
+    assert is_minimally_unsat(mhg)
+    assert is_saturated(mhg)
+    assert not is_minimally_unsat(mhgraph([*steps, steps[-1], steps[0]]))

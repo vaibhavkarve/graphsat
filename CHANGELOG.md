@@ -5,6 +5,11 @@ This page lists the changes that matter to people who use graphsat. The format i
 
 ## Unreleased
 
+### Changed
+
+- `is_minimally_unsat` and `is_saturated` are much faster. They ask a SAT solver for an
+  unsatisfiable CNF on the graph, instead of checking the CNFs on it one batch at a time.
+
 ## 0.4.11 (2026-12-30)
 
 No changes to how the package behaves.
